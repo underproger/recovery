@@ -1,0 +1,137 @@
+/* RECOVERY — стилі макета. Основні стилі блоків — інлайн у розмітці. */
+body{margin:0;background:#F3EFE6}
+*{box-sizing:border-box}
+h1,h2,h3,h4,p,ul,ol,figure,blockquote,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+img{display:block;max-width:100%}
+a{color:#3C611B;text-decoration:none}a:hover{color:#13180F}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+::selection{background:#C5E07A;color:#102218}
+:focus-visible{outline:2px solid #4E7A25;outline-offset:3px}
+
+@keyframes r-up{from{transform:translateY(108%)}to{transform:none}}
+@keyframes r-fade{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes r-spin{to{transform:rotate(360deg)}}
+@keyframes r-mq{to{transform:translateX(-50%)}}
+@keyframes r-pulse{0%{box-shadow:0 0 0 0 rgba(197,224,122,.7)}70%{box-shadow:0 0 0 12px rgba(197,224,122,0)}100%{box-shadow:0 0 0 0 rgba(197,224,122,0)}}
+@keyframes r-kb{from{transform:scale(1.14)}to{transform:scale(1)}}
+@keyframes r-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes r-clip{from{clip-path:inset(9% 6% 9% 6% round 56px)}to{clip-path:inset(0 0 0 0 round 36px)}}
+@keyframes r-px{from{transform:translateY(-6%) scale(1.14)}to{transform:translateY(6%) scale(1.14)}}
+@keyframes r-hz{from{transform:scale(1)}to{transform:scale(1.12)}}
+@keyframes r-prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes r-fill{from{background-position:100% 0}to{background-position:0 0}}
+
+.ln{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.ln>span{display:inline-block;animation:r-up 1.25s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--d,0) * 120ms + 120ms)}
+.fd{animation:r-fade 1.1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--d,0) * 120ms + 450ms)}
+.kb{animation:r-kb 2.8s cubic-bezier(.16,1,.3,1) both}
+.spin{animation:r-spin 24s linear infinite}
+.mq{animation:r-mq 44s linear infinite}
+.mq.slow{animation-duration:80s}
+.mq.rev{animation-direction:reverse}
+.mq-wrap:hover .mq{animation-play-state:paused}
+.pulse{animation:r-pulse 2.2s infinite}
+.float{animation:r-float 6s ease-in-out infinite}
+
+.btn{transition:background-color .35s,color .35s,transform .45s cubic-bezier(.16,1,.3,1),box-shadow .35s}
+.btn:hover{transform:translateY(-2px)}
+.btn-g:hover{background:#3C611B!important;color:#fff!important;box-shadow:0 18px 40px -16px rgba(60,97,27,.65)}
+.btn-l:hover{background:#FFFFFF!important}
+.btn-o:hover{background:#13180F!important;color:#F3EFE6!important}
+.btn .ic{transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.btn:hover .ic{transform:rotate(-45deg)}
+.lnk .ar{transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.lnk:hover .ar{transform:translateX(6px)}
+.ul{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s cubic-bezier(.16,1,.3,1)}
+.ul:hover{background-size:100% 1px}
+.zm{overflow:hidden}
+.zm img{transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
+.hv:hover .zm img{transform:scale(1.07)}
+.chip{transition:background-color .3s,color .3s,border-color .3s}
+.chip:hover{background:#13180F!important;color:#F3EFE6!important;border-color:#13180F!important}
+.chip-d{transition:background-color .3s,color .3s,border-color .3s}
+.chip-d:hover{background:#C5E07A!important;color:#102218!important;border-color:#C5E07A!important}
+.big-tel{transition:color .4s}
+.big-tel:hover{color:#C5E07A!important}
+.dip{transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.dips:hover .dip{transform:rotate(0) translateY(-6px)!important}
+
+.ni{position:static}
+.ni-r{position:relative}
+.ni>a .chev{transition:transform .35s}
+.mega,.drop{opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .35s,transform .5s cubic-bezier(.16,1,.3,1),visibility .35s;z-index:60}
+.mega{position:absolute;left:0;right:0;top:100%}
+.drop{position:absolute;left:0;top:100%;min-width:300px}
+.ni:hover>.mega,.ni:focus-within>.mega,.ni:hover>.drop,.ni:focus-within>.drop{opacity:1;visibility:visible;transform:none}
+.ni:hover>a .chev{transform:rotate(180deg)}
+.ni:hover>a{color:#3C611B!important}
+.ml{transition:background-color .3s,padding .45s cubic-bezier(.16,1,.3,1)}
+.ml:hover{background:#EEF2E2!important;padding-left:24px!important}
+.ml .ar{transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .3s;opacity:.35}
+.ml:hover .ar{transform:translateX(4px);opacity:1}
+.burger{display:none!important}
+.mbar{display:none!important}
+@media (max-width:1680px){.hide-l{display:none!important}}
+@media (max-width:1360px){.nav{display:none!important}.burger{display:inline-flex!important}}
+@media (max-width:1240px){.hide-m{display:none!important}}
+@media (max-width:760px){.hide-s{display:none!important}.mbar{display:flex!important}}
+
+.fmts .fmt{transition:flex-grow .9s cubic-bezier(.16,1,.3,1)}
+.fmts .fmt:hover{flex-grow:1.6}
+.fmt .fmt-bg{transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
+.fmt:hover .fmt-bg{transform:scale(1.06)}
+.fmt .fl{transition:padding .45s cubic-bezier(.16,1,.3,1),color .3s}
+.fmt .fl:hover{padding-left:10px!important;color:#C5E07A!important}
+
+.row{transition:background-color .55s,color .55s}
+.row:hover{background:#102218!important;color:#F3EFE6!important}
+.row:hover .row-mut{color:rgba(243,239,230,.74)!important}
+.row:hover .row-num{color:#C5E07A!important}
+.row:hover .row-chip{border-color:rgba(243,239,230,.32)!important;color:#F3EFE6!important}
+.ml:hover .mi{background:#C5E07A!important;transform:rotate(-6deg)}
+.mi{transition:background-color .35s,transform .5s cubic-bezier(.16,1,.3,1)}
+.row .row-ic{transition:transform .9s cubic-bezier(.16,1,.3,1),background-color .5s,color .5s}
+.row:hover .row-ic{transform:rotate(-8deg) scale(1.06);background:rgba(243,239,230,.08)!important;color:#F3EFE6!important}
+.wb{transition:background-color .45s}
+.wb:hover{background:#FBF9F4!important}
+.wb .wi{transition:transform .7s cubic-bezier(.16,1,.3,1),background-color .4s}
+.wb:hover .wi{transform:rotate(-8deg) scale(1.06);background:#C5E07A!important}
+.row .row-img{transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.row:hover .row-img{transform:rotate(-4deg) scale(1.08)}
+.row .row-go{transition:transform .6s cubic-bezier(.16,1,.3,1),background-color .4s,color .4s}
+.row:hover .row-go{transform:rotate(-45deg);background:#C5E07A!important;color:#102218!important}
+
+.card-up{transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .6s}
+.card-up:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(16,34,24,.35)}
+
+details[open] .pl{transform:rotate(45deg);background:#4E7A25!important;color:#fff!important}
+.pl{transition:transform .45s cubic-bezier(.16,1,.3,1),background-color .3s,color .3s}
+details summary:hover h3{color:#3C611B!important}
+
+.hs{scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth}
+.hs::-webkit-scrollbar{display:none}
+.hs>*{scroll-snap-align:start}
+.prog{transform:scaleX(0);transform-origin:0 50%}
+
+.pill{transition:background-color .3s,color .3s,border-color .3s}
+.pill input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.pill:hover{border-color:#13180F!important}
+.pill:has(input:checked){background:#102218!important;color:#F3EFE6!important;border-color:#102218!important}
+.pill:has(input:focus-visible){outline:2px solid #4E7A25;outline-offset:3px}
+.span2{grid-column:span 2}
+.rspan2{grid-row:span 2}
+@media (max-width:900px){.span2{grid-column:auto}.rspan2{grid-row:auto}}
+
+@supports (animation-timeline: view()){
+  .rc-motion .sr{animation:r-fade linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
+  .rc-motion .sr2{animation:r-fade linear both;animation-timeline:view();animation-range:entry 10% cover 30%}
+  .rc-motion .sr-clip{animation:r-clip linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
+  .rc-motion .px img{animation:r-px linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+  .rc-motion .hero-zoom{animation:r-hz linear both;animation-timeline:scroll(root);animation-range:0 1100px}
+  .rc-motion .prog{animation:r-prog linear both;animation-timeline:scroll(root)}
+  .rc-motion .txt-fill{background:linear-gradient(90deg,#13180F 0 50%,rgba(19,24,15,.16) 50% 100%) 0 0/200% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:r-fill linear both;animation-timeline:view();animation-range:cover 12% cover 58%}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

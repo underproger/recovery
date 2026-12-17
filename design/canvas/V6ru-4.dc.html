@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>RECOVERY — версия 6, главная (RU) · 4/4</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@1,500;1,600&amp;family=Geologica:wght@300;400;500;600&amp;family=Onest:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#0B1810}
+*{box-sizing:border-box}
+h1,h2,h3,h4,p,ul,ol,figure,blockquote,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+img{display:block;max-width:100%}
+a{color:#3C611B;text-decoration:none}a:hover{color:#13180F}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+::selection{background:#C5E07A;color:#102218}
+:focus-visible{outline:2px solid #4E7A25;outline-offset:3px}
+
+@keyframes r-up{from{transform:translateY(108%)}to{transform:none}}
+@keyframes r-fade{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes r-spin{to{transform:rotate(360deg)}}
+@keyframes r-mq{to{transform:translateX(-50%)}}
+@keyframes r-pulse{0%{box-shadow:0 0 0 0 rgba(197,224,122,.7)}70%{box-shadow:0 0 0 12px rgba(197,224,122,0)}100%{box-shadow:0 0 0 0 rgba(197,224,122,0)}}
+@keyframes r-kb{from{transform:scale(1.14)}to{transform:scale(1)}}
+@keyframes r-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes r-clip{from{clip-path:inset(9% 6% 9% 6% round 56px)}to{clip-path:inset(0 0 0 0 round 36px)}}
+@keyframes r-px{from{transform:translateY(-6%) scale(1.14)}to{transform:translateY(6%) scale(1.14)}}
+@keyframes r-hz{from{transform:scale(1)}to{transform:scale(1.12)}}
+@keyframes r-prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes r-fill{from{background-position:100% 0}to{background-position:0 0}}
+
+.ln{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.ln>span{display:inline-block;animation:r-up 1.25s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--d,0) * 120ms + 120ms)}
+.fd{animation:r-fade 1.1s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--d,0) * 120ms + 450ms)}
+.kb{animation:r-kb 2.8s cubic-bezier(.16,1,.3,1) both}
+.spin{animation:r-spin 24s linear infinite}
+.mq{animation:r-mq 44s linear infinite}
+.mq.slow{animation-duration:80s}
+.mq.rev{animation-direction:reverse}
+.mq-wrap:hover .mq{animation-play-state:paused}
+.pulse{animation:r-pulse 2.2s infinite}
+.float{animation:r-float 6s ease-in-out infinite}
+
+.btn{transition:background-color .35s,color .35s,transform .45s cubic-bezier(.16,1,.3,1),box-shadow .35s}
+.btn:hover{transform:translateY(-2px)}
+.btn-g:hover{background:#3C611B!important;color:#fff!important;box-shadow:0 18px 40px -16px rgba(60,97,27,.65)}
+.btn-l:hover{background:#FFFFFF!important}
+.btn-o:hover{background:#13180F!important;color:#F3EFE6!important}
+.btn .ic{transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.btn:hover .ic{transform:rotate(-45deg)}
+.lnk .ar{transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.lnk:hover .ar{transform:translateX(6px)}
+.ul{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s cubic-bezier(.16,1,.3,1)}
+.ul:hover{background-size:100% 1px}
+.zm{overflow:hidden}
+.zm img{transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
+.hv:hover .zm img{transform:scale(1.07)}
+.chip{transition:background-color .3s,color .3s,border-color .3s}
+.chip:hover{background:#13180F!important;color:#F3EFE6!important;border-color:#13180F!important}
+.chip-d{transition:background-color .3s,color .3s,border-color .3s}
+.chip-d:hover{background:#C5E07A!important;color:#102218!important;border-color:#C5E07A!important}
+.big-tel{transition:color .4s}
+.big-tel:hover{color:#C5E07A!important}
+.dip{transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.dips:hover .dip{transform:rotate(0) translateY(-6px)!important}
+
+.ni{position:static}
+.ni-r{position:relative}
+.ni>a .chev{transition:transform .35s}
+.mega,.drop{opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .35s,transform .5s cubic-bezier(.16,1,.3,1),visibility .35s;z-index:60}
+.mega{position:absolute;left:0;right:0;top:100%}
+.drop{position:absolute;left:0;top:100%;min-width:300px}
+.ni:hover>.mega,.ni:focus-within>.mega,.ni:hover>.drop,.ni:focus-within>.drop{opacity:1;visibility:visible;transform:none}
+.ni:hover>a .chev{transform:rotate(180deg)}
+.ni:hover>a{color:#3C611B!important}
+.ml{transition:background-color .3s,padding .45s cubic-bezier(.16,1,.3,1)}
+.ml:hover{background:#EEF2E2!important;padding-left:24px!important}
+.ml .ar{transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .3s;opacity:.35}
+.ml:hover .ar{transform:translateX(4px);opacity:1}
+.burger{display:none!important}
+.mbar{display:none!important}
+@media (max-width:1680px){.hide-l{display:none!important}}
+@media (max-width:1360px){.nav{display:none!important}.burger{display:inline-flex!important}}
+@media (max-width:1240px){.hide-m{display:none!important}}
+@media (max-width:760px){.hide-s{display:none!important}.mbar{display:flex!important}}
+
+.fmts .fmt{transition:flex-grow .9s cubic-bezier(.16,1,.3,1)}
+.fmts .fmt:hover{flex-grow:1.6}
+.fmt .fmt-bg{transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
+.fmt:hover .fmt-bg{transform:scale(1.06)}
+.fmt .fl{transition:padding .45s cubic-bezier(.16,1,.3,1),color .3s}
+.fmt .fl:hover{padding-left:10px!important;color:#C5E07A!important}
+
+.row{transition:background-color .55s,color .55s}
+.row:hover{background:#102218!important;color:#F3EFE6!important}
+.row:hover .row-mut{color:rgba(243,239,230,.74)!important}
+.row:hover .row-num{color:#C5E07A!important}
+.row:hover .row-chip{border-color:rgba(243,239,230,.32)!important;color:#F3EFE6!important}
+.ml:hover .mi{background:#C5E07A!important;transform:rotate(-6deg)}
+.mi{transition:background-color .35s,transform .5s cubic-bezier(.16,1,.3,1)}
+.row .row-ic{transition:transform .9s cubic-bezier(.16,1,.3,1),background-color .5s,color .5s}
+.row:hover .row-ic{transform:rotate(-8deg) scale(1.06);background:rgba(243,239,230,.08)!important;color:#F3EFE6!important}
+.wb{transition:background-color .45s}
+.wb:hover{background:#FBF9F4!important}
+.wb .wi{transition:transform .7s cubic-bezier(.16,1,.3,1),background-color .4s}
+.wb:hover .wi{transform:rotate(-8deg) scale(1.06);background:#C5E07A!important}
+.row .row-img{transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.row:hover .row-img{transform:rotate(-4deg) scale(1.08)}
+.row .row-go{transition:transform .6s cubic-bezier(.16,1,.3,1),background-color .4s,color .4s}
+.row:hover .row-go{transform:rotate(-45deg);background:#C5E07A!important;color:#102218!important}
+
+.card-up{transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .6s}
+.card-up:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(16,34,24,.35)}
+
+details[open] .pl{transform:rotate(45deg);background:#4E7A25!important;color:#fff!important}
+.pl{transition:transform .45s cubic-bezier(.16,1,.3,1),background-color .3s,color .3s}
+details summary:hover h3{color:#3C611B!important}
+
+.hs{scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth}
+.hs::-webkit-scrollbar{display:none}
+.hs>*{scroll-snap-align:start}
+.prog{transform:scaleX(0);transform-origin:0 50%}
+
+.pill{transition:background-color .3s,color .3s,border-color .3s}
+.pill input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.pill:hover{border-color:#13180F!important}
+.pill:has(input:checked){background:#102218!important;color:#F3EFE6!important;border-color:#102218!important}
+.pill:has(input:focus-visible){outline:2px solid #4E7A25;outline-offset:3px}
+.span2{grid-column:span 2}
+.rspan2{grid-row:span 2}
+@media (max-width:900px){.span2{grid-column:auto}.rspan2{grid-row:auto}}
+
+@supports (animation-timeline: view()){
+  .rc-motion .sr{animation:r-fade linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
+  .rc-motion .sr2{animation:r-fade linear both;animation-timeline:view();animation-range:entry 10% cover 30%}
+  .rc-motion .sr-clip{animation:r-clip linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
+  .rc-motion .px img{animation:r-px linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+  .rc-motion .hero-zoom{animation:r-hz linear both;animation-timeline:scroll(root);animation-range:0 1100px}
+  .rc-motion .prog{animation:r-prog linear both;animation-timeline:scroll(root)}
+  .rc-motion .txt-fill{background:linear-gradient(90deg,#13180F 0 50%,rgba(19,24,15,.16) 50% 100%) 0 0/200% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:r-fill linear both;animation-timeline:view();animation-range:cover 12% cover 58%}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</helmet>
+<div class="{{rootCls}}" style="background: #F3EFE6; color: #13180F; font-family: 'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 17px; line-height: 1.5; overflow-x: clip">
+<section id="about" aria-labelledby="about-title" style="background: #FBF9F4; padding-top: clamp(80px, 7vw, 136px); padding-bottom: clamp(80px, 7vw, 136px)">
+  <div style="width: 100%; max-width: 1800px; margin: 0 auto; padding-left: clamp(20px, 4vw, 64px); padding-right: clamp(20px, 4vw, 64px)">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); gap: 28px 80px; align-items: end">
+      <div style="display: flex; flex-direction: column; gap: 28px">
+        <p style="display: inline-flex; align-items: center; gap: 14px; font-size: 13px; line-height: 1; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #3C611B"><span style="width: 36px; height: 1px; background: #3C611B"></span>О лечении</p>
+        <h2 id="about-title" class="sr" style="font-family: 'Geologica', 'Onest', system-ui, sans-serif; font-weight: 500; font-size: clamp(36px, 3.8vw, 72px); line-height: 1.02; letter-spacing: -.035em; color: #13180F; text-wrap: balance">Наркологическая клиника RECOVERY <span style="font-family: 'Cormorant', Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 500; font-size: 1.14em; letter-spacing: -.01em; color: #4E7A25">в Киеве</span></h2>
+      </div>
+      <p style="font-size: clamp(17px, 1.2vw, 20px); line-height: 1.65; color: #5A6052">RECOVERY — частный наркологический и реабилитационный центр в Киеве. Помогаем людям с алкогольной, наркотической и игровой зависимостью, а также их семьям. Лечение проходит анонимно: на дому, амбулаторно или в стационаре в отдельном доме с садом.</p>
+    </div>
+    <div style="margin-top: clamp(48px, 5vw, 72px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 44px 48px"><div style="display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 1px solid rgba(19,24,15,.12)"><h3 style="font-family: 'Geologica', 'Onest', system-ui, sans-serif; font-size: 22px; font-weight: 500; letter-spacing: -.02em; line-height: 1.25; color: #13180F">Вывод из запоя в Киеве — на дому или в стационаре</h3><p style="font-size: 16px; line-height: 1.7; color: #5A6052">Нарколог приезжает круглосуточно, оценивает состояние и ставит капельницу, которая снимает интоксикацию и абстинентный синдром. Если запой длительный или есть риск осложнений, врач порекомендует стационар с круглосуточным наблюдением.</p></div><div style="display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 1px solid rgba(19,24,15,.12)"><h3 style="font-family: 'Geologica', 'Onest', system-ui, sans-serif; font-size: 22px; font-weight: 500; letter-spacing: -.02em; line-height: 1.25; color: #13180F">Наркологический стационар под наблюдением 24/7</h3><p style="font-size: 16px; line-height: 1.7; color: #5A6052">Стационар расположен в отдельном доме с садом. Пациент находится под постоянным медицинским контролем, проходит детокс, медикаментозную терапию и занятия с психологом — в тишине и приватности.</p></div><div style="display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 1px solid rgba(19,24,15,.12)"><h3 style="font-family: 'Geologica', 'Onest', system-ui, sans-serif; font-size: 22px; font-weight: 500; letter-spacing: -.02em; line-height: 1.25; color: #13180F">Кодирование от алкоголизма и наркомании</h3><p style="font-size: 16px; line-height: 1.7; color: #5A6052">Кодирование проводим только после детокса и осмотра врача. Подбираем медикаментозные или психотерапевтические методы с учётом состояния здоровья и противопоказаний и сочетаем их с психотерапией.</p></div><div style="display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 1px solid rgba(19,24,15,.12)"><h3 style="font-family: 'Geologica', 'Onest', system-ui, sans-serif; font-size: 22px; font-weight: 500; letter-spacing: -.02em; line-height: 1.25; color: #13180F">Лечение наркомании и реабилитация</h3><p style="font-size: 16px; line-height: 1.7; color: #5A6052">Безопасная детоксикация под наблюдением врача, работа с тягой и реабилитационная программа с групповой и индивидуальной терапией. После курса пациент получает план профилактики срыва.</p></div><div style="display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 1px solid rgba(19,24,15,.12)"><h3 style="font-family: 'Geologica', 'Onest', system-ui, sans-serif; font-size: 22px; font-weight: 500; letter-spacing: -.02em; line-height: 1.25; color: #13180F">Лечение игромании (лудомании)</h3><p style="font-size: 16px; line-height: 1.7; color: #5A6052">Зависимость от ставок, онлайн-казино и игровых автоматов лечим психотерапевтически: индивидуальные сессии, группы поддержки, финансовые границы и работа с семьёй.</p></div><div style="display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 1px solid rgba(19,24,15,.12)"><h3 style="font-family: 'Geologica', 'Onest', system-ui, sans-serif; font-size: 22px; font-weight: 500; letter-spacing: -.02em; line-height: 1.25; color: #13180F">Анонимная наркологическая помощь: с чего начать</h3><p style="font-size: 16px; line-height: 1.7; color: #5A6052">Позвоните или оставьте заявку — нарколог анонимно ответит на вопросы, объяснит варианты лечения и поможет выбрать безопасный формат. Первый разговор ни к чему не обязывает.</p></div></div>
+    <div class="sr" style="margin-top: clamp(32px, 3vw, 48px); display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; padding: clamp(22px, 2vw, 32px) clamp(22px, 2.4vw, 40px); border-radius: 30px; background: #FBF9F4; box-shadow: inset 0 0 0 1px rgba(19,24,15,.08); color: #13180F">
+      <span class="hide-s" style="width: 76px; height: 76px; flex: none; border-radius: 24px; background: #E6EBDA; color: #13180F; display: grid; place-items: center"><svg aria-hidden="true" width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M11 5v11a8 8 0 0 0 16 0V5M8 5h6M24 5h6"/><path d="M19 24v5a9 9 0 0 0 18 0v-2.5"/><circle fill="#C5E07A" cx="37" cy="21.5" r="5"/></svg></span>
+      <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 6px">
+        <p style="font-family: 'Geologica', 'Onest', system-ui, sans-serif; font-size: clamp(22px, 1.7vw, 30px); font-weight: 500; letter-spacing: -.025em; line-height: 1.15">Консультация нарколога — бесплатно и анонимно</p>
+        <p style="font-size: 16px; line-height: 1.5; color: #5A6052">Позвоните или оставьте заявку: отвечаем круглосуточно, без выходных.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px">
+        <a href="#consult" class="btn btn-g" style="display: inline-flex; align-items: center; gap: 14px; height: 64px; padding: 0 9px 0 28px; border-radius: 999px; background: #4E7A25; color: #FFFFFF; font-weight: 600; font-size: 16px; white-space: nowrap">Бесплатная консультация<span class="ic" style="width: 46px; height: 46px; border-radius: 50%; background: #FFFFFF; color: #4E7A25; display: grid; place-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+        <a href="tel:+380931707989" class="btn" style="display: inline-flex; align-items: center; gap: 14px; color: #13180F; font-weight: 600; font-size: 19px; letter-spacing: -.01em; white-space: nowrap"><span style="width: 52px; height: 52px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(19,24,15,.18); display: grid; place-items: center; color: #4E7A25"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M6.6 3.5l2.6.4 1.3 3.9-1.9 1.4a11 11 0 0 0 6.2 6.2l1.4-1.9 3.9 1.3.4 2.6a2 2 0 0 1-2 2.1A16.6 16.6 0 0 1 4.5 5.5a2 2 0 0 1 2.1-2z"/></svg></span>093 170 79 89</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="blog" aria-labelledby="blog-title" style="padding-top: clamp(80px, 7vw, 136px); padding-bottom: clamp(80px, 7vw, 136px)">
+  <div style="width: 100%; max-width: 1800px; margin: 0 auto; padding-left: clamp(20px, 4vw, 64px); padding-right: clamp(20px, 4vw, 64px)">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 60px">
+      <div style="display: flex; flex-direction: column; gap: 28px; max-width: 1100px">
+        <p style="display: inline-flex; align-items: center; gap: 14px; font-size: 13px; line-height: 1; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #3C611B"><span style="width: 36px; height: 1px; background: #3C611B"></span>Блог</p>
+        <h2 id="blog-title" class="sr" style="font-family: 'Geologica', 'Onest', system-ui, sans-serif; font-weight: 500; font-size: clamp(40px, 4.6vw, 88px); line-height: 1; letter-spacing: -.035em; color: #13180F; text-wrap: balance">Полезное для пациентов <span style="font-family: 'Cormorant', Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 500; font-size: 1.14em; letter-spacing: -.01em; color: #4E7A25">и родных</span></h2>
+      </div>
+      <a href="#" class="lnk" style="display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; color: #13180F">Все статьи<span class="ar" style="color: #4E7A25"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+    <div style="margin-top: clamp(48px, 5vw, 80px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px 20px"><article class="hv sr" style="display: flex; flex-direction: column; gap: 22px">
+        <a href="#" class="zm" style="display: block; aspect-ratio: 4 / 3; border-radius: 30px"><img src="/_blob/88e713922878bde2ecfd76d9c86b0206" alt="" style="width: 100%; height: 100%; object-fit: cover"></a>
+        <div style="display: flex; align-items: center; gap: 14px; font-size: 14px; color: #5A6052">
+          <span style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 999px; background: #E6EBDA; color: #3C611B; font-weight: 600">Близким</span>6 мин чтения
+        </div>
+        <h3 style="font-family: 'Geologica', 'Onest', system-ui, sans-serif; font-size: clamp(24px, 1.8vw, 32px); font-weight: 500; letter-spacing: -.025em; line-height: 1.15"><a href="#" class="ul" style="color: #13180F">Как понять, что близкому человеку нужен нарколог</a></h3>
+      </article><article class="hv sr" style="display: flex; flex-direction: column; gap: 22px">
+        <a href="#" class="zm" style="display: block; aspect-ratio: 4 / 3; border-radius: 30px"><img src="/_blob/b919922fdded55a2a39f531c70491833" alt="" style="width: 100%; height: 100%; object-fit: cover"></a>
+        <div style="display: flex; align-items: center; gap: 14px; font-size: 14px; color: #5A6052">
+          <span style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 999px; background: #E6EBDA; color: #3C611B; font-weight: 600">Игромания</span>5 мин чтения
+        </div>
+        <h3 style="font-family: 'Geologica', 'Onest', system-ui, sans-serif; font-size: clamp(24px, 1.8vw, 32px); font-weight: 500; letter-spacing: -.025em; line-height: 1.15"><a href="#" class="ul" style="color: #13180F">Игромания: первые признаки и что с этим делать</a></h3>
+      </article><article class="hv sr" style="display: flex; flex-direction: column; gap: 22px">
+        <a href="#" class="zm" style="display: block; aspect-ratio: 4 / 3; border-radius: 30px"><img src="/_blob/324dad4975f0972df345decd8bb5ee82" alt="" style="width: 100%; height: 100%; object-fit: cover"></a>
+        <div style="display: flex; align-items: center; gap: 14px; font-size: 14px; color: #5A6052">
+          <span style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 999px; background: #E6EBDA; color: #3C611B; font-weight: 600">Алкоголизм</span>7 мин чтения
+        </div>
+        <h3 style="font-family: 'Geologica', 'Onest', system-ui, sans-serif; font-size: clamp(24px, 1.8vw, 32px); font-weight: 500; letter-spacing: -.025em; line-height: 1.15"><a href="#" class="ul" style="color: #13180F">Что происходит с организмом после запоя</a></h3>
+      </article></div>
+  </div>
+</section>
+<section id="contacts" aria-labelledby="contacts-title" style="padding-top: clamp(80px, 7vw, 136px); padding-bottom: clamp(80px, 7vw, 136px)">
+  <div style="width: 100%; max-width: 1800px; margin: 0 auto; padding-left: clamp(20px, 4vw, 64px); padding-right: clamp(20px, 4vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); gap: 56px 80px; align-items: start">
+    <div style="display: flex; flex-direction: column; gap: 28px">
+      <p style="display: inline-flex; align-items: center; gap: 14px; font-size: 13px; line-height: 1; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #3C611B"><span style="width: 36px; height: 1px; background: #3C611B"></span>Контакты</p>
+      <h2 id="contacts-title" class="sr" style="font-family: 'Geologica', 'Onest', system-ui, sans-serif; font-weight: 500; font-size: clamp(40px, 4.6vw, 88px); line-height: 1; letter-spacing: -.035em; color: #13180F; text-wrap: balance">Сделайте первый шаг <span style="font-family: 'Cormorant', Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 500; font-size: 1.14em; letter-spacing: -.01em; color: #4E7A25">сегодня</span></h2>
+      <p style="font-size: clamp(17px, 1.2vw, 20px); line-height: 1.6; color: #5A6052; max-width: 600px">Оставьте номер — нарколог перезвонит, анонимно ответит на вопросы и подскажет, с чего начать.</p>
+      <div style="display: flex; flex-direction: column; border-bottom: 1px solid rgba(19,24,15,.12)">
+        <div style="display: flex; gap: 18px; padding: 22px 0; border-top: 1px solid rgba(19,24,15,.12)"><span style="width: 48px; height: 48px; flex: none; border-radius: 50%; background: #E6EBDA; color: #3C611B; display: grid; place-items: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M6.6 3.5l2.6.4 1.3 3.9-1.9 1.4a11 11 0 0 0 6.2 6.2l1.4-1.9 3.9 1.3.4 2.6a2 2 0 0 1-2 2.1A16.6 16.6 0 0 1 4.5 5.5a2 2 0 0 1 2.1-2z"/></svg></span><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #5A6052">Телефон, круглосуточно</span><a href="tel:+380931707989" style="font-family: 'Geologica', 'Onest', system-ui, sans-serif; font-size: 26px; font-weight: 500; letter-spacing: -.02em; color: #13180F">093 170 79 89</a><a href="tel:+380931705302" style="font-size: 18px; font-weight: 500; color: #13180F">+38 (093) 170 53 02</a></div></div>
+        <div style="display: flex; gap: 18px; padding: 22px 0; border-top: 1px solid rgba(19,24,15,.12)"><span style="width: 48px; height: 48px; flex: none; border-radius: 50%; background: #E6EBDA; color: #3C611B; display: grid; place-items: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #5A6052">Адрес</span><span style="font-size: 18px; font-weight: 500; color: #13180F">г. Киев, ул. Григория Гуляницкого, 29б</span></div></div>
+        <div style="display: flex; gap: 18px; padding: 22px 0; border-top: 1px solid rgba(19,24,15,.12)"><span style="width: 48px; height: 48px; flex: none; border-radius: 50%; background: #E6EBDA; color: #3C611B; display: grid; place-items: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #5A6052">Email</span><a href="mailto:info@recovery.clinic" style="font-size: 18px; font-weight: 500; color: #13180F">info@recovery.clinic</a></div></div>
+        <div style="display: flex; gap: 18px; padding: 22px 0; border-top: 1px solid rgba(19,24,15,.12)"><span style="width: 48px; height: 48px; flex: none; border-radius: 50%; background: #E6EBDA; color: #3C611B; display: grid; place-items: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #5A6052">График</span><span style="font-size: 18px; font-weight: 500; color: #13180F">Круглосуточно, без выходных</span></div></div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 16px"><span style="font-size: 15px; color: #5A6052">Пишите в мессенджеры:</span><div style="display: flex; gap: 8px"><a href="#" aria-label="Telegram" class="btn" style="width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #13180F; box-shadow: inset 0 0 0 1px rgba(19,24,15,.18)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l12-9"/></svg></a><a href="#" aria-label="Viber" class="btn" style="width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #13180F; box-shadow: inset 0 0 0 1px rgba(19,24,15,.18)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 3c5 0 8 2.5 8 7.5S17 18 12 18l-4 3v-3.6C5.6 16.3 4 14 4 10.5 4 5.5 7 3 12 3z"/><path d="M10 8.5c.3 1.8 1.7 3.2 3.5 3.5"/></svg></a><a href="#" aria-label="WhatsApp" class="btn" style="width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #13180F; box-shadow: inset 0 0 0 1px rgba(19,24,15,.18)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9.5 9c.2 2 1.8 3.8 4 4.4"/></svg></a></div></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <form class="sr" aria-labelledby="form-title" style="display: flex; flex-direction: column; gap: 20px; padding: clamp(28px, 3vw, 52px); border-radius: 36px; background: #102218; color: #F3EFE6">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+          <h3 id="form-title" style="font-family: 'Geologica', 'Onest', system-ui, sans-serif; font-size: clamp(30px, 2.4vw, 44px); font-weight: 500; letter-spacing: -.035em; line-height: 1">Перезвоните мне</h3>
+          <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #C5E07A"><span class="pulse" style="width: 8px; height: 8px; border-radius: 50%; background: #C5E07A"></span>Онлайн</span>
+        </div>
+        <label style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 600; color: rgba(243,239,230,.8)">Ваше имя</span><input type="text" name="name" autocomplete="given-name" placeholder="Можно не указывать" style="width: 100%; height: 64px; padding: 0 22px; border-radius: 18px; border: 1px solid rgba(243,239,230,.22); background: rgba(243,239,230,.06); color: #F3EFE6; font-size: 17px"></label>
+        <label style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 600; color: rgba(243,239,230,.8)">Телефон</span><input type="tel" name="phone" autocomplete="tel" placeholder="+38 (0__) ___ __ __" style="width: 100%; height: 64px; padding: 0 22px; border-radius: 18px; border: 1px solid rgba(243,239,230,.22); background: rgba(243,239,230,.06); color: #F3EFE6; font-size: 17px"></label>
+        <label style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 600; color: rgba(243,239,230,.8)">Что беспокоит</span><select name="topic" style="width: 100%; height: 64px; padding: 0 22px; border-radius: 18px; border: 1px solid rgba(243,239,230,.22); background: rgba(243,239,230,.06); color: #F3EFE6; font-size: 17px; appearance: none"><option>Ещё не определился(-лась)</option><option>Вызов нарколога на дом</option><option>Вывод из запоя</option><option>Стационар</option><option>Кодирование</option><option>Лечение наркомании</option><option>Лечение игромании</option><option>Реабилитация</option><option>Помощь семье</option></select></label>
+        <button type="button" class="btn btn-l" style="margin-top: 8px; display: inline-flex; align-items: center; justify-content: space-between; gap: 14px; height: 68px; padding: 0 10px 0 28px; border-radius: 999px; border: 0; background: #C5E07A; color: #102218; font-weight: 700; font-size: 17px">Отправить анонимно<span class="ic" style="width: 48px; height: 48px; border-radius: 50%; background: #102218; color: #C5E07A; display: grid; place-items: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M7 17L17 7M9 7h8v8"/></svg></span></button>
+        <p style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: rgba(243,239,230,.7)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Данные не передаются третьим лицам.</p>
+      </form>
+      <div data-picture-slot style="width: 100%; aspect-ratio: 16 / 7; border-radius: 30px; background: #E6EBDA; display: grid; place-items: center; color: #3C611B; font-size: 15px; font-weight: 600">Карта Google Maps — ул. Григория Гуляницкого, 29б</div>
+    </div>
+  </div>
+</section>
+<section aria-labelledby="cta-title" style="background: #102218; color: #F3EFE6; padding-top: clamp(96px, 9vw, 170px); overflow: hidden; border-radius: clamp(28px, 3vw, 48px) clamp(28px, 3vw, 48px) 0 0">
+  <div style="width: 100%; max-width: 1800px; margin: 0 auto; padding-left: clamp(20px, 4vw, 64px); padding-right: clamp(20px, 4vw, 64px); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 32px">
+    <p style="display: inline-flex; align-items: center; gap: 14px; font-size: 13px; line-height: 1; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #C5E07A"><span style="width: 36px; height: 1px; background: #C5E07A"></span>Круглосуточно · Анонимно · Без осуждения</p>
+    <h2 id="cta-title" class="sr" style="font-family: 'Geologica', 'Onest', system-ui, sans-serif; font-weight: 500; font-size: clamp(32px, 3vw, 56px); line-height: 1.08; letter-spacing: -.03em; max-width: 1100px; text-wrap: balance">Один звонок — и вы уже не одни с этой проблемой</h2>
+    <a href="tel:+380931707989" class="big-tel sr" style="font-family: 'Geologica', 'Onest', system-ui, sans-serif; font-size: clamp(54px, 10.5vw, 210px); font-weight: 400; line-height: .95; letter-spacing: -.055em; color: #F3EFE6; white-space: nowrap">093 170 79 89</a>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px">
+      <a href="#contacts" class="btn btn-l" style="display: inline-flex; align-items: center; gap: 14px; height: 64px; padding: 0 9px 0 28px; border-radius: 999px; background: #C5E07A; color: #102218; font-weight: 600; font-size: 16px; white-space: nowrap">Заказать звонок<span class="ic" style="width: 46px; height: 46px; border-radius: 50%; background: #102218; color: #C5E07A; display: grid; place-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+      <a href="#" class="btn chip-d" style="display: inline-flex; align-items: center; gap: 12px; height: 64px; padding: 0 28px; border-radius: 999px; border: 1px solid rgba(243,239,230,.3); color: #F3EFE6; font-weight: 600"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l12-9"/></svg>Написать в Telegram</a>
+    </div>
+  </div>
+  <div class="mq-wrap" aria-hidden="true" style="margin-top: clamp(80px, 8vw, 140px); overflow: hidden; padding-bottom: 12px">
+    <div class="mq slow" style="display: flex; width: max-content; font-family: 'Geologica', 'Onest', system-ui, sans-serif; font-size: clamp(80px, 14vw, 280px); font-weight: 500; letter-spacing: -.05em; line-height: .9; white-space: nowrap; color: transparent; -webkit-text-stroke: 1.5px rgba(197,224,122,.55)">
+      <div style="display: flex"><span style="display: inline-flex; align-items: center; gap: 48px; padding-right: 48px"><span>RECOVERY</span><span style="color: #C5E07A; display: inline-flex"><svg aria-hidden="true" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7"/></svg></span></span><span style="display: inline-flex; align-items: center; gap: 48px; padding-right: 48px"><span>RECOVERY</span><span style="color: #C5E07A; display: inline-flex"><svg aria-hidden="true" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7"/></svg></span></span><span style="display: inline-flex; align-items: center; gap: 48px; padding-right: 48px"><span>RECOVERY</span><span style="color: #C5E07A; display: inline-flex"><svg aria-hidden="true" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7"/></svg></span></span></div><div style="display: flex"><span style="display: inline-flex; align-items: center; gap: 48px; padding-right: 48px"><span>RECOVERY</span><span style="color: #C5E07A; display: inline-flex"><svg aria-hidden="true" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7"/></svg></span></span><span style="display: inline-flex; align-items: center; gap: 48px; padding-right: 48px"><span>RECOVERY</span><span style="color: #C5E07A; display: inline-flex"><svg aria-hidden="true" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7"/></svg></span></span><span style="display: inline-flex; align-items: center; gap: 48px; padding-right: 48px"><span>RECOVERY</span><span style="color: #C5E07A; display: inline-flex"><svg aria-hidden="true" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7"/></svg></span></span></div>
+    </div>
+  </div>
+</section>
+<footer style="background: #0B1810; color: #F3EFE6; padding-top: clamp(72px, 6vw, 110px); padding-bottom: 40px">
+  <div style="width: 100%; max-width: 1800px; margin: 0 auto; padding-left: clamp(20px, 4vw, 64px); padding-right: clamp(20px, 4vw, 64px)">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 48px 40px">
+      <div class="span2" style="display: flex; flex-direction: column; gap: 22px; max-width: 440px">
+        <img src="/_blob/abfd34c8da88a5f848c187cdd4df168d" alt="RECOVERY" style="height: 48px; width: auto; align-self: flex-start">
+        <p style="font-size: 16px; line-height: 1.6; color: rgba(243,239,230,.72)">Частный наркологический и реабилитационный центр в Киеве. Лечение алкоголизма, наркомании и игромании — на дому, амбулаторно и в стационаре.</p>
+        <a href="tel:+380931707989" style="font-family: 'Geologica', 'Onest', system-ui, sans-serif; font-size: 30px; font-weight: 500; letter-spacing: -.02em; color: #F3EFE6">093 170 79 89</a>
+        <a href="tel:+380931705302" style="font-size: 17px; color: rgba(243,239,230,.82)">+38 (093) 170 53 02</a>
+        <p style="font-size: 15px; color: rgba(243,239,230,.72)">г. Киев, ул. Григория Гуляницкого, 29б</p>
+        <div style="display: flex; gap: 8px"><a href="#" aria-label="Telegram" class="btn" style="width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: #F3EFE6; box-shadow: inset 0 0 0 1px rgba(243,239,230,.24)"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l12-9"/></svg></a><a href="#" aria-label="Viber" class="btn" style="width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: #F3EFE6; box-shadow: inset 0 0 0 1px rgba(243,239,230,.24)"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 3c5 0 8 2.5 8 7.5S17 18 12 18l-4 3v-3.6C5.6 16.3 4 14 4 10.5 4 5.5 7 3 12 3z"/><path d="M10 8.5c.3 1.8 1.7 3.2 3.5 3.5"/></svg></a><a href="#" aria-label="WhatsApp" class="btn" style="width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: #F3EFE6; box-shadow: inset 0 0 0 1px rgba(243,239,230,.24)"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9.5 9c.2 2 1.8 3.8 4 4.4"/></svg></a></div>
+      </div>
+      <nav aria-label="На дому" style="display: flex; flex-direction: column; gap: 18px"><p style="font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #C5E07A">На дому</p><ul style="display: flex; flex-direction: column; gap: 12px"><li><a href="#" class="ul" style="color: rgba(243,239,230,.78); font-size: 15.5px">Вызов нарколога на дом</a></li><li><a href="#" class="ul" style="color: rgba(243,239,230,.78); font-size: 15.5px">Вывод из запоя на дому</a></li><li><a href="#" class="ul" style="color: rgba(243,239,230,.78); font-size: 15.5px">Капельница на дому</a></li><li><a href="#" class="ul" style="color: rgba(243,239,230,.78); font-size: 15.5px">Кодирование на дому</a></li></ul></nav><nav aria-label="Стационар" style="display: flex; flex-direction: column; gap: 18px"><p style="font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #C5E07A">Стационар</p><ul style="display: flex; flex-direction: column; gap: 12px"><li><a href="#" class="ul" style="color: rgba(243,239,230,.78); font-size: 15.5px">Наркологический стационар</a></li><li><a href="#" class="ul" style="color: rgba(243,239,230,.78); font-size: 15.5px">Вывод из запоя в стационаре</a></li><li><a href="#" class="ul" style="color: rgba(243,239,230,.78); font-size: 15.5px">Детоксикация</a></li><li><a href="#" class="ul" style="color: rgba(243,239,230,.78); font-size: 15.5px">Условия проживания</a></li></ul></nav><nav aria-label="Амбулаторно" style="display: flex; flex-direction: column; gap: 18px"><p style="font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #C5E07A">Амбулаторно</p><ul style="display: flex; flex-direction: column; gap: 12px"><li><a href="#" class="ul" style="color: rgba(243,239,230,.78); font-size: 15.5px">Консультация нарколога</a></li><li><a href="#" class="ul" style="color: rgba(243,239,230,.78); font-size: 15.5px">Кодирование от алкоголизма</a></li><li><a href="#" class="ul" style="color: rgba(243,239,230,.78); font-size: 15.5px">Кодирование от наркомании</a></li><li><a href="#" class="ul" style="color: rgba(243,239,230,.78); font-size: 15.5px">Лечение игромании</a></li></ul></nav><nav aria-label="Реабилитация" style="display: flex; flex-direction: column; gap: 18px"><p style="font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #C5E07A">Реабилитация</p><ul style="display: flex; flex-direction: column; gap: 12px"><li><a href="#" class="ul" style="color: rgba(243,239,230,.78); font-size: 15.5px">Реабилитация алкозависимых</a></li><li><a href="#" class="ul" style="color: rgba(243,239,230,.78); font-size: 15.5px">Реабилитация наркозависимых</a></li><li><a href="#" class="ul" style="color: rgba(243,239,230,.78); font-size: 15.5px">Постреабилитационная поддержка</a></li><li><a href="#" class="ul" style="color: rgba(243,239,230,.78); font-size: 15.5px">Помощь семье</a></li></ul></nav><nav aria-label="О центре" style="display: flex; flex-direction: column; gap: 18px"><p style="font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #C5E07A">О центре</p><ul style="display: flex; flex-direction: column; gap: 12px"><li><a href="#" class="ul" style="color: rgba(243,239,230,.78); font-size: 15.5px">Врачи</a></li><li><a href="#" class="ul" style="color: rgba(243,239,230,.78); font-size: 15.5px">Цены</a></li><li><a href="#" class="ul" style="color: rgba(243,239,230,.78); font-size: 15.5px">Отзывы</a></li><li><a href="#" class="ul" style="color: rgba(243,239,230,.78); font-size: 15.5px">Блог</a></li><li><a href="#" class="ul" style="color: rgba(243,239,230,.78); font-size: 15.5px">Контакты</a></li></ul></nav>
+    </div>
+    <div style="margin-top: clamp(56px, 5vw, 88px); padding-top: 28px; border-top: 1px solid rgba(243,239,230,.16); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 32px; font-size: 14px; color: rgba(243,239,230,.62)">
+      <p>© 2026 RECOVERY. Лицензия МОЗ Украины № [______]</p>
+      <p>Информация на сайте не заменяет консультацию врача. При угрозе жизни звоните 103.</p>
+      <a href="#" class="ul" style="color: rgba(243,239,230,.62)">Политика конфиденциальности</a>
+    </div>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1920, "height": 5370}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    // Scroll-linked motion only where the page really scrolls (Play / full view), never on the static canvas.
+    this._chk = () => {
+      const d = document.documentElement;
+      const on = d.scrollHeight > window.innerHeight + 40;
+      if (on !== !!(this.state && this.state.motion)) this.setState({ motion: on });
+    };
+    this._chk();
+    this._t = setTimeout(this._chk, 900);
+    window.addEventListener('resize', this._chk);
+  }
+  componentWillUnmount() {
+    clearTimeout(this._t);
+    window.removeEventListener('resize', this._chk);
+  }
+  renderVals() {
+    if (!this._rf) this._rf = { rev: { current: null }, gal: { current: null } };
+    const by = (r, d) => () => {
+      const el = r.current;
+      if (!el) return;
+      const first = el.firstElementChild;
+      const step = first ? first.getBoundingClientRect().width + 18 : el.clientWidth * 0.8;
+      el.scrollBy({ left: d * step, behavior: 'smooth' });
+    };
+    return {
+      rootCls: this.state && this.state.motion ? 'rc-motion' : '',
+      revRef: this._rf.rev, galRef: this._rf.gal,
+      revPrev: by(this._rf.rev, -1), revNext: by(this._rf.rev, 1),
+      galPrev: by(this._rf.gal, -1), galNext: by(this._rf.gal, 1)
+    };
+  }
+}
+</script>
+</body>
+</html>
