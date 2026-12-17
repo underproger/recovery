@@ -372,7 +372,7 @@ def doctor_page():
         {eyebrow(r)}
         <h1 id="page-title" style="{FD}; font-weight: 500; font-size: clamp(44px, 4.6vw, 88px); line-height: .98; letter-spacing: -.045em">Ігнатченко Антон {em("Володимирович")}</h1>
         <p style="font-size: 19px; line-height: 1.6; color: {MUTED}">Лікар-нарколог центру RECOVERY. Працює з алкогольною та наркотичною залежністю, проводить детокс вдома і в стаціонарі, допомагає при психосоматичних розладах.</p>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 10px">{st}</div>
+        <div class="g2m" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 10px">{st}</div>
         <div style="display: flex; flex-wrap: wrap; gap: 8px">{chips_}</div>
         {ctas("Записатися до лікаря")}
       </div>
@@ -384,7 +384,7 @@ def doctor_page():
     eh = ''.join(f'<li class="sr" style="display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-top: 1px solid {LINE}"><span style="{FD}; font-size: 22px; color: {GREEN}">{y}</span><span style="font-size: 17px; line-height: 1.55">{tt}</span></li>' for y, tt in edu)
     helps = [('glass', 'Алкогольна залежність'), ('capsule', 'Наркотична залежність'), ('nobottle', 'Виведення з запою'), ('detox', 'Детоксикація'), ('head', 'Психосоматика'), ('homevisit', 'Виїзд додому')]
     hh = ''.join(f'<a href="#" class="ml" style="display: flex; align-items: center; gap: 16px; padding: 14px; border-radius: 20px; background: {PAPER}; color: {INK}"><span class="mi" style="width: 60px; height: 60px; flex: none; border-radius: 18px; background: {SAGE}; display: grid; place-items: center">{dicon(ic, 38)}</span><span style="font-size: 17px; font-weight: 600">{tt}</span></a>' for ic, tt in helps)
-    dips = ''.join(f'<div class="card-up" style="aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; background: #FFFFFF; box-shadow: 0 20px 40px -24px rgba(16,34,24,.4)">{img(k, "Сертифікат лікаря", "width: 100%; height: 100%; object-fit: cover", attrs='data-zoom="docs"')}</div>' for k in ('DIP1', 'DIP2', 'DIP3', 'DIP4'))
+    dips = ''.join(f'<div class="card-up hv zm" style="aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; background: #FFFFFF; box-shadow: 0 20px 40px -24px rgba(16,34,24,.4)">{img(k, "Сертифікат лікаря", "width: 100%; height: 100%; object-fit: cover", attrs='data-zoom="docs"')}</div>' for k in ('DIP1', 'DIP2', 'DIP3', 'DIP4'))
     body = f'''<section style="background: {SAGE}; {SEC_I}">
   <div style="{WRAP}; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); gap: 56px 96px; align-items: start">
     <div style="display: flex; flex-direction: column; gap: 24px">
@@ -402,7 +402,7 @@ def doctor_page():
 <section style="{SEC_I}">
   <div style="{WRAP}">
     {head("Документи", f"Дипломи та {em('сертифікати')}")}
-    <div class="sr" style="margin-top: clamp(40px, 4vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px">{dips}</div>
+    <div class="sr g2m" style="margin-top: clamp(40px, 4vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px">{dips}</div>
   </div>
 </section>
 <section style="background: {PAPER}; {SEC_I}">
@@ -606,7 +606,7 @@ def about_page():
       <div style="display: flex; flex-direction: column; gap: 24px"><p style="font-size: 19px; line-height: 1.6; color: {MUTED}">RECOVERY — приватний наркологічний і реабілітаційний центр у Києві. Ми допомагаємо людям із залежністю та їхнім родинам: вдома, амбулаторно і в стаціонарі в окремому будинку з садом.</p>{ctas()}</div>
     </div>
     <div class="sr-clip" style="margin-top: clamp(48px, 4vw, 72px); position: relative; height: clamp(420px, 40vw, 760px); border-radius: 36px; overflow: hidden">{img("HOUSE_EVE", "Будинок центру RECOVERY ввечері", "width: 100%; height: 100%; object-fit: cover")}</div>
-    <div style="margin-top: clamp(40px, 4vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 32px 24px">
+    <div class="hero-stats" style="margin-top: clamp(40px, 4vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 32px 24px">
       {''.join(f'<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 1px solid {LINE}"><p style="{FD}; font-size: clamp(52px, 4.6vw, 88px); font-weight: 400; line-height: .9; letter-spacing: -.05em">{n}</p><p style="font-size: 16px; color: {MUTED}">{t}</p></div>' for n, t in [("24/7", "На зв’язку і виїзд по Києву"), ("3", "Формати: вдома, амбулаторно, стаціонар"), ("4", "Спеціалісти в команді"), ("25", "Років — найбільший стаж лікаря")])}
     </div>
   </div>
@@ -641,9 +641,9 @@ def about_page():
     lic = f'''<section style="{SEC_I}">
   <div style="{WRAP}; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 40px 96px; align-items: center">
     <div style="display: flex; flex-direction: column; gap: 22px">{eyebrow("Документи")}<h2 class="sr" style="{FD}; font-weight: 500; font-size: clamp(32px, 3vw, 56px); line-height: 1.05; letter-spacing: -.035em">Ліцензія МОЗ та {em("сертифікати")}</h2><p style="font-size: 18px; line-height: 1.6; color: {MUTED}">Медична діяльність за ліцензією МОЗ України № [______]. Дипломи і сертифікати кожного спеціаліста — на сторінках лікарів.</p></div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px">
+    <div class="bslide bs-cert" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px">
       <div data-picture-slot="contain" style="aspect-ratio: 3 / 4; border-radius: 18px; background: {PAPER}; box-shadow: inset 0 0 0 1px {LINE}; display: grid; place-items: center; color: {GREEN_D}; font-weight: 600">Скан ліцензії</div>
-      {''.join(f'<div style="aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 20px 40px -24px rgba(16,34,24,.4)">{img(k, "Сертифікат спеціаліста", "width: 100%; height: 100%; object-fit: cover")}</div>' for k in ("DIP1", "DIP2"))}
+      {''.join(f'<div class="hv zm" style="aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 20px 40px -24px rgba(16,34,24,.4)">{img(k, "Сертифікат спеціаліста", "width: 100%; height: 100%; object-fit: cover", attrs='data-zoom="lic"')}</div>' for k in ("DIP1", "DIP2"))}
     </div>
   </div>
 </section>'''

@@ -164,6 +164,8 @@ html.lb-open{overflow:hidden}
   .hero-stats>div{padding-top:18px!important;gap:8px!important}
   .hero-stats>div>p:first-child{font-size:46px!important}
   .hero-stats>div>p:last-child{font-size:14px!important}
+  .g2m{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .g2m>:last-child:nth-child(odd){grid-column:span 2}
   /* «Усі …» — повноцінні кнопки */
   .lnk-all{display:flex!important;width:100%;justify-content:space-between;align-items:center;height:58px;padding:0 8px 0 22px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(19,24,15,.2);font-size:16px!important;line-height:1.2}
   .lnk-all.on-dark{box-shadow:inset 0 0 0 1.5px rgba(243,239,230,.3)}
@@ -215,6 +217,7 @@ html.lb-open{overflow:hidden}
   .bslide{display:flex!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:14px!important;margin-left:-20px;margin-right:-20px;padding:0 20px;scroll-padding-left:20px;scrollbar-width:none;overscroll-behavior-x:contain}
   .bslide::-webkit-scrollbar{display:none}
   .bslide>*{flex:0 0 84%;min-width:0;scroll-snap-align:start}
+  .bs-cert>*{flex-basis:64%!important}
   .bs-dots{display:flex!important}
   .show-s{display:flex!important}
   .ubar{flex-wrap:nowrap!important;gap:12px!important;min-height:42px!important}
