@@ -127,7 +127,7 @@ def faq():
       </details>'''
     return f'''<section id="faq" aria-labelledby="faq-title" style="{SEC}">
   <div style="{WRAP}; display: flex; flex-wrap: wrap; gap: 48px 96px">
-    <div style="flex: 1 1 420px; min-width: 0; align-self: flex-start; position: sticky; top: 130px; display: flex; flex-direction: column; gap: 28px">
+    <div class="stk" style="flex: 1 1 420px; min-width: 0; align-self: flex-start; position: sticky; top: 130px; display: flex; flex-direction: column; gap: 28px">
       {eyebrow("⟪Питання та відповіді‖Вопросы и ответы⟫")}
       <h2 id="faq-title" class="sr" style="{FD}; font-weight: 500; font-size: clamp(40px, 4.6vw, 88px); line-height: 1; letter-spacing: -.035em; color: {INK}; text-wrap: balance">⟪Поширені‖Частые⟫ {em("⟪запитання‖вопросы⟫")}</h2>
       <div style="display: flex; flex-direction: column; gap: 18px; margin-top: 12px; padding: 32px; border-radius: 30px; background: {FOREST}; color: {IVORY}">
@@ -203,7 +203,7 @@ def blog():
         {eyebrow("⟪Блог‖Блог⟫")}
         <h2 id="blog-title" class="sr" style="{FD}; font-weight: 500; font-size: clamp(40px, 4.6vw, 88px); line-height: 1; letter-spacing: -.035em; color: {INK}; text-wrap: balance">⟪Корисне для пацієнтів‖Полезное для пациентов⟫ {em("⟪і рідних‖и родных⟫")}</h2>
       </div>
-      <a href="#" class="lnk" style="display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; color: {INK}">⟪Усі статті‖Все статьи⟫<span class="ar" style="color: {GREEN}">{icon("arrowR", 20)}</span></a>
+      <div class="more-top"><a href="#" class="lnk" style="display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; color: {INK}">⟪Усі статті‖Все статьи⟫<span class="ar" style="color: {GREEN}">{icon("arrowR", 20)}</span></a></div>
     </div>
     <div style="margin-top: clamp(48px, 5vw, 80px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px 20px">{cards}</div>
   </div>
@@ -226,8 +226,8 @@ def contacts():
                 f'<span style="width: 48px; height: 48px; flex: none; border-radius: 50%; background: {SAGE}; color: {GREEN_D}; display: grid; place-items: center">{icon(ic, 20)}</span>'
                 f'<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: {MUTED}">{label}</span>{val}</div></div>')
 
-    phones = (f'<a href="{PHONE1_TEL}" style="{FD}; font-size: 26px; font-weight: 500; letter-spacing: -.02em; color: {INK}">{PHONE1}</a>'
-              f'<a href="{PHONE2_TEL}" style="font-size: 18px; font-weight: 500; color: {INK}">{PHONE2}</a>')
+    phones = (f'<a href="{PHONE1_TEL}" class="hd" style="{FD}; font-size: 26px; font-weight: 500; letter-spacing: -.02em; color: {INK}">{PHONE1}</a>'
+              f'<a href="{PHONE2_TEL}" class="hd" style="font-size: 18px; font-weight: 500; color: {INK}">{PHONE2}</a>')
     return f'''<section id="contacts" aria-labelledby="contacts-title" style="{SEC}">
   <div style="{WRAP}; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); gap: 56px 80px; align-items: start">
     <div style="display: flex; flex-direction: column; gap: 28px">
@@ -237,20 +237,20 @@ def contacts():
       <div style="display: flex; flex-direction: column; border-bottom: 1px solid {LINE}">
         {row("phone", "⟪Телефон, цілодобово‖Телефон, круглосуточно⟫", phones)}
         {row("pin", "⟪Адреса‖Адрес⟫", f'<span style="font-size: 18px; font-weight: 500; color: {INK}">{ADDR}</span>')}
-        {row("mail", "Email", f'<a href="mailto:{EMAIL}" style="font-size: 18px; font-weight: 500; color: {INK}">{EMAIL}</a>')}
+        {row("mail", "Email", f'<a href="mailto:{EMAIL}" class="hd" style="font-size: 18px; font-weight: 500; color: {INK}">{EMAIL}</a>')}
         {row("clock", "⟪Графік‖График⟫", f'<span style="font-size: 18px; font-weight: 500; color: {INK}">⟪Цілодобово, без вихідних‖Круглосуточно, без выходных⟫</span>')}
       </div>
       <div style="display: flex; align-items: center; gap: 16px"><span style="font-size: 15px; color: {MUTED}">⟪Пишіть у месенджери:‖Пишите в мессенджеры:⟫</span>{messengers(False, 44)}</div>
     </div>
     <div style="display: flex; flex-direction: column; gap: 16px">
-      <form class="sr" aria-labelledby="form-title" style="display: flex; flex-direction: column; gap: 20px; padding: clamp(28px, 3vw, 52px); border-radius: 36px; background: {FOREST}; color: {IVORY}">
-        <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+      <form class="sr cform" aria-labelledby="form-title" style="display: flex; flex-direction: column; gap: 20px; padding: clamp(24px, 3vw, 52px); border-radius: clamp(26px, 3vw, 36px); background: {FOREST}; color: {IVORY}">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px">
           <h3 id="form-title" style="{FD}; font-size: clamp(30px, 2.4vw, 44px); font-weight: 500; letter-spacing: -.035em; line-height: 1">⟪Передзвоніть мені‖Перезвоните мне⟫</h3>
           <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: {LIME}"><span class="pulse" style="width: 8px; height: 8px; border-radius: 50%; background: {LIME}"></span>⟪Онлайн‖Онлайн⟫</span>
         </div>
         <label style="display: flex; flex-direction: column; gap: 8px"><span style="{lab}">⟪Ваше ім’я‖Ваше имя⟫</span><input type="text" name="name" autocomplete="given-name" placeholder="⟪Можна не вказувати‖Можно не указывать⟫" style="{field}"></label>
         <label style="display: flex; flex-direction: column; gap: 8px"><span style="{lab}">⟪Телефон‖Телефон⟫</span><input type="tel" name="phone" autocomplete="tel" placeholder="+38 (0__) ___ __ __" style="{field}"></label>
-        <label style="display: flex; flex-direction: column; gap: 8px"><span style="{lab}">⟪Що турбує‖Что беспокоит⟫</span><select name="topic" style="{field}; appearance: none">{op}</select></label>
+        <label style="display: flex; flex-direction: column; gap: 8px"><span style="{lab}">⟪Що турбує‖Что беспокоит⟫</span><select name="topic" class="sel sel-d" style="{field}; appearance: none">{op}</select></label>
         <button type="button" class="btn btn-l" style="margin-top: 8px; display: inline-flex; align-items: center; justify-content: space-between; gap: 14px; height: 68px; padding: 0 10px 0 28px; border-radius: 999px; border: 0; background: {LIME}; color: {FOREST}; font-weight: 700; font-size: 17px">⟪Надіслати анонімно‖Отправить анонимно⟫<span class="ic" style="width: 48px; height: 48px; border-radius: 50%; background: {FOREST}; color: {LIME}; display: grid; place-items: center">{icon("arrow", 20, 1.8)}</span></button>
         <p style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: rgba(243,239,230,.7)">{icon("shield", 18)}⟪Дані не передаються третім особам.‖Данные не передаются третьим лицам.⟫</p>
       </form>
@@ -265,7 +265,7 @@ def final_cta():
     word = ''.join(f'<span style="display: inline-flex; align-items: center; gap: 48px; padding-right: 48px"><span>RECOVERY</span><span style="color: {LIME}; display: inline-flex">{icon("spark", 64, 1.2)}</span></span>' for _ in range(3))
     return f'''<section aria-labelledby="cta-title" style="background: {FOREST}; color: {IVORY}; padding-top: clamp(96px, 9vw, 170px); overflow: hidden; border-radius: clamp(28px, 3vw, 48px) clamp(28px, 3vw, 48px) 0 0">
   <div style="{WRAP}; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 32px">
-    {eyebrow("⟪Цілодобово · Анонімно · Без осуду‖Круглосуточно · Анонимно · Без осуждения⟫", True)}
+    <p class="cta-eb" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font-size: 13px; line-height: 1.5; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: {LIME}"><span>⟪Цілодобово‖Круглосуточно⟫</span><span aria-hidden="true">·</span><span>⟪Анонімно‖Анонимно⟫</span><span aria-hidden="true">·</span><span>⟪Без осуду‖Без осуждения⟫</span></p>
     <h2 id="cta-title" class="sr" style="{FD}; font-weight: 500; font-size: clamp(32px, 3vw, 56px); line-height: 1.08; letter-spacing: -.03em; max-width: 1100px; text-wrap: balance">⟪Один дзвінок — і ви вже не самі з цією проблемою‖Один звонок — и вы уже не одни с этой проблемой⟫</h2>
     <a href="{PHONE1_TEL}" class="big-tel sr" style="{FD}; font-size: clamp(54px, 10.5vw, 210px); font-weight: 400; line-height: .95; letter-spacing: -.055em; color: {IVORY}; white-space: nowrap">{PHONE1}</a>
     <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px">
@@ -298,14 +298,14 @@ def footer():
         cols += (f'<nav aria-label="{h}" style="display: flex; flex-direction: column; gap: 18px">'
                  f'<p style="font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: {LIME}">{h}</p>'
                  f'<ul style="display: flex; flex-direction: column; gap: 12px">{ls}</ul></nav>')
-    return f'''<footer style="background: {NIGHT}; color: {IVORY}; padding-top: clamp(72px, 6vw, 110px); padding-bottom: 40px">
+    return f'''<footer class="ftr" style="background: {NIGHT}; color: {IVORY}; padding-top: clamp(72px, 6vw, 110px); padding-bottom: 40px">
   <div style="{WRAP}">
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 48px 40px">
       <div class="span2" style="display: flex; flex-direction: column; gap: 22px; max-width: 440px">
         {img("LOGO_DARK", "RECOVERY", "height: 48px; width: auto; align-self: flex-start")}
         <p style="font-size: 16px; line-height: 1.6; color: rgba(243,239,230,.72)">⟪Приватний наркологічний і реабілітаційний центр у Києві. Лікування алкоголізму, наркоманії та ігроманії — вдома, амбулаторно і в стаціонарі.‖Частный наркологический и реабилитационный центр в Киеве. Лечение алкоголизма, наркомании и игромании — на дому, амбулаторно и в стационаре.⟫</p>
-        <a href="{PHONE1_TEL}" style="{FD}; font-size: 30px; font-weight: 500; letter-spacing: -.02em; color: {IVORY}">{PHONE1}</a>
-        <a href="{PHONE2_TEL}" style="font-size: 17px; color: rgba(243,239,230,.82)">{PHONE2}</a>
+        <a href="{PHONE1_TEL}" class="hl" style="{FD}; font-size: 30px; font-weight: 500; letter-spacing: -.02em; color: {IVORY}">{PHONE1}</a>
+        <a href="{PHONE2_TEL}" class="hl" style="font-size: 17px; color: rgba(243,239,230,.82)">{PHONE2}</a>
         <p style="font-size: 15px; color: rgba(243,239,230,.72)">{ADDR}</p>
         {messengers(True, 42)}
       </div>

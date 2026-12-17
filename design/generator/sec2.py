@@ -128,7 +128,7 @@ STEPS = [
 def steps():
     cards = ''
     for i, (t, d, im) in enumerate(STEPS):
-        cards += f'''<article style="position: sticky; top: {130 + i * 28}px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 28px; align-items: stretch; padding: clamp(28px, 2.6vw, 44px); border-radius: 34px; background: {IVORY if i % 2 == 0 else PAPER}; color: {INK}; box-shadow: 0 -30px 60px -40px rgba(0,0,0,.55)">
+        cards += f'''<article class="stk" style="position: sticky; top: {130 + i * 28}px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 28px; align-items: stretch; padding: clamp(28px, 2.6vw, 44px); border-radius: 34px; background: {IVORY if i % 2 == 0 else PAPER}; color: {INK}; box-shadow: 0 -30px 60px -40px rgba(0,0,0,.55)">
         <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 220px">
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
             <span style="{FD}; font-size: 15px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: {GREEN_D}">⟪Крок‖Шаг⟫ 0{i + 1}</span>
@@ -143,7 +143,7 @@ def steps():
       </article>'''
     return f'''<section id="steps" aria-labelledby="steps-title" style="background: {FOREST}; color: {IVORY}; {SEC}">
   <div style="{WRAP}; display: flex; flex-wrap: wrap; gap: 48px 80px">
-    <div style="flex: 1 1 440px; min-width: 0; align-self: flex-start; position: sticky; top: 130px; display: flex; flex-direction: column; gap: 28px">
+    <div class="stk" style="flex: 1 1 440px; min-width: 0; align-self: flex-start; position: sticky; top: 130px; display: flex; flex-direction: column; gap: 28px">
       {eyebrow("⟪5 кроків‖5 шагов⟫", True)}
       <h2 id="steps-title" class="sr" style="{FD}; font-weight: 500; font-size: clamp(40px, 4.6vw, 88px); line-height: 1; letter-spacing: -.035em; color: {IVORY}; text-wrap: balance">⟪Як проходить‖Как проходит⟫ {em("⟪лікування‖лечение⟫", True)}</h2>
       <p style="font-size: clamp(17px, 1.2vw, 20px); line-height: 1.6; color: rgba(243,239,230,.74); max-width: 520px">⟪Від першого дзвінка до життя без залежності. Ви завжди знаєте, що відбувається зараз і що буде далі.‖От первого звонка до жизни без зависимости. Вы всегда знаете, что происходит сейчас и что будет дальше.⟫</p>
@@ -210,6 +210,9 @@ def stationary():
       </div>
       <ul class="sr" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); column-gap: 40px">{fl}</ul>
     </div>
+  </div>
+  <div class="hpin" data-pin="gal"><div class="hpin-in">
+  <div style="{WRAP}">
     <div style="margin-top: clamp(48px, 5vw, 80px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
       <a href="#" class="lnk" style="display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; color: {INK}">⟪Уся фотогалерея‖Вся фотогалерея⟫<span class="ar" style="color: {GREEN}">{icon("arrowR", 20)}</span></a>
       <div style="display: flex; gap: 10px">
@@ -219,6 +222,7 @@ def stationary():
     </div>
   </div>
   <div ref="{{{{galRef}}}}" class="hs" style="margin-top: 28px; display: flex; gap: 18px; overflow-x: auto; padding-left: max(clamp(20px, 4vw, 64px), calc((100% - 1800px) / 2 + 64px)); padding-right: clamp(20px, 4vw, 64px); scroll-padding-left: max(clamp(20px, 4vw, 64px), calc((100% - 1800px) / 2 + 64px))">{gal}</div>
+  </div></div>
 </section>'''
 
 
@@ -260,7 +264,7 @@ def team():
         {eyebrow("⟪Спеціалісти‖Специалисты⟫")}
         <h2 id="team-title" class="sr" style="{FD}; font-weight: 500; font-size: clamp(40px, 4.6vw, 88px); line-height: 1; letter-spacing: -.035em; color: {INK}; text-wrap: balance">⟪Лікарі та психологи‖Врачи и психологи⟫ {em("⟪центру‖центра⟫")}</h2>
       </div>
-      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px"><a href="#" class="lnk" style="display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; color: {INK}">⟪Усі спеціалісти‖Все специалисты⟫<span class="ar" style="color: {GREEN}">{icon("arrowR", 20)}</span></a>{btn("⟪Записатися до лікаря‖Записаться к врачу⟫", "#consult", "g")}</div>
+      <div class="more-top" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px"><a href="#" class="lnk" style="display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; color: {INK}">⟪Усі спеціалісти‖Все специалисты⟫<span class="ar" style="color: {GREEN}">{icon("arrowR", 20)}</span></a>{btn("⟪Записатися до лікаря‖Записаться к врачу⟫", "#consult", "g")}</div>
     </div>
     <div style="margin-top: clamp(48px, 5vw, 80px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 40px 20px">{cards}</div>
     <div class="dips sr" style="margin-top: clamp(48px, 4vw, 72px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 48px; padding: clamp(22px, 2.4vw, 32px) clamp(20px, 2.6vw, 40px); border-radius: 30px; background: {IVORY}">

@@ -147,9 +147,9 @@ def lang_switch(lang, dark=True):
     ring = 'rgba(243,239,230,.24)' if dark else 'rgba(19,24,15,.2)'
     if lang == 'uk':
         a = f'<span aria-current="true" style="padding: 5px 10px; border-radius: 999px; font-weight: 700; {on}">UA</span>'
-        b = f'<a href="V6ru.dc.html" hreflang="ru" lang="ru" style="padding: 5px 10px; border-radius: 999px; font-weight: 600; {off}">RU</a>'
+        b = f'<a href="V6ru.dc.html" class="lang-a" hreflang="ru" lang="ru" style="padding: 5px 10px; border-radius: 999px; font-weight: 600; {off}">RU</a>'
     else:
-        a = f'<a href="V6.dc.html" hreflang="uk" lang="uk" style="padding: 5px 10px; border-radius: 999px; font-weight: 600; {off}">UA</a>'
+        a = f'<a href="V6.dc.html" class="lang-a" hreflang="uk" lang="uk" style="padding: 5px 10px; border-radius: 999px; font-weight: 600; {off}">UA</a>'
         b = f'<span aria-current="true" style="padding: 5px 10px; border-radius: 999px; font-weight: 700; {on}">RU</span>'
     return (f'<nav aria-label="⟪Мова сайту‖Язык сайта⟫" style="display: inline-flex; align-items: center; gap: 2px; padding: 3px; '
             f'border-radius: 999px; box-shadow: inset 0 0 0 1px {ring}; font-size: 12.5px; letter-spacing: .06em">{a}{b}</nav>')
@@ -160,7 +160,7 @@ def messengers(dark=True, size=34):
     ring = 'rgba(243,239,230,.24)' if dark else 'rgba(19,24,15,.18)'
     out = ''
     for ic, lab in (('tg', 'Telegram'), ('viber', 'Viber'), ('wa', 'WhatsApp')):
-        out += (f'<a href="#" aria-label="{lab}" class="btn" style="width: {size}px; height: {size}px; border-radius: 50%; '
+        out += (f'<a href="#" aria-label="{lab}" class="btn msg {"msg-d" if dark else "msg-l"}" style="width: {size}px; height: {size}px; border-radius: 50%; '
                 f'display: grid; place-items: center; color: {col}; box-shadow: inset 0 0 0 1px {ring}">{icon(ic, int(size*0.5))}</a>')
     return f'<div style="display: flex; gap: 8px">{out}</div>'
 
@@ -173,40 +173,42 @@ def header(lang, open_key=None):
     blog_drop = ''.join(
         f'<a href="#" class="ml" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 14px; color: {INK}; font-size: 15.5px; font-weight: 500">{t}<span class="ar" style="color: {GREEN}">{icon("arrowR", 16)}</span></a>'
         for t in BLOG_LINKS)
-    navs += (f'<a href="#prices" style="display: inline-flex; align-items: center; padding: 0 12px; font-size: 15.5px; font-weight: 500; color: {INK}">⟪Ціни‖Цены⟫</a>'
+    navs += (f'<a href="#prices" class="nl" style="display: inline-flex; align-items: center; padding: 0 12px; font-size: 15.5px; font-weight: 500; color: {INK}">⟪Ціни‖Цены⟫</a>'
              f'<div class="ni ni-r" style="display: flex; align-items: stretch">'
              f'<a href="#blog" aria-haspopup="true" style="display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; font-size: 15.5px; font-weight: 500; color: {INK}">⟪Блог‖Блог⟫'
              f'<span class="chev" style="display: inline-flex">{icon("chev", 16, 1.8)}</span></a>'
              f'<div class="drop" style="padding: 8px; background: {PAPER}; border: 1px solid rgba(19,24,15,.08); border-radius: 0 0 22px 22px; box-shadow: 0 40px 70px -40px rgba(16,34,24,.45); display: flex; flex-direction: column; gap: 2px">{blog_drop}</div></div>'
-             f'<a href="#contacts" style="display: inline-flex; align-items: center; padding: 0 12px; font-size: 15.5px; font-weight: 500; color: {INK}">⟪Контакти‖Контакты⟫</a>')
+             f'<a href="#contacts" class="nl" style="display: inline-flex; align-items: center; padding: 0 12px; font-size: 15.5px; font-weight: 500; color: {INK}">⟪Контакти‖Контакты⟫</a>')
     static_panel = mega_panel(open_key, static=True) if open_key else ''
     return f'''<div style="background: {FOREST}; color: {IVORY}; font-size: 13.5px">
-  <div style="{WRAP}; min-height: 46px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; padding-top: 6px; padding-bottom: 6px">
-    <p style="display: inline-flex; align-items: center; gap: 12px; color: {IVORY}"><span class="pulse" style="width: 8px; height: 8px; border-radius: 50%; background: {LIME}"></span>⟪Нарколог на зв’язку цілодобово‖Нарколог на связи круглосуточно⟫<span class="hide-s" style="opacity: .5">/</span><span class="hide-s">⟪Анонімно‖Анонимно⟫</span><span class="hide-s" style="opacity: .5">/</span><span class="hide-s">⟪Виїзд по Києву‖Выезд по Киеву⟫</span></p>
+  <div class="ubar" style="{WRAP}; min-height: 46px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; padding-top: 6px; padding-bottom: 6px">
+    <p class="ubar-t" style="display: inline-flex; align-items: center; gap: 12px; color: {IVORY}"><span class="pulse" style="width: 8px; height: 8px; border-radius: 50%; background: {LIME}"></span>⟪Нарколог на зв’язку цілодобово‖Нарколог на связи круглосуточно⟫<span class="hide-s" style="opacity: .5">/</span><span class="hide-s">⟪Анонімно‖Анонимно⟫</span><span class="hide-s" style="opacity: .5">/</span><span class="hide-s">⟪Виїзд по Києву‖Выезд по Киеву⟫</span></p>
     <div style="margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px">
-      <a href="#contacts" class="hide-m" style="display: inline-flex; align-items: center; gap: 8px; color: {IVORY}">{icon("pin", 16)}{ADDR}</a>
-      <a href="mailto:{EMAIL}" class="hide-m" style="display: inline-flex; align-items: center; gap: 8px; color: {IVORY}">{icon("mail", 16)}{EMAIL}</a>
+      <a href="#contacts" class="hide-m hl" style="display: inline-flex; align-items: center; gap: 8px; color: {IVORY}">{icon("pin", 16)}{ADDR}</a>
+      <a href="mailto:{EMAIL}" class="hide-m hl" style="display: inline-flex; align-items: center; gap: 8px; color: {IVORY}">{icon("mail", 16)}{EMAIL}</a>
       <span class="hide-s">{messengers(True, 32)}</span>
       @@LANGSW@@
     </div>
   </div>
 </div>
 <header style="position: sticky; top: 0; z-index: 50; background: rgba(243,239,230,.88); backdrop-filter: saturate(1.4) blur(18px); -webkit-backdrop-filter: saturate(1.4) blur(18px); border-bottom: 1px solid rgba(19,24,15,.08)">
-  <div style="{WRAP}; display: flex; align-items: stretch; gap: 18px; min-height: 92px">
-    <a href="#top" aria-label="⟪RECOVERY — на головну‖RECOVERY — на главную⟫" style="display: flex; align-items: center; flex: none">{img("LOGO", "RECOVERY", "height: 46px; width: auto")}</a>
+  <div class="hdr-in" style="{WRAP}; display: flex; align-items: stretch; gap: 18px; min-height: 92px">
+    <a href="#top" aria-label="⟪RECOVERY — на головну‖RECOVERY — на главную⟫" style="display: flex; align-items: center; flex: none">{img("LOGO", "RECOVERY", "height: 46px; width: auto", "hdr-logo")}</a>
     <nav class="nav" aria-label="⟪Основне меню‖Основное меню⟫" style="display: flex; align-items: stretch; margin-left: auto">{navs}</nav>
     <div style="display: flex; align-items: center; gap: 18px; margin-left: auto">
-      <a href="{PHONE1_TEL}" class="hide-s" style="display: flex; flex-direction: column; line-height: 1.15; color: {INK}">
+      <a href="{PHONE1_TEL}" class="hide-s hd" style="display: flex; flex-direction: column; line-height: 1.15; color: {INK}">
         <span style="font-size: 19px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap">{PHONE1}</span>
         <span style="font-size: 12.5px; color: {MUTED}">⟪цілодобово, анонімно‖круглосуточно, анонимно⟫</span>
       </a>
       <span class="hide-l" style="display: flex; align-items: center">{btn("⟪Консультація 24/7‖Консультация 24/7⟫", "#contacts", "g", "s")}</span>
-      <button type="button" class="burger" aria-label="⟪Відкрити меню‖Открыть меню⟫" style="width: 52px; height: 52px; border-radius: 50%; border: 0; background: {INK}; color: {IVORY}; align-items: center; justify-content: center">{icon("menu", 22, 1.8)}</button>
+      <a href="{PHONE1_TEL}" class="show-s hdr-call" aria-label="⟪Подзвонити‖Позвонить⟫" style="width: 46px; height: 46px; border-radius: 50%; background: {GREEN}; color: #FFFFFF; align-items: center; justify-content: center">{icon("phone", 20)}</a>
+      <button type="button" class="burger" data-menu-open aria-controls="mnav" aria-expanded="false" aria-label="⟪Відкрити меню‖Открыть меню⟫" style="width: 52px; height: 52px; border-radius: 50%; border: 0; background: {INK}; color: {IVORY}; align-items: center; justify-content: center">{icon("menu", 22, 1.8)}</button>
     </div>
   </div>
   <span class="prog" aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: {GREEN}"></span>
   {static_panel}
-</header>'''
+</header>
+{mobile_nav() if not open_key else ''}'''
 
 
 # ---------------- HERO ----------------
@@ -228,8 +230,8 @@ def hero():
     return f'''<section id="top" aria-labelledby="hero-title" style="position: relative; padding-top: clamp(40px, 4vw, 72px); padding-bottom: clamp(72px, 7vw, 120px)">
   <div style="{WRAP}">
     <div class="fd" style="--d: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
-      <p style="display: inline-flex; align-items: center; gap: 12px; padding: 10px 18px 10px 12px; border-radius: 999px; background: {PAPER}; box-shadow: inset 0 0 0 1px {LINE}; font-size: 14.5px; font-weight: 500; color: {INK}">
-        <span style="display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: {FOREST}"><span class="pulse" style="width: 8px; height: 8px; border-radius: 50%; background: {LIME}"></span></span>⟪Наркологічний реабілітаційний центр RECOVERY‖Наркологический реабилитационный центр RECOVERY⟫</p>
+      <p class="hero-pill" style="display: inline-flex; align-items: center; gap: 12px; padding: 10px 18px 10px 12px; border-radius: 999px; background: {PAPER}; box-shadow: inset 0 0 0 1px {LINE}; font-size: 14.5px; font-weight: 500; color: {INK}">
+        <span style="display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: {FOREST}"><span class="pulse" style="width: 8px; height: 8px; border-radius: 50%; background: {LIME}"></span></span><span>⟪Наркологічний‖Наркологический⟫ <span class="hide-s">⟪реабілітаційний‖реабилитационный⟫ </span>⟪центр‖центр⟫ RECOVERY</span></p>
       <p class="hide-s" style="font-size: 14.5px; color: {MUTED}">⟪Ліцензія МОЗ України · Київ‖Лицензия МОЗ Украины · Киев⟫</p>
     </div>
     <div style="position: relative; margin-top: clamp(28px, 3vw, 48px)">
@@ -259,7 +261,7 @@ def hero():
         </div>
         <div class="hide-m" style="position: absolute; right: 28px; bottom: 28px; width: 360px; display: flex; flex-direction: column; gap: 12px; padding: 26px; border-radius: 26px; background: {PAPER}; color: {INK}">
           <p style="font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: {GREEN_D}">⟪Потрібна допомога зараз?‖Нужна помощь сейчас?⟫</p>
-          <a href="{PHONE1_TEL}" style="{FD}; font-size: 34px; font-weight: 500; letter-spacing: -.03em; color: {INK}">{PHONE1}</a>
+          <a href="{PHONE1_TEL}" class="hd" style="{FD}; font-size: 34px; font-weight: 500; letter-spacing: -.03em; color: {INK}">{PHONE1}</a>
           <p style="font-size: 15px; line-height: 1.5; color: {MUTED}">⟪Нарколог відповідає цілодобово. Розмова анонімна і ні до чого не зобов’язує.‖Нарколог отвечает круглосуточно. Разговор анонимный и ни к чему не обязывает.⟫</p>
         </div>
       </div>
@@ -366,7 +368,7 @@ def addictions():
     for n, t, sub, txt, links, im, alt in ROWS:
         ch = ''.join(f'<a href="#" class="row-chip" style="display: inline-flex; align-items: center; height: 38px; padding: 0 15px; border-radius: 999px; border: 1px solid rgba(19,24,15,.2); color: {INK}; font-size: 14px; font-weight: 500; white-space: nowrap">{c}</a>' for c in links)
         rows += f'''<article class="row sr" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px 48px; align-items: center; padding: clamp(28px, 2.6vw, 44px); border-radius: 32px; background: {PAPER}; color: {INK}">
-      <div style="display: flex; align-items: baseline; gap: 22px">
+      <div class="row-head" style="display: flex; align-items: baseline; gap: 22px">
         <span class="row-num" style="{FD}; font-size: 18px; font-weight: 500; color: {GREEN}">{n}</span>
         <div style="display: flex; flex-direction: column; gap: 8px">
           <h3 style="{FD}; font-size: clamp(36px, 3.4vw, 64px); font-weight: 500; letter-spacing: -.04em; line-height: 1">{t}</h3>
@@ -389,7 +391,7 @@ def addictions():
         {eyebrow("⟪З чим ми допомагаємо‖С чем мы помогаем⟫")}
         <h2 id="help-title" class="sr" style="{FD}; font-weight: 500; font-size: clamp(40px, 4.6vw, 88px); line-height: 1; letter-spacing: -.035em; color: {INK}; text-wrap: balance">⟪Лікуємо залежність,‖Лечим зависимость,⟫ {em("⟪а не лише її наслідки‖а не только её последствия⟫")}</h2>
       </div>
-      <a href="#" class="lnk" style="display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; color: {INK}">⟪Усі послуги та ціни‖Все услуги и цены⟫<span class="ar" style="color: {GREEN}">{icon("arrowR", 20)}</span></a>
+      <div class="more-top"><a href="#" class="lnk" style="display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; color: {INK}">⟪Усі послуги та ціни‖Все услуги и цены⟫<span class="ar" style="color: {GREEN}">{icon("arrowR", 20)}</span></a></div>
     </div>
     <div style="margin-top: clamp(48px, 5vw, 80px); display: flex; flex-direction: column; gap: 12px">{rows}</div>
     {cta_strip("⟪Не впевнені, чи це вже залежність?‖Не уверены, это уже зависимость?⟫", "⟪Розкажіть про ситуацію — нарколог безкоштовно оцінить її та підкаже наступний крок.‖Расскажите о ситуации — нарколог бесплатно оценит её и подскажет следующий шаг.⟫", False, ic="head")}
@@ -412,3 +414,37 @@ def manifesto():
     </div>
   </div>
 </section>'''
+
+
+def mobile_nav():
+    groups = ''
+    for k in ('home', 'stat', 'amb', 'rehab', 'about'):
+        m = MEGA[k]
+        links = ''.join(
+            f'<a href="#" class="mn-link" style="display: flex; align-items: center; gap: 14px; padding: 10px 4px; color: {INK}; font-size: 16px; font-weight: 500">'
+            f'<span style="width: 42px; height: 42px; flex: none; border-radius: 14px; background: {SAGE}; display: grid; place-items: center">{dicon(ic, 28)}</span>{t}</a>'
+            for (t, _), ic in zip(m['links'], m['icons']))
+        groups += (f'<details class="mn-g" style="border-top: 1px solid {LINE}"><summary style="display: flex; align-items: center; justify-content: space-between; padding: 18px 0; {FD}; font-size: 24px; font-weight: 500; letter-spacing: -.02em; color: {INK}">{m["nav"]}'
+                   f'<span class="pl" aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 50%; background: {PAPER}; display: grid; place-items: center">{icon("plus", 18, 1.8)}</span></summary>'
+                   f'<div style="display: flex; flex-direction: column; padding-bottom: 14px">{links}</div></details>')
+    blog = ''.join(f'<a href="#" class="mn-link" style="padding: 9px 4px; color: {INK}; font-size: 16px; font-weight: 500">{t}</a>' for t in BLOG_LINKS)
+    groups += (f'<details class="mn-g" style="border-top: 1px solid {LINE}"><summary style="display: flex; align-items: center; justify-content: space-between; padding: 18px 0; {FD}; font-size: 24px; font-weight: 500; letter-spacing: -.02em; color: {INK}">⟪Блог‖Блог⟫'
+               f'<span class="pl" aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 50%; background: {PAPER}; display: grid; place-items: center">{icon("plus", 18, 1.8)}</span></summary>'
+               f'<div style="display: flex; flex-direction: column; padding-bottom: 14px">{blog}</div></details>')
+    for t, h in (('⟪Ціни‖Цены⟫', '#prices'), ('⟪Контакти‖Контакты⟫', '#contacts')):
+        groups += f'<a href="{h}" class="mn-link" style="display: block; padding: 18px 0; border-top: 1px solid {LINE}; {FD}; font-size: 24px; font-weight: 500; letter-spacing: -.02em; color: {INK}">{t}</a>'
+    return f'''<div id="mnav" class="mnav" data-lenis-prevent role="dialog" aria-modal="true" aria-label="⟪Меню‖Меню⟫" style="position: fixed; inset: 0; z-index: 120; background: {IVORY}; overflow-y: auto; overscroll-behavior: contain">
+  <div style="min-height: 100%; display: flex; flex-direction: column; padding: 0 20px 32px">
+    <div style="position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; height: 72px; background: {IVORY}">
+      {img("LOGO", "RECOVERY", "height: 38px; width: auto")}
+      <button type="button" data-menu-close aria-label="⟪Закрити меню‖Закрыть меню⟫" style="width: 46px; height: 46px; border-radius: 50%; border: 0; background: {INK}; color: {IVORY}; display: grid; place-items: center">{icon("plus", 22, 1.8, "; transform: rotate(45deg)")}</button>
+    </div>
+    <nav aria-label="⟪Мобільне меню‖Мобильное меню⟫" style="border-bottom: 1px solid {LINE}">{groups}</nav>
+    <div style="margin-top: 28px; display: flex; flex-direction: column; gap: 18px">
+      <a href="{PHONE1_TEL}" class="hd" style="{FD}; font-size: 32px; font-weight: 500; letter-spacing: -.03em; color: {INK}">{PHONE1}</a>
+      <p style="margin-top: -12px; font-size: 14px; color: {MUTED}">⟪Цілодобово, анонімно‖Круглосуточно, анонимно⟫</p>
+      {btn("⟪Безкоштовна консультація‖Бесплатная консультация⟫", "#consult", "g")}
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">{messengers(False, 44)}@@LANGSW_LIGHT@@</div>
+    </div>
+  </div>
+</div>'''

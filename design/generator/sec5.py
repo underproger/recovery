@@ -91,7 +91,7 @@ def head(eb, h2_html, dark=False, right='', hid=''):
         {eyebrow(eb, dark)}
         <h2{idattr} class="sr" style="{FD}; font-weight: 500; font-size: clamp(36px, 3.8vw, 72px); line-height: 1.02; letter-spacing: -.035em; color: {col}; text-wrap: balance">{h2_html}</h2>
       </div>
-      {right}
+      {f'<div class="more-top">{right}</div>' if right else ''}
     </div>'''
 
 
@@ -172,7 +172,7 @@ def faq_block(items, title_html='Поширені <span>запитання</span
       </details>'''
     return f'''<section id="{sid}" style="background: {bg}; {SEC_I}">
   <div style="{WRAP}; display: flex; flex-wrap: wrap; gap: 40px 96px">
-    <div style="flex: 1 1 380px; min-width: 0; align-self: flex-start; position: sticky; top: 130px; display: flex; flex-direction: column; gap: 24px">
+    <div class="stk" style="flex: 1 1 380px; min-width: 0; align-self: flex-start; position: sticky; top: 130px; display: flex; flex-direction: column; gap: 24px">
       {eyebrow(eb)}
       <h2 class="sr" style="{FD}; font-weight: 500; font-size: clamp(36px, 3.8vw, 72px); line-height: 1.02; letter-spacing: -.035em; color: {INK}">{title_html}</h2>
       <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 8px; padding: 28px; border-radius: 28px; background: {FOREST}; color: {IVORY}">

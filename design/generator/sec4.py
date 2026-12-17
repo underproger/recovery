@@ -22,7 +22,7 @@ def cta_strip(title, sub, dark=False, btn_label='⟪Безкоштовна ко�
     else:
         bg, fg, mut, tile, kind = PAPER, INK, MUTED, SAGE, 'g'
         ring = 'inset 0 0 0 1px rgba(19,24,15,.08)'
-    return f'''<div class="sr" style="margin-top: clamp(32px, 3vw, 48px); display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; padding: clamp(22px, 2vw, 32px) clamp(22px, 2.4vw, 40px); border-radius: 30px; background: {bg}; box-shadow: {ring}; color: {fg}">
+    return f'''<div class="sr cta-strip" style="margin-top: clamp(32px, 3vw, 48px); display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; padding: clamp(22px, 2vw, 32px) clamp(22px, 2.4vw, 40px); border-radius: 30px; background: {bg}; box-shadow: {ring}; color: {fg}">
       <span class="hide-s" style="width: 76px; height: 76px; flex: none; border-radius: 24px; background: {tile}; color: {fg}; display: grid; place-items: center">{dicon(ic, 46)}</span>
       <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 6px">
         <p style="{FD}; font-size: clamp(22px, 1.7vw, 30px); font-weight: 500; letter-spacing: -.025em; line-height: 1.15">{title}</p>
@@ -135,7 +135,7 @@ def leadform():
         <p style="font-size: clamp(17px, 1.2vw, 20px); line-height: 1.6; color: rgba(243,239,230,.76); max-width: 560px">⟪Залиште номер — лікар передзвонить, вислухає без осуду, оцінить ситуацію і підкаже безпечний наступний крок.‖Оставьте номер — врач перезвонит, выслушает без осуждения, оценит ситуацию и подскажет безопасный следующий шаг.⟫</p>
         <ul style="display: flex; flex-direction: column; gap: 14px">{li}</ul>
         <div style="margin-top: auto; display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(243,239,230,.14)">
-          <div style="display: flex">{avatars}</div>
+          <div style="display: flex; flex: none">{avatars}</div>
           <p style="font-size: 15px; line-height: 1.45; color: rgba(243,239,230,.8)">⟪Відповідає черговий лікар-нарколог або психолог центру‖Отвечает дежурный врач-нарколог или психолог центра⟫</p>
         </div>
       </div>
@@ -152,8 +152,8 @@ def leadform():
           <label style="display: flex; flex-direction: column; gap: 8px"><span style="{lab}">⟪Ім’я‖Имя⟫</span><input type="text" name="name" autocomplete="given-name" placeholder="⟪Можна не вказувати‖Можно не указывать⟫" style="{field}"></label>
           <label style="display: flex; flex-direction: column; gap: 8px"><span style="{lab}">⟪Телефон‖Телефон⟫</span><input type="tel" name="phone" autocomplete="tel" placeholder="+38 (0__) ___ __ __" style="{field}"></label>
         </div>
-        <label style="display: flex; flex-direction: column; gap: 8px"><span style="{lab}">⟪Що турбує‖Что беспокоит⟫</span><select name="topic" style="{field}; appearance: none">{opts}</select></label>
-        <button type="button" class="btn btn-g" style="margin-top: 6px; display: inline-flex; align-items: center; justify-content: space-between; gap: 14px; height: 70px; padding: 0 10px 0 30px; border-radius: 999px; border: 0; background: {GREEN}; color: #FFFFFF; font-weight: 700; font-size: 17px">⟪Отримати безкоштовну консультацію‖Получить бесплатную консультацию⟫<span class="ic" style="width: 50px; height: 50px; border-radius: 50%; background: #FFFFFF; color: {GREEN}; display: grid; place-items: center">{icon("arrow", 20, 1.8)}</span></button>
+        <label style="display: flex; flex-direction: column; gap: 8px"><span style="{lab}">⟪Що турбує‖Что беспокоит⟫</span><select name="topic" class="sel" style="{field}; appearance: none">{opts}</select></label>
+        <button type="button" class="btn btn-g lf-btn" style="margin-top: 6px; align-self: flex-start; display: inline-flex; align-items: center; justify-content: space-between; gap: 18px; height: 70px; padding: 0 10px 0 30px; border-radius: 999px; border: 0; background: {GREEN}; color: #FFFFFF; font-weight: 700; font-size: 17px">⟪Отримати безкоштовну консультацію‖Получить бесплатную консультацию⟫<span class="ic" style="width: 50px; height: 50px; border-radius: 50%; background: #FFFFFF; color: {GREEN}; display: grid; place-items: center">{icon("arrow", 20, 1.8)}</span></button>
         <p style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: {MUTED}">{icon("shield", 18)}⟪Передзвонимо анонімно. Дані не передаються третім особам.‖Перезвоним анонимно. Данные не передаются третьим лицам.⟫</p>
         <p style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding-top: 18px; border-top: 1px solid {LINE}; font-size: 15px; color: {MUTED}">⟪Або зателефонуйте:‖Или позвоните:⟫ <a href="{PHONE1_TEL}" style="{FD}; font-size: 22px; font-weight: 500; color: {INK}">{PHONE1}</a></p>
       </form>

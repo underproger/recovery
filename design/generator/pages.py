@@ -100,7 +100,7 @@ def service_page():
     cc = ''.join(f'<li class="sr" style="display: flex; gap: 18px; padding: 22px 0; border-top: 1px solid {LINE}"><span style="width: 60px; height: 60px; flex: none; border-radius: 18px; background: {SAGE}; display: grid; place-items: center">{dicon(ic, 38)}</span><div style="display: flex; flex-direction: column; gap: 4px"><h3 style="{FD}; font-size: 22px; font-weight: 500; letter-spacing: -.02em">{t}</h3><p style="font-size: 16px; line-height: 1.55; color: {MUTED}">{d}</p></div></li>' for ic, t, d in comp)
     drip = f'''<section style="{SEC_I}">
   <div style="{WRAP}; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 40px 96px; align-items: start">
-    <div style="display: flex; flex-direction: column; gap: 24px; position: sticky; top: 130px">
+    <div class="stk" style="display: flex; flex-direction: column; gap: 24px; position: sticky; top: 130px">
       {eyebrow("Склад")}
       <h2 class="sr" style="{FD}; font-weight: 500; font-size: clamp(36px, 3.8vw, 72px); line-height: 1.02; letter-spacing: -.035em">Що входить {em("у крапельницю")}</h2>
       <p style="font-size: 18px; line-height: 1.6; color: {MUTED}">Склад лікар підбирає після огляду — з урахуванням тиску, стану серця, печінки та хронічних хвороб. Універсальної «крапельниці від запою» немає.</p>
@@ -492,7 +492,7 @@ def article_page():
 </section>
 <section style="padding-bottom: clamp(72px, 6vw, 112px)">
   <div style="{WRAP}; display: flex; flex-wrap: wrap; gap: 40px 96px">
-    <aside style="flex: 1 1 320px; max-width: 420px; align-self: flex-start; position: sticky; top: 130px; display: flex; flex-direction: column; gap: 16px">
+    <aside class="stk" style="flex: 1 1 320px; max-width: 420px; align-self: flex-start; position: sticky; top: 130px; display: flex; flex-direction: column; gap: 16px">
       <nav aria-label="Зміст статті" style="padding: 24px; border-radius: 26px; background: {PAPER}"><p style="font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: {GREEN_D}; margin-bottom: 10px">Зміст</p><ol>{tl}</ol></nav>
       <div style="display: flex; flex-direction: column; gap: 14px; padding: 26px; border-radius: 26px; background: {FOREST}; color: {IVORY}">
         <span style="width: 60px; height: 60px; border-radius: 18px; background: rgba(243,239,230,.1); display: grid; place-items: center">{dicon("chat", 38)}</span>
@@ -588,7 +588,7 @@ def contacts_page():
     req = f'''<section style="background: {PAPER}; {SEC_I}">
   <div style="{WRAP}; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 32px 96px">
     <div style="display: flex; flex-direction: column; gap: 22px">{eyebrow("Реквізити")}<h2 class="sr" style="{FD}; font-weight: 500; font-size: clamp(32px, 3vw, 56px); line-height: 1.05; letter-spacing: -.035em">Юридична інформація</h2></div>
-    <dl style="display: flex; flex-direction: column">{''.join(f'<div style="display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid {LINE}"><dt style="font-size: 15px; color: {MUTED}">{k}</dt><dd style="font-size: 17px; font-weight: 500">{v}</dd></div>' for k, v in [("Юридична особа", "ТОВ «[назва]»"), ("Код ЄДРПОУ", "[________]"), ("Ліцензія", "МОЗ України № [______] від [дата]"), ("Адреса провадження", "м. Київ, вул. Григорія Гуляницького, 29б")])}</dl>
+    <dl style="display: flex; flex-direction: column">{''.join(f'<div class="dl-row" style="display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 6px 16px; padding: 18px 0; border-top: 1px solid {LINE}"><dt style="font-size: 15px; color: {MUTED}">{k}</dt><dd style="font-size: 17px; font-weight: 500">{v}</dd></div>' for k, v in [("Юридична особа", "ТОВ «[назва]»"), ("Код ЄДРПОУ", "[________]"), ("Ліцензія", "МОЗ України № [______] від [дата]"), ("Адреса провадження", "м. Київ, вул. Григорія Гуляницького, 29б")])}</dl>
   </div>
 </section>'''
     return ['\n'.join([H(), hero, mapsec, leadform(), req, footer()])]

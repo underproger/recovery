@@ -5,6 +5,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from common import *
 import build
 import pages
+import sitelayer
 
 OUT = sys.argv[1]
 D = '/tmp/claude-tool-results/a0ba1b2e-6964-5864-9a2c-2e9351c3664a/'
@@ -47,6 +48,7 @@ NAMES = {
     'DIP1': 'cert-ihnatchenko', 'DIP2': 'diploma-maheria-1', 'DIP3': 'diploma-maheria-2', 'DIP4': 'diploma-maznychenko',
 }
 ID2KEY = {v: k for k, v in IMG.items()}
+MAP_SRC = ('https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3017.428195280674!2d30.457477!3d50.389273499999994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40d4c91edcd0fa0d%3A0x2a2d1afa3161ae44!2z0LLRg9C7LiDQk9GA0LjQs9C-0YDRltGPINCT0YPQu9GP0L3QuNGG0YzQutC-0LPQviwgMjksINCa0LjRl9CyLCAwMjAwMA!5e1!3m2!1sru!2sua!4v1797498013918!5m2!1sru!2sua')
 
 PAGES_UA = {
     'service': 'pages/vyvedennia-z-zapoiu-vdoma.html', 'hub': 'pages/statsionar.html', 'prices': 'pages/tsiny.html',
@@ -95,6 +97,15 @@ def wire(html, prefix, lang):
         html = html.replace(f'onClick="{{{{{k}Prev}}}}"', f'data-scroll="{k}" data-dir="-1"')
         html = html.replace(f'onClick="{{{{{k}Next}}}}"', f'data-scroll="{k}" data-dir="1"')
     assert '{{' not in html, re.findall(r'.{40}\{\{.{40}', html)[:3]
+    # live Google map instead of the design placeholder
+    def mapf(m):
+        style = m.group(1)
+        size = re.search(r'(aspect-ratio: [^;]+|height: [^;]+);', style).group(1)
+        rad = re.search(r'border-radius: ([^;]+);', style).group(1)
+        return (f'<iframe class="map-frame" src="{MAP_SRC}" title="{"Карта: вул. Григорія Гуляницького, 29б, Київ" if lang == "uk" else "Карта: ул. Григория Гуляницкого, 29б, Киев"}" '
+                f'style="{size}; border-radius: {rad}" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>')
+    html, nmap = re.subn(r'<div data-picture-slot style="(width: 100%; [^"]*)">Карта Google Maps[^<]*</div>', mapf, html)
+    html = html.replace('class="txt-fill"', 'class="fill-text"')
     # language switch + logo
     html = html.replace('href="V6ru.dc.html"', f'href="{prefix}ru/index.html"').replace('href="V6.dc.html"', f'href="{prefix}index.html"')
     html = html.replace('href="#top" aria-label="RECOVERY', f'href="{prefix}{"ru/" if lang == "ru" else ""}index.html" aria-label="RECOVERY')
@@ -136,25 +147,11 @@ def page_doc(lang, key, body, prefix, canonical, alt=None):
 </head>
 <body>
 {body}
+<script src="{prefix}assets/js/vendor/lenis.min.js" defer></script>
 <script src="{prefix}assets/js/main.js" defer></script>
 </body>
 </html>
 '''
-
-
-MAIN_JS = r"""// RECOVERY — мінімальний JS для макета: слайдери відгуків і галереї.
-// Анімації — на CSS (scroll-driven animations у Chrome / Edge / Safari 26+; в інших браузерах сторінка просто статична).
-document.querySelectorAll('[data-scroll]').forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    var track = document.querySelector('[data-track="' + btn.dataset.scroll + '"]');
-    if (!track) return;
-    var first = track.firstElementChild;
-    var step = first ? first.getBoundingClientRect().width + 18 : track.clientWidth * 0.8;
-    track.scrollBy({ left: Number(btn.dataset.dir) * step, behavior: 'smooth' });
-  });
-});
-// TODO: мобільне меню (кнопка .burger) — у макеті не намальоване, зробити під час верстки.
-"""
 
 
 def main():
@@ -170,9 +167,12 @@ def main():
         ext = '.png' if 'LOGO' in k else '.jpg'
         shutil.copy(D + f, os.path.join(OUT, 'assets/img', NAMES[k] + ext))
     # css / js
-    css = CSS.replace('body{margin:0;background:#0B1810}', 'body{margin:0;background:#F3EFE6}')
+    css = CSS.replace('body{margin:0;background:#0B1810}', 'body{margin:0;background:#F3EFE6}') + sitelayer.SITE_CSS
     open(os.path.join(OUT, 'assets/css/style.css'), 'w').write('/* RECOVERY — стилі макета. Основні стилі блоків — інлайн у розмітці. */\n' + css.strip() + '\n')
-    open(os.path.join(OUT, 'assets/js/main.js'), 'w').write(MAIN_JS)
+    open(os.path.join(OUT, 'assets/js/main.js'), 'w').write(sitelayer.MAIN_JS)
+    os.makedirs(os.path.join(OUT, 'assets/js/vendor'), exist_ok=True)
+    shutil.copy('/home/claude/rc/vendor/node_modules/lenis/dist/lenis.min.js', os.path.join(OUT, 'assets/js/vendor/lenis.min.js'))
+    shutil.copy('/home/claude/rc/vendor/node_modules/lenis/LICENSE', os.path.join(OUT, 'assets/js/vendor/lenis.LICENSE.txt'))
     # homepage UA / RU (full page, not split)
     for lang, path, prefix, key, canon in (('uk', 'index.html', '', 'home_uk', 'https://recovery.clinic/'), ('ru', 'ru/index.html', '../', 'home_ru', 'https://recovery.clinic/ru/')):
         body = build.page(lang)

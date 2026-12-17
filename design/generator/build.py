@@ -98,7 +98,7 @@ ROOT = f'<div class="{{{{rootCls}}}}" style="background: {IVORY}; color: {INK}; 
 
 def wrap_part(lang, html, first=False):
     body = ROOT + '\n' + html + ('\n' + mobile_bar() if first else '') + '\n</div>'
-    body = body.replace('@@LANGSW@@', lang_switch(lang))
+    body = body.replace('@@LANGSW@@', lang_switch(lang)).replace('@@LANGSW_LIGHT@@', lang_switch(lang, False))
     return resolve(body, lang)
 
 
@@ -128,7 +128,7 @@ def menu_page():
             f'<div style="{WRAP}; padding-top: 96px"><p style="{FD}; font-size: 40px; font-weight: 500; letter-spacing: -.03em; color: {INK}">⟪Інші розділи мегаменю‖Другие разделы мегаменю⟫</p>'
             f'<p style="margin-top: 10px; font-size: 17px; color: {MUTED}">⟪Відкриваються при наведенні на пункт меню (у режимі перегляду).‖Открываются при наведении на пункт меню (в режиме просмотра).⟫</p></div>'
             + others + '</div>')
-    body = body.replace('@@LANGSW@@', lang_switch(lang))
+    body = body.replace('@@LANGSW@@', lang_switch(lang)).replace('@@LANGSW_LIGHT@@', lang_switch(lang, False))
     return resolve(body, lang)
 
 

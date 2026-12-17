@@ -107,9 +107,9 @@ def icon(name, size=20, sw=1.6, extra=''):
 # ---------- small building blocks ----------
 def eyebrow(text, dark=False):
     col = LIME if dark else GREEN_D
-    return (f'<p style="display: inline-flex; align-items: center; gap: 14px; font-size: 13px; line-height: 1; '
+    return (f'<p class="eb" style="display: inline-flex; align-items: center; gap: 14px; font-size: 13px; line-height: 1; '
             f'font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: {col}">'
-            f'<span style="width: 36px; height: 1px; background: {col}"></span>{text}</p>')
+            f'<span style="width: 36px; height: 1px; flex: none; background: {col}"></span>{text}</p>')
 
 
 def h2(html, dark=False, size='clamp(40px, 4.6vw, 88px)', extra=''):
@@ -145,9 +145,9 @@ def btn(label, href='#contacts', kind='g', size='l', ico='arrow'):
 def phone_link(dark=False, size=22):
     col = IVORY if dark else INK
     ring = 'rgba(243,239,230,.24)' if dark else 'rgba(19,24,15,.18)'
-    return (f'<a href="{PHONE1_TEL}" class="btn" style="display: inline-flex; align-items: center; gap: 14px; '
+    return (f'<a href="{PHONE1_TEL}" class="btn {"tel-d" if dark else "tel"}" style="display: inline-flex; align-items: center; gap: 14px; '
             f'color: {col}; font-weight: 600; font-size: {size}px; letter-spacing: -.01em; white-space: nowrap">'
-            f'<span style="width: 52px; height: 52px; border-radius: 50%; box-shadow: inset 0 0 0 1px {ring}; '
+            f'<span class="tel-i" style="width: 52px; height: 52px; flex: none; border-radius: 50%; box-shadow: inset 0 0 0 1px {ring}; '
             f'display: grid; place-items: center; color: {LIME if dark else GREEN}">{icon("phone", 20)}</span>'
             f'{PHONE1}</a>')
 
@@ -220,7 +220,6 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .mq{animation:r-mq 44s linear infinite}
 .mq.slow{animation-duration:80s}
 .mq.rev{animation-direction:reverse}
-.mq-wrap:hover .mq{animation-play-state:paused}
 .pulse{animation:r-pulse 2.2s infinite}
 .float{animation:r-float 6s ease-in-out infinite}
 
