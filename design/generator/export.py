@@ -91,7 +91,7 @@ def wire(html, prefix, lang):
     # images
     html = re.sub(r'/_blob/([a-f0-9]{32})', lambda m: f'{prefix}assets/img/{NAMES[ID2KEY[m.group(1)]]}' + ('.png' if 'LOGO' in ID2KEY[m.group(1)] else '.jpg'), html)
     # DC holes -> plain attributes for main.js
-    html = html.replace('class="{{rootCls}}"', 'class="page rc-motion"')
+    html = html.replace('class="{{rootCls}}"', 'class="page"')
     for k in ('rev', 'gal'):
         html = html.replace(f'ref="{{{{{k}Ref}}}}"', f'data-track="{k}"')
         html = html.replace(f'onClick="{{{{{k}Prev}}}}"', f'data-scroll="{k}" data-dir="-1"')
@@ -106,6 +106,8 @@ def wire(html, prefix, lang):
                 f'style="{size}; border-radius: {rad}" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>')
     html, nmap = re.subn(r'<div data-picture-slot style="(width: 100%; [^"]*)">Карта Google Maps[^<]*</div>', mapf, html)
     html = html.replace('class="txt-fill"', 'class="fill-text"')
+    # section paddings scale down on phones (--sk in style.css)
+    html = re.sub(r'(padding(?:-top|-bottom)?): clamp\((\d+)px,', lambda m: f'{m.group(1)}: clamp(calc({m.group(2)}px * var(--sk, 1)),' if int(m.group(2)) >= 40 else m.group(0), html)
     # language switch + logo
     html = html.replace('href="V6ru.dc.html"', f'href="{prefix}ru/index.html"').replace('href="V6.dc.html"', f'href="{prefix}index.html"')
     html = html.replace('href="#top" aria-label="RECOVERY', f'href="{prefix}{"ru/" if lang == "ru" else ""}index.html" aria-label="RECOVERY')
@@ -142,6 +144,7 @@ def page_doc(lang, key, body, prefix, canonical, alt=None):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:locale" content="{"uk_UA" if lang == "uk" else "ru_UA"}">
 <meta name="theme-color" content="#102218">
+<script>document.documentElement.classList.add('js')</script>
 {FONTS}
 <link rel="stylesheet" href="{prefix}assets/css/style.css">
 </head>

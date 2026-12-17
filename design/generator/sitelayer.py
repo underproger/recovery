@@ -11,7 +11,8 @@ html.lenis,html.lenis body{height:auto}
 /* стрілки та іконки в посиланнях — рівно по центру рядка */
 .ar{display:inline-flex;align-items:center;justify-content:center;line-height:0;flex:none}
 .ar svg{display:block}
-.lnk{align-self:flex-start;line-height:1.3}
+.lnk{line-height:1.3}
+.btn .ic{flex:none}
 
 /* ховери */
 .hl,.nl,.hd{transition:color .3s}
@@ -32,15 +33,26 @@ html.lenis,html.lenis body{height:auto}
 .ni>a{transition:color .3s}
 
 /* заголовки секцій: поява рядками, як у банері */
-.wm{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .08em .14em;margin:0 -.08em -.14em}
-.wm>span{display:inline-block;transform:translateY(112%);transition:transform 1.15s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--l,0) * 110ms)}
+.wm{display:inline-block;vertical-align:baseline;padding-bottom:.22em;margin-bottom:-.22em;clip-path:inset(-.6em -.4em 0 -.4em)}
+h1 span[style*="1.14em"],h2 span[style*="1.14em"]{line-height:.88}
+h1 span[style*="1.14em"] .wm,h2 span[style*="1.14em"] .wm{padding-bottom:.34em;margin-bottom:-.34em}
+.wm>span{display:inline-block;transform:translateY(130%);transition:transform 1.15s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--l,0) * 110ms)}
 .rv-in .wm>span{transform:none}
+
+/* поява блоків при прокрутці (JS, IntersectionObserver) */
+.js .sr,.js .sr2{opacity:0;transform:translateY(36px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1.2s cubic-bezier(.16,1,.3,1);transition-delay:var(--rd,0ms)}
+.js .sr.in,.js .sr2.in{opacity:1;transform:none}
+.js .sr-clip{clip-path:inset(9% 6% 9% 6% round 56px);transition:clip-path 1.6s cubic-bezier(.16,1,.3,1)}
+.js .sr-clip.in{clip-path:inset(0 0 0 0 round 36px)}
+.px img{will-change:transform}
+@media (prefers-reduced-motion:reduce){.js .sr,.js .sr2{opacity:1!important;transform:none!important}.js .sr-clip{clip-path:none!important}.wm>span{transform:none!important}}
 
 /* маніфест: заливка рядок за рядком */
 .fill-text .fw{color:transparent!important;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(90deg,var(--fc,#13180F) 0 50%,rgba(19,24,15,.16) 50% 100%);background-size:200% 100%;background-repeat:no-repeat;background-position:100% 0}
 
 /* стаціонар: горизонтальна галерея гортається скролом сторінки */
 .hpin.on .hpin-in{position:sticky;top:var(--pt,96px)}
+.hpin.on .zm{height:max(220px,min(clamp(320px,30vw,560px),calc(100vh - 340px)))!important}
 .hpin.on [data-track="gal"]{overflow-x:hidden!important;scroll-snap-type:none!important;scroll-behavior:auto!important}
 
 /* відгуки: нескінченна карусель */
@@ -84,6 +96,7 @@ html.menu-open{overflow:hidden}
   .stk+.stk{margin-top:0}
 }
 @media (max-width:760px){
+  :root{--sk:.6}
   .show-s{display:flex!important}
   .ubar{flex-wrap:nowrap!important;gap:12px!important;min-height:42px!important}
   .ubar-t{min-width:0;font-size:12.5px;gap:10px!important;white-space:nowrap}
@@ -91,21 +104,26 @@ html.menu-open{overflow:hidden}
   .hdr-in{min-height:68px!important;gap:10px!important}
   .hdr-logo{height:36px!important}
   .burger{width:46px!important;height:46px!important;padding:0!important;justify-content:center!important}
+  #hero-title{font-size:min(44px,11.2vw)!important}
   .hero-pill{font-size:13px!important;line-height:1.35;padding:8px 14px 8px 8px!important;border-radius:20px!important}
   .row-head{flex-direction:column!important;align-items:flex-start!important;gap:10px!important}
   .row-head>*{max-width:100%}
   .eb{line-height:1.35!important}
   .btn-g,.btn-l,.btn-o{max-width:100%;white-space:normal!important;line-height:1.2;text-align:left}
   .cta-strip>div:last-child{width:100%}
-  .cta-strip>div:last-child>.btn{width:100%;justify-content:space-between;padding-left:22px!important}
-  .tight{padding-top:12px!important}
+  .cta-strip{padding:20px 18px!important;gap:18px!important}
+  .cta-strip>div:last-child>.btn-g,.cta-strip>div:last-child>.btn-l{width:100%;justify-content:space-between;gap:12px!important;padding-left:20px!important;padding-right:8px!important;font-size:15px!important}
+  .cta-strip .btn-g .ic,.cta-strip .btn-l .ic{width:42px!important;height:42px!important}
+  .tight{padding-top:8px!important}
   .totop{width:48px;height:48px;bottom:88px;right:14px}
-  .lf-btn{width:100%;font-size:15px!important;padding-left:22px!important}
+  .lf-btn{width:100%;font-size:15px!important;padding-left:22px!important;gap:12px!important}
+  .lf-who{flex-wrap:wrap}
+  .lf-who>p{flex:1 1 200px}
+  .sel{font-size:16px!important;padding-left:16px!important;padding-right:40px!important;background-position:right 14px center!important}
   .cta-eb{font-size:12px!important;letter-spacing:.1em!important;column-gap:10px!important}
   .ftr{padding-bottom:112px!important}
   .map-frame{min-height:340px}
   .dl-row{grid-template-columns:1fr!important;gap:4px!important}
-  .wm{padding-bottom:.16em;margin-bottom:-.16em}
 }
 """
 
@@ -196,6 +214,57 @@ MAIN_JS = r"""/* RECOVERY — скрипти верстки.
     headSets.forEach(function (s) { io.observe(s.el); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(setLines);
   }
+
+  /* ---------- поява блоків (замість CSS scroll-timeline — однаково в усіх браузерах) ---------- */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.sr, .sr2, .sr-clip'));
+  var settle = function (el) { el.classList.remove('sr', 'sr2', 'sr-clip', 'in'); el.style.removeProperty('--rd'); };
+  if (reduce || !('IntersectionObserver' in window)) revealEls.forEach(settle);
+  else {
+    var rio = new IntersectionObserver(function (ents) {
+      var batch = ents.filter(function (en) { return en.isIntersecting; }).map(function (en) { return en.target; });
+      batch.sort(function (a, b) { var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return (ra.top - rb.top) || (ra.left - rb.left); });
+      batch.forEach(function (el, i) {
+        var d = Math.min(i, 5) * 90;
+        el.style.setProperty('--rd', d + 'ms');
+        el.classList.add('in');
+        rio.unobserve(el);
+        setTimeout(function () { settle(el); }, 1700 + d);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    revealEls.forEach(function (el) { rio.observe(el); });
+  }
+
+  /* ---------- паралакс, зум банера, прогрес у шапці ---------- */
+  var pxEls = Array.prototype.slice.call(document.querySelectorAll('.px img'));
+  var heroZoom = document.querySelector('.hero-zoom');
+  var progs = Array.prototype.slice.call(document.querySelectorAll('.prog'));
+  var motion = function () {
+    var y = window.scrollY, vh = window.innerHeight, max = document.documentElement.scrollHeight - vh;
+    progs.forEach(function (p) { p.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0).toFixed(4) + ')'; });
+    if (reduce) return;
+    if (heroZoom && y < 1400) heroZoom.style.transform = 'scale(' + (1 + 0.12 * Math.min(1, y / 1100)).toFixed(4) + ')';
+    pxEls.forEach(function (img) {
+      var r = img.parentNode.getBoundingClientRect();
+      if (r.bottom < -50 || r.top > vh + 50) return;
+      var p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+      img.style.transform = 'translateY(' + (-6 + 12 * p).toFixed(2) + '%) scale(1.14)';
+    });
+  };
+  onScroll(motion);
+  window.addEventListener('resize', motion);
+  motion();
+
+  /* ---------- карта: перезавантажити, якщо ширина суттєво змінилась (поворот екрана тощо) ---------- */
+  document.querySelectorAll('.map-frame').forEach(function (f) {
+    var w0 = f.getBoundingClientRect().width, t = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(t);
+      t = setTimeout(function () {
+        var w = f.getBoundingClientRect().width;
+        if (Math.abs(w - w0) > 120) { w0 = w; var s = f.src; f.src = 'about:blank'; f.src = s; }
+      }, 500);
+    });
+  });
 
   /* ---------- маніфест: заливка рядок за рядком ---------- */
   document.querySelectorAll('.fill-text').forEach(function (p) {

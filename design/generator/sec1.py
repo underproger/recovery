@@ -257,7 +257,7 @@ def hero():
         <div class="hide-s" style="position: absolute; left: 28px; bottom: 28px; max-width: 470px; display: flex; flex-direction: column; gap: 16px; padding: 24px 26px; border-radius: 26px; background: rgba(16,34,24,.6); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: {IVORY}">
           <div style="display: flex">{avatars}</div>
           <p style="font-size: 17px; line-height: 1.5">⟪Нарколог, невролог і психологи — одна команда і один план лікування для кожного пацієнта.‖Нарколог, невролог и психологи — одна команда и один план лечения для каждого пациента.⟫</p>
-          <a href="#team" class="lnk" style="display: inline-flex; align-items: center; gap: 10px; color: {LIME}; font-weight: 600">⟪Познайомитися з лікарями‖Познакомиться с врачами⟫<span class="ar">{icon("arrowR", 18)}</span></a>
+          <a href="#team" class="lnk" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; color: {LIME}; font-weight: 600">⟪Познайомитися з лікарями‖Познакомиться с врачами⟫<span class="ar">{icon("arrowR", 18)}</span></a>
         </div>
         <div class="hide-m" style="position: absolute; right: 28px; bottom: 28px; width: 360px; display: flex; flex-direction: column; gap: 12px; padding: 26px; border-radius: 26px; background: {PAPER}; color: {INK}">
           <p style="font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: {GREEN_D}">⟪Потрібна допомога зараз?‖Нужна помощь сейчас?⟫</p>

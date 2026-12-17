@@ -134,7 +134,7 @@ def leadform():
         <h2 id="consult-title" style="{FD}; font-weight: 500; font-size: clamp(36px, 3.6vw, 68px); line-height: 1.02; letter-spacing: -.035em; text-wrap: balance">⟪Порадьтеся з наркологом —‖Посоветуйтесь с наркологом —⟫ {em("⟪це безкоштовно‖это бесплатно⟫", True)}</h2>
         <p style="font-size: clamp(17px, 1.2vw, 20px); line-height: 1.6; color: rgba(243,239,230,.76); max-width: 560px">⟪Залиште номер — лікар передзвонить, вислухає без осуду, оцінить ситуацію і підкаже безпечний наступний крок.‖Оставьте номер — врач перезвонит, выслушает без осуждения, оценит ситуацию и подскажет безопасный следующий шаг.⟫</p>
         <ul style="display: flex; flex-direction: column; gap: 14px">{li}</ul>
-        <div style="margin-top: auto; display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(243,239,230,.14)">
+        <div class="lf-who" style="margin-top: auto; display: flex; align-items: center; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(243,239,230,.14)">
           <div style="display: flex; flex: none">{avatars}</div>
           <p style="font-size: 15px; line-height: 1.45; color: rgba(243,239,230,.8)">⟪Відповідає черговий лікар-нарколог або психолог центру‖Отвечает дежурный врач-нарколог или психолог центра⟫</p>
         </div>

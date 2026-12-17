@@ -84,6 +84,57 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(setLines);
   }
 
+  /* ---------- поява блоків (замість CSS scroll-timeline — однаково в усіх браузерах) ---------- */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.sr, .sr2, .sr-clip'));
+  var settle = function (el) { el.classList.remove('sr', 'sr2', 'sr-clip', 'in'); el.style.removeProperty('--rd'); };
+  if (reduce || !('IntersectionObserver' in window)) revealEls.forEach(settle);
+  else {
+    var rio = new IntersectionObserver(function (ents) {
+      var batch = ents.filter(function (en) { return en.isIntersecting; }).map(function (en) { return en.target; });
+      batch.sort(function (a, b) { var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return (ra.top - rb.top) || (ra.left - rb.left); });
+      batch.forEach(function (el, i) {
+        var d = Math.min(i, 5) * 90;
+        el.style.setProperty('--rd', d + 'ms');
+        el.classList.add('in');
+        rio.unobserve(el);
+        setTimeout(function () { settle(el); }, 1700 + d);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    revealEls.forEach(function (el) { rio.observe(el); });
+  }
+
+  /* ---------- паралакс, зум банера, прогрес у шапці ---------- */
+  var pxEls = Array.prototype.slice.call(document.querySelectorAll('.px img'));
+  var heroZoom = document.querySelector('.hero-zoom');
+  var progs = Array.prototype.slice.call(document.querySelectorAll('.prog'));
+  var motion = function () {
+    var y = window.scrollY, vh = window.innerHeight, max = document.documentElement.scrollHeight - vh;
+    progs.forEach(function (p) { p.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0).toFixed(4) + ')'; });
+    if (reduce) return;
+    if (heroZoom && y < 1400) heroZoom.style.transform = 'scale(' + (1 + 0.12 * Math.min(1, y / 1100)).toFixed(4) + ')';
+    pxEls.forEach(function (img) {
+      var r = img.parentNode.getBoundingClientRect();
+      if (r.bottom < -50 || r.top > vh + 50) return;
+      var p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+      img.style.transform = 'translateY(' + (-6 + 12 * p).toFixed(2) + '%) scale(1.14)';
+    });
+  };
+  onScroll(motion);
+  window.addEventListener('resize', motion);
+  motion();
+
+  /* ---------- карта: перезавантажити, якщо ширина суттєво змінилась (поворот екрана тощо) ---------- */
+  document.querySelectorAll('.map-frame').forEach(function (f) {
+    var w0 = f.getBoundingClientRect().width, t = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(t);
+      t = setTimeout(function () {
+        var w = f.getBoundingClientRect().width;
+        if (Math.abs(w - w0) > 120) { w0 = w; var s = f.src; f.src = 'about:blank'; f.src = s; }
+      }, 500);
+    });
+  });
+
   /* ---------- маніфест: заливка рядок за рядком ---------- */
   document.querySelectorAll('.fill-text').forEach(function (p) {
     if (reduce) return;
