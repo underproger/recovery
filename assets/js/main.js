@@ -310,7 +310,9 @@
     };
     track.addEventListener('pointerup', end);
     track.addEventListener('pointercancel', end);
-    track.addEventListener('lostpointercapture', end);
+    // на сенсорі браузер сам «захоплює» палець на картці; коли ми переносимо захоплення на трек,
+    // картка отримує lostpointercapture (подія спливає) — це не кінець свайпу
+    track.addEventListener('lostpointercapture', function (e) { if (e.target === track) end(e); });
     track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
     track.addEventListener('dragstart', function (e) { e.preventDefault(); });
   });
@@ -416,8 +418,122 @@
     root.querySelectorAll('section').forEach(function (s) {
       var prev = s.previousElementSibling;
       if (!prev || prev.tagName !== 'SECTION' || s.parentNode !== prev.parentNode) return;
+      if (s.id === 'consult' || prev.id === 'consult') return; // consult — повноширинна картка зі своїм фоном
       if (bg(prev) === bg(s) && !s.style.borderRadius && !prev.style.borderRadius) s.classList.add('tight');
     });
+  })();
+
+  /* ---------- перегляд фото: галереї, дипломи, сертифікати ---------- */
+  (function () {
+    var zoomImgs = Array.prototype.slice.call(document.querySelectorAll('img[data-zoom]'));
+    if (!zoomImgs.length) return;
+    var ua = doc.lang !== 'ru';
+    var svg = function (d) { return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+    var lb = document.createElement('div');
+    lb.className = 'lb';
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-label', ua ? 'Перегляд фото' : 'Просмотр фото');
+    lb.setAttribute('data-lenis-prevent', '');
+    lb.innerHTML =
+      '<div class="lb-top"><span class="lb-count" aria-live="polite"></span>' +
+      '<button type="button" class="lb-btn lb-close" aria-label="' + (ua ? 'Закрити' : 'Закрыть') + '">' + svg('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>') + '</button></div>' +
+      '<div class="lb-stage"><button type="button" class="lb-btn lb-prev" aria-label="' + (ua ? 'Попереднє фото' : 'Предыдущее фото') + '">' + svg('<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>') + '</button>' +
+      '<img class="lb-img" alt="" draggable="false">' +
+      '<button type="button" class="lb-btn lb-next" aria-label="' + (ua ? 'Наступне фото' : 'Следующее фото') + '">' + svg('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>') + '</button></div>' +
+      '<p class="lb-cap"></p>';
+    document.body.appendChild(lb);
+    var lbImg = lb.querySelector('.lb-img'), cap = lb.querySelector('.lb-cap'), cnt = lb.querySelector('.lb-count');
+    var stage = lb.querySelector('.lb-stage'), btnClose = lb.querySelector('.lb-close');
+    var list = [], cur = 0, opener = null;
+    var groupOf = function (name) {
+      var seen = {};
+      return zoomImgs.filter(function (im) {
+        if (im.getAttribute('data-zoom') !== name || im.closest('[aria-hidden="true"]')) return false;
+        var s = im.currentSrc || im.src;
+        if (seen[s]) return false;
+        seen[s] = 1; return true;
+      });
+    };
+    var captionOf = function (im) {
+      var fc = im.closest('figure') && im.closest('figure').querySelector('figcaption');
+      var t = fc ? (fc.querySelector('span') || fc).textContent : im.alt;
+      return (t || '').trim();
+    };
+    var show = function (i) {
+      cur = (i + list.length) % list.length;
+      var im = list[cur];
+      lbImg.classList.remove('ready');
+      var src = im.currentSrc || im.src;
+      lbImg.onload = function () { lbImg.classList.add('ready'); };
+      lbImg.src = src;
+      if (lbImg.complete && lbImg.naturalWidth) requestAnimationFrame(function () { lbImg.classList.add('ready'); });
+      lbImg.alt = im.alt || '';
+      cap.textContent = captionOf(im);
+      cnt.textContent = (cur + 1) + ' / ' + list.length;
+      [1, -1].forEach(function (d) { var n = list[(cur + d + list.length) % list.length]; if (n) { var p = new Image(); p.src = n.currentSrc || n.src; } });
+    };
+    var open = function (group, i, trigger) {
+      list = groupOf(group);
+      if (!list.length) return;
+      opener = trigger || null;
+      lb.classList.toggle('single', list.length < 2);
+      show(i || 0);
+      lb.classList.add('open');
+      doc.classList.add('lb-open');
+      if (lenis) lenis.stop();
+      btnClose.focus({ preventScroll: true });
+    };
+    var close = function () {
+      if (!lb.classList.contains('open')) return;
+      lb.classList.remove('open');
+      doc.classList.remove('lb-open');
+      if (lenis) lenis.start();
+      if (opener && opener.focus) opener.focus({ preventScroll: true });
+    };
+    zoomImgs.forEach(function (im) {
+      if (!im.closest('a, button')) { im.setAttribute('tabindex', '0'); im.setAttribute('role', 'button'); }
+      im.addEventListener('click', function (e) {
+        e.preventDefault();
+        var g = im.getAttribute('data-zoom');
+        var l = groupOf(g);
+        var s = im.currentSrc || im.src;
+        var k = l.findIndex(function (x) { return (x.currentSrc || x.src) === s; });
+        open(g, Math.max(0, k), im);
+      });
+      im.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); im.click(); } });
+    });
+    document.querySelectorAll('[data-zoom-open]').forEach(function (b) {
+      b.addEventListener('click', function (e) { e.preventDefault(); open(b.getAttribute('data-zoom-open'), 0, b); });
+    });
+    btnClose.addEventListener('click', close);
+    lb.querySelector('.lb-prev').addEventListener('click', function () { show(cur - 1); });
+    lb.querySelector('.lb-next').addEventListener('click', function () { show(cur + 1); });
+    document.addEventListener('keydown', function (e) {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft' && list.length > 1) show(cur - 1);
+      else if (e.key === 'ArrowRight' && list.length > 1) show(cur + 1);
+      else if (e.key === 'Tab') {
+        var f = Array.prototype.slice.call(lb.querySelectorAll('button')).filter(function (b) { return b.offsetParent && getComputedStyle(b).visibility !== 'hidden'; });
+        var i = f.indexOf(document.activeElement);
+        e.preventDefault();
+        f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+      }
+    });
+    // свайп: вліво/вправо — гортати, вниз — закрити; клік по фону — закрити
+    var px = 0, py = 0, moved = false, down = false;
+    stage.addEventListener('pointerdown', function (e) { if (e.target.closest('button')) return; down = true; moved = false; px = e.clientX; py = e.clientY; });
+    stage.addEventListener('pointermove', function (e) { if (down && (Math.abs(e.clientX - px) > 10 || Math.abs(e.clientY - py) > 10)) moved = true; });
+    stage.addEventListener('pointerup', function (e) {
+      if (!down) return;
+      down = false;
+      var dx = e.clientX - px, dy = e.clientY - py;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) && list.length > 1) show(cur + (dx < 0 ? 1 : -1));
+      else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) close();
+    });
+    stage.addEventListener('pointercancel', function () { down = false; });
+    stage.addEventListener('click', function (e) { if (!moved && e.target === stage) close(); });
   })();
 
   /* ---------- кнопка «вгору» ---------- */

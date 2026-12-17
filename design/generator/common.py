@@ -170,20 +170,27 @@ def spin_badge(text, size=180, bg=LIME, fg=FOREST, center_icon='arrow', href='#c
     tr = r - 22
     _RING[0] += 1
     rid = f'ring{_RING[0]}'
+    # the ring text always fits the circle exactly: size the font to the longest language variant
+    import math, re as _re
+    variants = _re.findall(r'⟪(.*?)‖(.*?)⟫', text)
+    n = max([len(text)] if not variants else [len(_re.sub(r'⟪(.*?)‖(.*?)⟫', lambda m: m.group(k), text)) for k in (1, 2)])
+    circ = 2 * math.pi * tr - 2
+    fsz = round(min(13.5, circ / (n * 0.86)), 1)
     return (f'<a href="{href}" aria-label="{label}" class="btn" style="position: relative; display: grid; place-items: center; '
             f'width: {size}px; height: {size}px; border-radius: 50%; background: {bg}; color: {fg}">'
             f'<svg aria-hidden="true" class="spin" width="{size}" height="{size}" viewBox="0 0 {size} {size}" '
             f'style="position: absolute; inset: 0">'
             f'<defs><path id="{rid}" d="M {r},{r} m -{tr},0 a {tr},{tr} 0 1,1 {2*tr},0 a {tr},{tr} 0 1,1 -{2*tr},0"/></defs>'
-            f'<text fill="{fg}" style="font-family: Onest, sans-serif; font-size: 13.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase">'
-            f'<textPath href="#{rid}">{text}</textPath></text></svg>'
+            f'<text fill="{fg}" style="font-family: Onest, sans-serif; font-size: {fsz}px; font-weight: 600; text-transform: uppercase">'
+            f'<textPath href="#{rid}" textLength="{circ:.1f}" lengthAdjust="spacing">{text}</textPath></text></svg>'
             f'<span style="width: {int(size*0.38)}px; height: {int(size*0.38)}px; border-radius: 50%; background: {fg}; color: {bg}; '
             f'display: grid; place-items: center">{icon(center_icon, 24, 1.8)}</span></a>')
 
 
-def img(key, alt, style, cls=''):
+def img(key, alt, style, cls='', attrs=''):
     c = f' class="{cls}"' if cls else ''
-    return f'<img src="{src(key)}" alt="{alt}"{c} style="{style}">'
+    a = f' {attrs}' if attrs else ''
+    return f'<img src="{src(key)}" alt="{alt}"{c}{a} style="{style}">'
 
 
 CSS = r"""

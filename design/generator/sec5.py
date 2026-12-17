@@ -276,9 +276,10 @@ def gallery_bento(items):
     for i, (k, cap) in enumerate(items):
         cls = 'hv sr span2 rspan2' if i == 0 else 'hv sr'
         cells += (f'<figure class="{cls}" style="position: relative; border-radius: 28px; overflow: hidden; min-height: 280px; background: {SAGE}">'
-                  f'<span class="zm" style="position: absolute; inset: 0; display: block">{img(k, cap, "width: 100%; height: 100%; object-fit: cover")}</span>'
+                  f'<span class="zm" style="position: absolute; inset: 0; display: block">{img(k, cap, "width: 100%; height: 100%; object-fit: cover", attrs='data-zoom="bento"')}</span>'
                   f'<figcaption style="position: absolute; left: 16px; bottom: 16px; padding: 9px 14px; border-radius: 999px; background: rgba(251,249,244,.92); font-size: 14px; font-weight: 600; color: {INK}">{cap}</figcaption></figure>')
-    return f'<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); grid-auto-rows: minmax(280px, auto); gap: 14px">{cells}</div>'
+    bcls = ' class="bento6"' if len(items) == 6 else ''
+    return f'<div{bcls} style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); grid-auto-rows: minmax(280px, auto); gap: 14px">{cells}</div>'
 
 
 def check_list(items, dark=False, ic='check'):

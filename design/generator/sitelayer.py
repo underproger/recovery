@@ -88,6 +88,35 @@ html.menu-open{overflow:hidden}
 .bs-dots button{width:8px;height:8px;border-radius:4px;border:0;padding:0;background:rgba(19,24,15,.2);cursor:pointer;transition:width .4s cubic-bezier(.16,1,.3,1),background-color .4s}
 .bs-dots button.on{width:26px;background:#4E7A25}
 
+/* перегляд фото (лайтбокс) */
+img[data-zoom],[data-zoom-open]{cursor:zoom-in}
+.zm:has(> img[data-zoom]){position:relative}
+.zm:has(> img[data-zoom])::after{content:"";position:absolute;right:14px;top:14px;width:42px;height:42px;border-radius:50%;background:rgba(251,249,244,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2313180F' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6'/%3E%3Cpath d='M9 21H3v-6'/%3E%3Cpath d='M21 3l-7 7'/%3E%3Cpath d='M3 21l7-7'/%3E%3C/svg%3E") center/18px no-repeat;opacity:0;transform:scale(.85);transition:opacity .35s,transform .5s cubic-bezier(.16,1,.3,1);pointer-events:none;z-index:2}
+.hv:hover .zm:has(> img[data-zoom])::after{opacity:1;transform:none}
+@media (hover:none){.zm:has(> img[data-zoom])::after{opacity:1;transform:none;width:36px;height:36px;right:12px;top:12px;background-size:16px}}
+.lb{position:fixed;inset:0;z-index:300;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:rgba(9,18,12,.95);color:#F3EFE6;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.lb.open{opacity:1;visibility:visible}
+.lb-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(14px,2vw,28px)}
+.lb-count{font-size:14px;letter-spacing:.08em;color:rgba(243,239,230,.7)}
+.lb-stage{position:relative;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 clamp(12px,7vw,120px);touch-action:pinch-zoom;user-select:none;-webkit-user-select:none}
+.lb-img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:14px;box-shadow:0 40px 90px -40px rgba(0,0,0,.8);opacity:0;transform:scale(.965);transition:opacity .35s,transform .6s cubic-bezier(.16,1,.3,1);-webkit-user-drag:none}
+.lb-img.ready{opacity:1;transform:none}
+.lb-btn{width:52px;height:52px;flex:none;border-radius:50%;border:1px solid rgba(243,239,230,.24);background:rgba(243,239,230,.06);color:#F3EFE6;display:grid;place-items:center;cursor:pointer;transition:background-color .3s,color .3s,border-color .3s}
+.lb-btn:hover{background:#C5E07A;border-color:#C5E07A;color:#102218}
+.lb-btn:focus-visible{outline:2px solid #C5E07A;outline-offset:3px}
+.lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%);z-index:2}
+.lb-prev{left:clamp(10px,2vw,32px)}
+.lb-next{right:clamp(10px,2vw,32px)}
+.lb.single .lb-prev,.lb.single .lb-next,.lb.single .lb-count{visibility:hidden}
+.lb-cap{min-height:24px;padding:14px 20px calc(18px + env(safe-area-inset-bottom));text-align:center;font-size:15px;line-height:1.4;color:rgba(243,239,230,.85)}
+html.lb-open{overflow:hidden}
+@media (max-width:760px){
+  .lb-stage{padding:0 10px}
+  .lb-prev,.lb-next{top:auto;bottom:-62px;transform:none;width:46px;height:46px}
+  .lb-prev{left:20px}.lb-next{right:20px}
+  .lb-cap{padding-left:80px;padding-right:80px;min-height:64px;display:flex;align-items:center;justify-content:center}
+}
+
 /* карта */
 .map-frame{display:block;width:100%;border:0;background:#E6EBDA}
 
@@ -96,6 +125,34 @@ html.menu-open{overflow:hidden}
 .sel-d{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23F3EFE6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important}
 .sel-d option{color:#13180F}
 
+/* сітки з тонкими лініями: кількість колонок ділить кількість карток — без порожніх сірих клітинок */
+.hg-8,.hg-4{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.hg-3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media (max-width:1280px){.hg-8,.hg-4{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:900px){.hg-3{grid-template-columns:minmax(0,1fr)!important}}
+
+/* фотогалерея з 6 фото: на десктопі рівно 2 рядки (велике фото 2×2 + 5 менших, одне з них широке) */
+.bento6{grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(2,clamp(260px,18vw,360px))!important;grid-auto-rows:auto!important}
+.bento6>*{min-height:0!important}
+.bento6>:nth-child(1){grid-column:span 2!important;grid-row:span 2!important}
+.bento6>:nth-child(5){grid-column:span 2!important}
+@media (max-width:1100px){
+  .bento6{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-rows:240px!important}
+  .bento6>:nth-child(5){grid-column:auto!important}
+}
+@media (max-width:760px){
+  .bento6{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:168px!important;gap:10px!important}
+  .bento6>:nth-child(1){grid-column:span 2!important;grid-row:span 1!important}
+  .bento6>:nth-child(1),.bento6>:nth-child(6){grid-column:span 2!important}
+  .bento6 figcaption{left:10px!important;bottom:10px!important;padding:6px 11px!important;font-size:12.5px!important}
+  .bento6>*{border-radius:20px!important}
+}
+
+/* consult: значок між колонками не заходить на поля форми */
+@media (min-width:1241px){
+  .lf-box>form.lf-pane{padding-left:clamp(100px,7.4vw,130px)!important}
+  .lf-box>.lf-pane:first-child{padding-right:clamp(100px,7.4vw,130px)!important}
+}
 @media (max-width:900px){
   .stk{position:static!important;top:auto!important}
   .stk+.stk{margin-top:0}
@@ -124,8 +181,7 @@ html.menu-open{overflow:hidden}
   .wb>div:last-child{gap:6px!important}
   /* consult — на всю ширину */
   .lf-wrap{padding-left:0!important;padding-right:0!important}
-  .lf-box{border-radius:0!important;box-shadow:none!important;border-bottom:1px solid rgba(19,24,15,.1)}
-  #consult{padding-top:0!important;padding-bottom:0!important}
+  .lf-box{border-radius:0!important;box-shadow:none!important}
   .lf-pane{padding:36px 20px!important;gap:22px!important}
   /* steps — компактні картки */
   .st-list{gap:12px!important}
@@ -142,6 +198,19 @@ html.menu-open{overflow:hidden}
   /* компактніші картки */
   .tm-ph{aspect-ratio:1 / 1!important;border-radius:24px!important}
   .card-up{border-radius:24px!important}
+  /* «Коли телефонувати 103» */
+  .danger-box{gap:18px!important;border-radius:24px!important}
+  .danger-box h3{font-size:22px!important;line-height:1.2!important}
+  .danger-box>div{gap:14px!important}
+  .danger-chip{height:auto!important;min-height:38px;padding:8px 14px!important;border-radius:16px!important;font-size:14px!important;line-height:1.35}
+  .btn-103{width:100%;justify-content:center;height:58px!important;font-size:17px!important}
+  /* склад крапельниці — 2 колонки */
+  .comp-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;border-bottom:0!important}
+  .comp-item{flex-direction:column;gap:12px!important;padding:18px 0 6px!important}
+  .comp-item>span{width:46px!important;height:46px!important;border-radius:14px!important}
+  .comp-item>span svg{width:30px;height:30px}
+  .comp-item h3{font-size:17px!important;line-height:1.2}
+  .comp-item p{font-size:13.5px!important;line-height:1.45!important}
   /* блог — слайдер */
   .bslide{display:flex!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:14px!important;margin-left:-20px;margin-right:-20px;padding:0 20px;scroll-padding-left:20px;scrollbar-width:none;overscroll-behavior-x:contain}
   .bslide::-webkit-scrollbar{display:none}
@@ -491,7 +560,9 @@ MAIN_JS = r"""/* RECOVERY — скрипти верстки.
     };
     track.addEventListener('pointerup', end);
     track.addEventListener('pointercancel', end);
-    track.addEventListener('lostpointercapture', end);
+    // на сенсорі браузер сам «захоплює» палець на картці; коли ми переносимо захоплення на трек,
+    // картка отримує lostpointercapture (подія спливає) — це не кінець свайпу
+    track.addEventListener('lostpointercapture', function (e) { if (e.target === track) end(e); });
     track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
     track.addEventListener('dragstart', function (e) { e.preventDefault(); });
   });
@@ -597,8 +668,122 @@ MAIN_JS = r"""/* RECOVERY — скрипти верстки.
     root.querySelectorAll('section').forEach(function (s) {
       var prev = s.previousElementSibling;
       if (!prev || prev.tagName !== 'SECTION' || s.parentNode !== prev.parentNode) return;
+      if (s.id === 'consult' || prev.id === 'consult') return; // consult — повноширинна картка зі своїм фоном
       if (bg(prev) === bg(s) && !s.style.borderRadius && !prev.style.borderRadius) s.classList.add('tight');
     });
+  })();
+
+  /* ---------- перегляд фото: галереї, дипломи, сертифікати ---------- */
+  (function () {
+    var zoomImgs = Array.prototype.slice.call(document.querySelectorAll('img[data-zoom]'));
+    if (!zoomImgs.length) return;
+    var ua = doc.lang !== 'ru';
+    var svg = function (d) { return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+    var lb = document.createElement('div');
+    lb.className = 'lb';
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-label', ua ? 'Перегляд фото' : 'Просмотр фото');
+    lb.setAttribute('data-lenis-prevent', '');
+    lb.innerHTML =
+      '<div class="lb-top"><span class="lb-count" aria-live="polite"></span>' +
+      '<button type="button" class="lb-btn lb-close" aria-label="' + (ua ? 'Закрити' : 'Закрыть') + '">' + svg('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>') + '</button></div>' +
+      '<div class="lb-stage"><button type="button" class="lb-btn lb-prev" aria-label="' + (ua ? 'Попереднє фото' : 'Предыдущее фото') + '">' + svg('<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>') + '</button>' +
+      '<img class="lb-img" alt="" draggable="false">' +
+      '<button type="button" class="lb-btn lb-next" aria-label="' + (ua ? 'Наступне фото' : 'Следующее фото') + '">' + svg('<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>') + '</button></div>' +
+      '<p class="lb-cap"></p>';
+    document.body.appendChild(lb);
+    var lbImg = lb.querySelector('.lb-img'), cap = lb.querySelector('.lb-cap'), cnt = lb.querySelector('.lb-count');
+    var stage = lb.querySelector('.lb-stage'), btnClose = lb.querySelector('.lb-close');
+    var list = [], cur = 0, opener = null;
+    var groupOf = function (name) {
+      var seen = {};
+      return zoomImgs.filter(function (im) {
+        if (im.getAttribute('data-zoom') !== name || im.closest('[aria-hidden="true"]')) return false;
+        var s = im.currentSrc || im.src;
+        if (seen[s]) return false;
+        seen[s] = 1; return true;
+      });
+    };
+    var captionOf = function (im) {
+      var fc = im.closest('figure') && im.closest('figure').querySelector('figcaption');
+      var t = fc ? (fc.querySelector('span') || fc).textContent : im.alt;
+      return (t || '').trim();
+    };
+    var show = function (i) {
+      cur = (i + list.length) % list.length;
+      var im = list[cur];
+      lbImg.classList.remove('ready');
+      var src = im.currentSrc || im.src;
+      lbImg.onload = function () { lbImg.classList.add('ready'); };
+      lbImg.src = src;
+      if (lbImg.complete && lbImg.naturalWidth) requestAnimationFrame(function () { lbImg.classList.add('ready'); });
+      lbImg.alt = im.alt || '';
+      cap.textContent = captionOf(im);
+      cnt.textContent = (cur + 1) + ' / ' + list.length;
+      [1, -1].forEach(function (d) { var n = list[(cur + d + list.length) % list.length]; if (n) { var p = new Image(); p.src = n.currentSrc || n.src; } });
+    };
+    var open = function (group, i, trigger) {
+      list = groupOf(group);
+      if (!list.length) return;
+      opener = trigger || null;
+      lb.classList.toggle('single', list.length < 2);
+      show(i || 0);
+      lb.classList.add('open');
+      doc.classList.add('lb-open');
+      if (lenis) lenis.stop();
+      btnClose.focus({ preventScroll: true });
+    };
+    var close = function () {
+      if (!lb.classList.contains('open')) return;
+      lb.classList.remove('open');
+      doc.classList.remove('lb-open');
+      if (lenis) lenis.start();
+      if (opener && opener.focus) opener.focus({ preventScroll: true });
+    };
+    zoomImgs.forEach(function (im) {
+      if (!im.closest('a, button')) { im.setAttribute('tabindex', '0'); im.setAttribute('role', 'button'); }
+      im.addEventListener('click', function (e) {
+        e.preventDefault();
+        var g = im.getAttribute('data-zoom');
+        var l = groupOf(g);
+        var s = im.currentSrc || im.src;
+        var k = l.findIndex(function (x) { return (x.currentSrc || x.src) === s; });
+        open(g, Math.max(0, k), im);
+      });
+      im.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); im.click(); } });
+    });
+    document.querySelectorAll('[data-zoom-open]').forEach(function (b) {
+      b.addEventListener('click', function (e) { e.preventDefault(); open(b.getAttribute('data-zoom-open'), 0, b); });
+    });
+    btnClose.addEventListener('click', close);
+    lb.querySelector('.lb-prev').addEventListener('click', function () { show(cur - 1); });
+    lb.querySelector('.lb-next').addEventListener('click', function () { show(cur + 1); });
+    document.addEventListener('keydown', function (e) {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft' && list.length > 1) show(cur - 1);
+      else if (e.key === 'ArrowRight' && list.length > 1) show(cur + 1);
+      else if (e.key === 'Tab') {
+        var f = Array.prototype.slice.call(lb.querySelectorAll('button')).filter(function (b) { return b.offsetParent && getComputedStyle(b).visibility !== 'hidden'; });
+        var i = f.indexOf(document.activeElement);
+        e.preventDefault();
+        f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+      }
+    });
+    // свайп: вліво/вправо — гортати, вниз — закрити; клік по фону — закрити
+    var px = 0, py = 0, moved = false, down = false;
+    stage.addEventListener('pointerdown', function (e) { if (e.target.closest('button')) return; down = true; moved = false; px = e.clientX; py = e.clientY; });
+    stage.addEventListener('pointermove', function (e) { if (down && (Math.abs(e.clientX - px) > 10 || Math.abs(e.clientY - py) > 10)) moved = true; });
+    stage.addEventListener('pointerup', function (e) {
+      if (!down) return;
+      down = false;
+      var dx = e.clientX - px, dy = e.clientY - py;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) && list.length > 1) show(cur + (dx < 0 ? 1 : -1));
+      else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) close();
+    });
+    stage.addEventListener('pointercancel', function () { down = false; });
+    stage.addEventListener('click', function (e) { if (!moved && e.target === stage) close(); });
   })();
 
   /* ---------- кнопка «вгору» ---------- */

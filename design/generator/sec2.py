@@ -110,7 +110,7 @@ def why():
         {btn("⟪Отримати консультацію‖Получить консультацию⟫", "#contacts", "g", "s")}
       </div>
     </div>
-    <div class="sr why-grid" style="margin-top: clamp(48px, 5vw, 80px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 1px; background: rgba(19,24,15,.16); border: 1px solid rgba(19,24,15,.16); border-radius: 32px; overflow: hidden">{cells}</div>
+    <div class="sr why-grid hg-8" style="margin-top: clamp(48px, 5vw, 80px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 1px; background: rgba(19,24,15,.16); border: 1px solid rgba(19,24,15,.16); border-radius: 32px; overflow: hidden">{cells}</div>
   </div>
 </section>'''
 
@@ -197,7 +197,7 @@ def stationary():
     gal = ''
     for k, cap, w in GALLERY:
         gal += (f'<figure class="hv" style="flex: none; width: min(86vw, {w}px); display: flex; flex-direction: column; gap: 14px">'
-                f'<span class="zm" style="display: block; height: clamp(320px, 30vw, 560px); border-radius: 28px">{img(k, cap, "width: 100%; height: 100%; object-fit: cover")}</span>'
+                f'<span class="zm" style="display: block; height: clamp(320px, 30vw, 560px); border-radius: 28px">{img(k, cap, "width: 100%; height: 100%; object-fit: cover", attrs='data-zoom="gal"')}</span>'
                 f'<figcaption style="display: flex; justify-content: space-between; gap: 12px; font-size: 15px; color: {MUTED}"><span style="color: {INK}; font-weight: 500">{cap}</span><span>RECOVERY</span></figcaption></figure>')
     return f'''<section id="stationary" aria-labelledby="stat-title" style="{SEC}">
   <div style="{WRAP}">
@@ -255,7 +255,7 @@ def team():
         </div>
       </article>'''
     dips = ''.join(
-        f'<img class="dip" src="{src(k)}" alt="⟪Диплом спеціаліста‖Диплом специалиста⟫" style="width: 76px; height: 102px; object-fit: cover; border-radius: 10px; box-shadow: 0 16px 30px -16px rgba(16,34,24,.5); transform: rotate({r}deg); margin-left: {"0" if j == 0 else "-14px"}; background: #fff">'
+        f'<img class="dip" data-zoom="dip" src="{src(k)}" alt="⟪Диплом спеціаліста‖Диплом специалиста⟫" style="width: 76px; height: 102px; object-fit: cover; border-radius: 10px; box-shadow: 0 16px 30px -16px rgba(16,34,24,.5); transform: rotate({r}deg); margin-left: {"0" if j == 0 else "-14px"}; background: #fff">'
         for j, (k, r) in enumerate((('DIP1', -6), ('DIP2', 3), ('DIP3', -2), ('DIP4', 5))))
     return f'''<section id="team" aria-labelledby="team-title" style="background: {PAPER}; {SEC}">
   <div style="{WRAP}">
@@ -273,7 +273,7 @@ def team():
         <p style="{FD}; font-size: 24px; font-weight: 500; letter-spacing: -.02em; color: {INK}">⟪Дипломи та сертифікати‖Дипломы и сертификаты⟫</p>
         <p style="font-size: 16px; color: {MUTED}">⟪Документи кожного спеціаліста — на сторінці лікаря.‖Документы каждого специалиста — на странице врача.⟫</p>
       </div>
-      {btn("⟪Переглянути документи‖Посмотреть документы⟫", "#", "o", "s")}
+      {btn("⟪Переглянути документи‖Посмотреть документы⟫", "#", "o", "s").replace('<a ', '<a data-zoom-open="dip" ', 1)}
     </div>
   </div>
 </section>'''

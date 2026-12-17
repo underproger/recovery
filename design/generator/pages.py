@@ -69,12 +69,12 @@ def service_page():
         <div style="margin-top: 22px">{link_more("Наркологічний стаціонар", True)}</div>
       </article>
     </div>
-    <div class="sr" style="margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; padding: clamp(26px, 2.6vw, 40px); border-radius: 32px; background: #FBE9E5; color: #5C1A10">
+    <div class="sr danger-box" style="margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; padding: clamp(26px, 2.6vw, 40px); border-radius: 32px; background: #FBE9E5; color: #5C1A10">
       <div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 14px">
         <h3 style="{FD}; font-size: clamp(24px, 2vw, 34px); font-weight: 500; letter-spacing: -.025em">Коли не чекати нарколога і телефонувати 103</h3>
-        <ul style="display: flex; flex-wrap: wrap; gap: 8px">{''.join(f'<li style="display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; background: #FFFFFF; font-size: 15px; font-weight: 500">{d}</li>' for d in danger)}</ul>
+        <ul style="display: flex; flex-wrap: wrap; gap: 8px">{''.join(f'<li class="danger-chip" style="display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; background: #FFFFFF; font-size: 15px; font-weight: 500">{d}</li>' for d in danger)}</ul>
       </div>
-      <a href="tel:103" class="btn" style="display: inline-flex; align-items: center; gap: 12px; height: 64px; padding: 0 30px; border-radius: 999px; background: #A3261A; color: #FFFFFF; font-weight: 700; font-size: 18px">{icon("phone", 20)}Подзвонити 103</a>
+      <a href="tel:103" class="btn btn-103" style="display: inline-flex; align-items: center; gap: 12px; height: 64px; padding: 0 30px; border-radius: 999px; background: #A3261A; color: #FFFFFF; font-weight: 700; font-size: 18px">{icon("phone", 20)}Подзвонити 103</a>
     </div>
   </div>
 </section>'''
@@ -97,7 +97,7 @@ def service_page():
             ('shield', 'Захист печінки', 'Гепатопротектори, які знижують токсичне навантаження.'),
             ('head', 'Заспокійливі та сон', 'Знімають тривогу, тремор і допомагають заснути.'),
             ('sprout', 'Вітаміни та мікроелементи', 'Поповнюють дефіцит, який виникає під час запою.')]
-    cc = ''.join(f'<li class="sr" style="display: flex; gap: 18px; padding: 22px 0; border-top: 1px solid {LINE}"><span style="width: 60px; height: 60px; flex: none; border-radius: 18px; background: {SAGE}; display: grid; place-items: center">{dicon(ic, 38)}</span><div style="display: flex; flex-direction: column; gap: 4px"><h3 style="{FD}; font-size: 22px; font-weight: 500; letter-spacing: -.02em">{t}</h3><p style="font-size: 16px; line-height: 1.55; color: {MUTED}">{d}</p></div></li>' for ic, t, d in comp)
+    cc = ''.join(f'<li class="sr comp-item" style="display: flex; gap: 18px; padding: 22px 0; border-top: 1px solid {LINE}"><span style="width: 60px; height: 60px; flex: none; border-radius: 18px; background: {SAGE}; display: grid; place-items: center">{dicon(ic, 38)}</span><div style="display: flex; flex-direction: column; gap: 4px"><h3 style="{FD}; font-size: 22px; font-weight: 500; letter-spacing: -.02em">{t}</h3><p style="font-size: 16px; line-height: 1.55; color: {MUTED}">{d}</p></div></li>' for ic, t, d in comp)
     drip = f'''<section style="{SEC_I}">
   <div style="{WRAP}; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 40px 96px; align-items: start">
     <div class="stk" style="display: flex; flex-direction: column; gap: 24px; position: sticky; top: 130px">
@@ -106,7 +106,7 @@ def service_page():
       <p style="font-size: 18px; line-height: 1.6; color: {MUTED}">Склад лікар підбирає після огляду — з урахуванням тиску, стану серця, печінки та хронічних хвороб. Універсальної «крапельниці від запою» немає.</p>
       <div style="display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 20px; background: {SAGE}; font-size: 15.5px; line-height: 1.5; color: {INK}">{dicon("shield", 34)}Не ставте крапельниці самостійно і не запрошуйте «медсестру з оголошення» — це небезпечно без огляду лікаря.</div>
     </div>
-    <ul style="display: flex; flex-direction: column; border-bottom: 1px solid {LINE}">{cc}</ul>
+    <ul class="comp-list" style="display: flex; flex-direction: column; border-bottom: 1px solid {LINE}">{cc}</ul>
   </div>
 </section>'''
 
@@ -346,7 +346,7 @@ def doctors_page():
     how = f'''<section style="background: {SAGE}; {SEC_I}">
   <div style="{WRAP}">
     {head("Як ми працюємо", f"Одна команда — {em('один план лікування')}")}
-    <div style="margin-top: clamp(40px, 4vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 1px; background: rgba(19,24,15,.16); border: 1px solid rgba(19,24,15,.16); border-radius: 32px; overflow: hidden">
+    <div class="hg-3" style="margin-top: clamp(40px, 4vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 1px; background: rgba(19,24,15,.16); border: 1px solid rgba(19,24,15,.16); border-radius: 32px; overflow: hidden">
       {''.join(f'<article class="wb" style="display: flex; flex-direction: column; gap: 22px; padding: 36px; background: {SAGE}"><span class="wi" style="width: 84px; height: 84px; border-radius: 26px; background: {PAPER}; display: grid; place-items: center">{dicon(ic, 52)}</span><h3 style="{FD}; font-size: 26px; font-weight: 500; letter-spacing: -.025em">{t}</h3><p style="font-size: 16px; line-height: 1.55; color: {MUTED}">{d}</p></article>' for ic, t, d in team)}
     </div>
     {cta_strip("Не знаєте, до кого звернутися?", "Опишіть ситуацію — підберемо спеціаліста і час консультації.")}
@@ -384,7 +384,7 @@ def doctor_page():
     eh = ''.join(f'<li class="sr" style="display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-top: 1px solid {LINE}"><span style="{FD}; font-size: 22px; color: {GREEN}">{y}</span><span style="font-size: 17px; line-height: 1.55">{tt}</span></li>' for y, tt in edu)
     helps = [('glass', 'Алкогольна залежність'), ('capsule', 'Наркотична залежність'), ('nobottle', 'Виведення з запою'), ('detox', 'Детоксикація'), ('head', 'Психосоматика'), ('homevisit', 'Виїзд додому')]
     hh = ''.join(f'<a href="#" class="ml" style="display: flex; align-items: center; gap: 16px; padding: 14px; border-radius: 20px; background: {PAPER}; color: {INK}"><span class="mi" style="width: 60px; height: 60px; flex: none; border-radius: 18px; background: {SAGE}; display: grid; place-items: center">{dicon(ic, 38)}</span><span style="font-size: 17px; font-weight: 600">{tt}</span></a>' for ic, tt in helps)
-    dips = ''.join(f'<div class="card-up" style="aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; background: #FFFFFF; box-shadow: 0 20px 40px -24px rgba(16,34,24,.4)">{img(k, "Сертифікат лікаря", "width: 100%; height: 100%; object-fit: cover")}</div>' for k in ('DIP1', 'DIP2', 'DIP3', 'DIP4'))
+    dips = ''.join(f'<div class="card-up" style="aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; background: #FFFFFF; box-shadow: 0 20px 40px -24px rgba(16,34,24,.4)">{img(k, "Сертифікат лікаря", "width: 100%; height: 100%; object-fit: cover", attrs='data-zoom="docs"')}</div>' for k in ('DIP1', 'DIP2', 'DIP3', 'DIP4'))
     body = f'''<section style="background: {SAGE}; {SEC_I}">
   <div style="{WRAP}; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); gap: 56px 96px; align-items: start">
     <div style="display: flex; flex-direction: column; gap: 24px">
@@ -616,7 +616,7 @@ def about_page():
     principles = f'''<section style="background: {SAGE}; {SEC_I}">
   <div style="{WRAP}">
     {head("Принципи", f"На чому тримається {em('наша робота')}")}
-    <div style="margin-top: clamp(40px, 4vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 1px; background: rgba(19,24,15,.16); border: 1px solid rgba(19,24,15,.16); border-radius: 32px; overflow: hidden">
+    <div class="hg-4" style="margin-top: clamp(40px, 4vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 1px; background: rgba(19,24,15,.16); border: 1px solid rgba(19,24,15,.16); border-radius: 32px; overflow: hidden">
       {''.join(f'<article class="wb" style="display: flex; flex-direction: column; gap: 22px; padding: 36px; background: {SAGE}"><span class="wi" style="width: 84px; height: 84px; border-radius: 26px; background: {PAPER}; display: grid; place-items: center">{dicon(ic, 52)}</span><h3 style="{FD}; font-size: 26px; font-weight: 500; letter-spacing: -.025em">{t}</h3><p style="font-size: 16px; line-height: 1.55; color: {MUTED}">{d}</p></article>' for ic, t, d in prin)}
     </div>
   </div>
