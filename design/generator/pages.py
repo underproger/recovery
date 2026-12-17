@@ -457,7 +457,7 @@ def blog_page():
 </section>'''
     grid = f'''<section style="padding-bottom: clamp(72px, 6vw, 112px)">
   <div style="{WRAP}">
-    {article_cards(ARTICLES[1:7], 420)}
+    {article_cards(ARTICLES[1:7], 420, slider=False)}
     <nav aria-label="Сторінки блогу" style="margin-top: clamp(48px, 4vw, 72px); display: flex; justify-content: center; gap: 8px">
       {''.join((f'<span aria-current="page" style="width: 52px; height: 52px; border-radius: 50%; background: {FOREST}; color: {IVORY}; display: grid; place-items: center; font-weight: 600">{p}</span>' if p == '1' else f'<a href="#" class="chip" style="width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(19,24,15,.2); color: {INK}; display: grid; place-items: center; font-weight: 600">{p}</a>') for p in ['1', '2', '3', '…', '8'])}
       <a href="#" aria-label="Наступна сторінка" class="btn" style="width: 52px; height: 52px; border-radius: 50%; background: {GREEN}; color: #fff; display: grid; place-items: center">{icon("arrowR", 20)}</a>

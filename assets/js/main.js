@@ -361,7 +361,7 @@
     var mark = document.createComment('more-top');
     el.parentNode.insertBefore(mark, el);
     var sec = el.closest('section');
-    var strip = sec && sec.querySelector('.cta-strip');
+    var strip = sec && sec.querySelector('.cta-strip, .dips');
     var holder = document.createElement('div');
     holder.className = 'more-bottom';
     if (strip) { holder.style.marginTop = '28px'; strip.parentNode.insertBefore(holder, strip); }
@@ -380,6 +380,32 @@
   }
   placeMovers();
   mqMobile.addEventListener('change', placeMovers);
+
+  /* ---------- блог на мобільному — слайдер з крапками ---------- */
+  document.querySelectorAll('.bslide').forEach(function (tr) {
+    var items = Array.prototype.slice.call(tr.children);
+    if (items.length < 2) return;
+    var dots = document.createElement('div');
+    dots.className = 'bs-dots';
+    items.forEach(function (it, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', (doc.lang === 'ru' ? 'Статья ' : 'Стаття ') + (i + 1));
+      b.addEventListener('click', function () { tr.scrollTo({ left: it.offsetLeft - items[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' }); });
+      dots.appendChild(b);
+    });
+    tr.parentNode.insertBefore(dots, tr.nextSibling);
+    var bs = Array.prototype.slice.call(dots.children);
+    var upd = function () {
+      var step = items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : 1;
+      var max = tr.scrollWidth - tr.clientWidth;
+      var i = tr.scrollLeft >= max - 4 ? items.length - 1 : Math.round(tr.scrollLeft / step);
+      bs.forEach(function (b, k) { b.classList.toggle('on', k === i); });
+    };
+    tr.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', upd);
+    upd();
+  });
 
   /* ---------- сусідні блоки з однаковим фоном ---------- */
   (function () {

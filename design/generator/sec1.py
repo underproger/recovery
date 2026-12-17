@@ -269,7 +269,7 @@ def hero():
         {spin_badge("⟪Анонімно • Цілодобово • Без осуду • ‖Анонимно • 24/7 • Без осуждения • ⟫", 184)}
       </div>
     </div>
-    <div style="margin-top: clamp(56px, 5vw, 88px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 32px 24px">{st}</div>
+    <div class="hero-stats" style="margin-top: clamp(56px, 5vw, 88px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 32px 24px">{st}</div>
   </div>
 </section>'''
 
@@ -391,7 +391,7 @@ def addictions():
         {eyebrow("⟪З чим ми допомагаємо‖С чем мы помогаем⟫")}
         <h2 id="help-title" class="sr" style="{FD}; font-weight: 500; font-size: clamp(40px, 4.6vw, 88px); line-height: 1; letter-spacing: -.035em; color: {INK}; text-wrap: balance">⟪Лікуємо залежність,‖Лечим зависимость,⟫ {em("⟪а не лише її наслідки‖а не только её последствия⟫")}</h2>
       </div>
-      <div class="more-top"><a href="#" class="lnk" style="display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; color: {INK}">⟪Усі послуги та ціни‖Все услуги и цены⟫<span class="ar" style="color: {GREEN}">{icon("arrowR", 20)}</span></a></div>
+      <div class="more-top"><a href="#" class="lnk lnk-all" style="display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; color: {INK}">⟪Усі послуги та ціни‖Все услуги и цены⟫<span class="ar" style="color: {GREEN}">{icon("arrowR", 20)}</span></a></div>
     </div>
     <div style="margin-top: clamp(48px, 5vw, 80px); display: flex; flex-direction: column; gap: 12px">{rows}</div>
     {cta_strip("⟪Не впевнені, чи це вже залежність?‖Не уверены, это уже зависимость?⟫", "⟪Розкажіть про ситуацію — нарколог безкоштовно оцінить її та підкаже наступний крок.‖Расскажите о ситуации — нарколог бесплатно оценит её и подскажет следующий шаг.⟫", False, ic="head")}

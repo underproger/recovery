@@ -83,6 +83,11 @@ html.menu-open{overflow:hidden}
 /* однаковий фон у сусідніх блоків — менший відступ */
 .tight{padding-top:clamp(24px,3vw,56px)!important}
 
+/* крапки слайдера блогу (лише мобільний) */
+.bs-dots{display:none;justify-content:center;gap:8px;margin-top:20px}
+.bs-dots button{width:8px;height:8px;border-radius:4px;border:0;padding:0;background:rgba(19,24,15,.2);cursor:pointer;transition:width .4s cubic-bezier(.16,1,.3,1),background-color .4s}
+.bs-dots button.on{width:26px;background:#4E7A25}
+
 /* карта */
 .map-frame{display:block;width:100%;border:0;background:#E6EBDA}
 
@@ -96,7 +101,52 @@ html.menu-open{overflow:hidden}
   .stk+.stk{margin-top:0}
 }
 @media (max-width:760px){
-  :root{--sk:.6}
+  :root{--sk:.6;--ck:.72;--gk:.72}
+  /* цифри в банері — 2 колонки */
+  .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px 16px!important}
+  .hero-stats>div{padding-top:18px!important;gap:8px!important}
+  .hero-stats>div>p:first-child{font-size:46px!important}
+  .hero-stats>div>p:last-child{font-size:14px!important}
+  /* «Усі …» — повноцінні кнопки */
+  .lnk-all{display:flex!important;width:100%;justify-content:space-between;align-items:center;height:58px;padding:0 8px 0 22px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(19,24,15,.2);font-size:16px!important;line-height:1.2}
+  .lnk-all.on-dark{box-shadow:inset 0 0 0 1.5px rgba(243,239,230,.3)}
+  .lnk-all .ar{width:42px;height:42px;border-radius:50%;background:#13180F;color:#C5E07A!important}
+  .lnk-all.on-dark .ar{background:#C5E07A;color:#102218!important}
+  .more-bottom .more-top{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important}
+  .more-bottom .more-top>.btn{width:100%;justify-content:space-between}
+  /* why — 2 колонки */
+  .why-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;border-radius:22px!important}
+  .wb{padding:16px 14px 18px!important;gap:14px!important}
+  .wb .wi{width:46px!important;height:46px!important;border-radius:14px!important}
+  .wb .wi svg{width:30px;height:30px}
+  .wb h3{font-size:17px!important;line-height:1.2!important}
+  .wb p{font-size:13.5px!important;line-height:1.45!important}
+  .wb>div:last-child{gap:6px!important}
+  /* consult — на всю ширину */
+  .lf-wrap{padding-left:0!important;padding-right:0!important}
+  .lf-box{border-radius:0!important;box-shadow:none!important;border-bottom:1px solid rgba(19,24,15,.1)}
+  #consult{padding-top:0!important;padding-bottom:0!important}
+  .lf-pane{padding:36px 20px!important;gap:22px!important}
+  /* steps — компактні картки */
+  .st-list{gap:12px!important}
+  .st-card{padding:18px!important;gap:16px!important;border-radius:26px!important}
+  .st-txt{min-height:0!important;gap:12px!important}
+  .st-txt>div:last-child{gap:8px!important}
+  .st-txt h3{font-size:26px!important}
+  .st-txt p{font-size:15px!important;line-height:1.5!important}
+  .st-txt span{font-size:13px!important}
+  .st-img{height:170px!important;border-radius:18px!important}
+  /* галерея: стрілки праворуч, посилання — під слайдером */
+  .gal-ctrl{justify-content:flex-end!important;margin-top:28px!important}
+  .gal-ctrl button{width:50px!important;height:50px!important}
+  /* компактніші картки */
+  .tm-ph{aspect-ratio:1 / 1!important;border-radius:24px!important}
+  .card-up{border-radius:24px!important}
+  /* блог — слайдер */
+  .bslide{display:flex!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:14px!important;margin-left:-20px;margin-right:-20px;padding:0 20px;scroll-padding-left:20px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .bslide::-webkit-scrollbar{display:none}
+  .bslide>*{flex:0 0 84%;min-width:0;scroll-snap-align:start}
+  .bs-dots{display:flex!important}
   .show-s{display:flex!important}
   .ubar{flex-wrap:nowrap!important;gap:12px!important;min-height:42px!important}
   .ubar-t{min-width:0;font-size:12.5px;gap:10px!important;white-space:nowrap}
@@ -492,7 +542,7 @@ MAIN_JS = r"""/* RECOVERY — скрипти верстки.
     var mark = document.createComment('more-top');
     el.parentNode.insertBefore(mark, el);
     var sec = el.closest('section');
-    var strip = sec && sec.querySelector('.cta-strip');
+    var strip = sec && sec.querySelector('.cta-strip, .dips');
     var holder = document.createElement('div');
     holder.className = 'more-bottom';
     if (strip) { holder.style.marginTop = '28px'; strip.parentNode.insertBefore(holder, strip); }
@@ -511,6 +561,32 @@ MAIN_JS = r"""/* RECOVERY — скрипти верстки.
   }
   placeMovers();
   mqMobile.addEventListener('change', placeMovers);
+
+  /* ---------- блог на мобільному — слайдер з крапками ---------- */
+  document.querySelectorAll('.bslide').forEach(function (tr) {
+    var items = Array.prototype.slice.call(tr.children);
+    if (items.length < 2) return;
+    var dots = document.createElement('div');
+    dots.className = 'bs-dots';
+    items.forEach(function (it, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', (doc.lang === 'ru' ? 'Статья ' : 'Стаття ') + (i + 1));
+      b.addEventListener('click', function () { tr.scrollTo({ left: it.offsetLeft - items[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' }); });
+      dots.appendChild(b);
+    });
+    tr.parentNode.insertBefore(dots, tr.nextSibling);
+    var bs = Array.prototype.slice.call(dots.children);
+    var upd = function () {
+      var step = items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : 1;
+      var max = tr.scrollWidth - tr.clientWidth;
+      var i = tr.scrollLeft >= max - 4 ? items.length - 1 : Math.round(tr.scrollLeft / step);
+      bs.forEach(function (b, k) { b.classList.toggle('on', k === i); });
+    };
+    tr.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', upd);
+    upd();
+  });
 
   /* ---------- сусідні блоки з однаковим фоном ---------- */
   (function () {

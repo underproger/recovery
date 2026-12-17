@@ -97,7 +97,7 @@ def head(eb, h2_html, dark=False, right='', hid=''):
 
 def link_more(t, dark=False):
     col = LIME if dark else INK
-    return (f'<a href="#" class="lnk" style="display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; color: {col}">{t}'
+    return (f'<a href="#" class="lnk lnk-all{" on-dark" if dark else ""}" style="display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; color: {col}">{t}'
             f'<span class="ar" style="color: {LIME if dark else GREEN}">{icon("arrowR", 20)}</span></a>')
 
 
@@ -249,7 +249,7 @@ ARTICLES = [
 ]
 
 
-def article_cards(items, cols_min=400, reviewed=True):
+def article_cards(items, cols_min=400, reviewed=True, slider=True):
     out = ''
     for k, cat, t, ex, rt in items:
         rv = (f'<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: {MUTED}">{icon("shield", 15)}Перевірено лікарем</span>' if reviewed else '')
@@ -262,7 +262,7 @@ def article_cards(items, cols_min=400, reviewed=True):
         <p style="font-size: 16px; line-height: 1.55; color: {MUTED}">{ex}</p>
         {rv}
       </article>'''
-    return f'<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, {cols_min}px), 1fr)); gap: 44px 20px">{out}</div>'
+    return f'<div{" class=\"bslide\"" if slider else ""} style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, {cols_min}px), 1fr)); gap: 44px 20px">{out}</div>'
 
 
 def map_block(h='clamp(360px, 30vw, 520px)'):

@@ -110,7 +110,7 @@ def why():
         {btn("⟪Отримати консультацію‖Получить консультацию⟫", "#contacts", "g", "s")}
       </div>
     </div>
-    <div class="sr" style="margin-top: clamp(48px, 5vw, 80px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 1px; background: rgba(19,24,15,.16); border: 1px solid rgba(19,24,15,.16); border-radius: 32px; overflow: hidden">{cells}</div>
+    <div class="sr why-grid" style="margin-top: clamp(48px, 5vw, 80px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 1px; background: rgba(19,24,15,.16); border: 1px solid rgba(19,24,15,.16); border-radius: 32px; overflow: hidden">{cells}</div>
   </div>
 </section>'''
 
@@ -128,8 +128,8 @@ STEPS = [
 def steps():
     cards = ''
     for i, (t, d, im) in enumerate(STEPS):
-        cards += f'''<article class="stk" style="position: sticky; top: {130 + i * 28}px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 28px; align-items: stretch; padding: clamp(28px, 2.6vw, 44px); border-radius: 34px; background: {IVORY if i % 2 == 0 else PAPER}; color: {INK}; box-shadow: 0 -30px 60px -40px rgba(0,0,0,.55)">
-        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 220px">
+        cards += f'''<article class="stk st-card" style="position: sticky; top: {130 + i * 28}px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 28px; align-items: stretch; padding: clamp(28px, 2.6vw, 44px); border-radius: 34px; background: {IVORY if i % 2 == 0 else PAPER}; color: {INK}; box-shadow: 0 -30px 60px -40px rgba(0,0,0,.55)">
+        <div class="st-txt" style="display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 220px">
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
             <span style="{FD}; font-size: 15px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: {GREEN_D}">⟪Крок‖Шаг⟫ 0{i + 1}</span>
             <span style="{FD}; font-size: 15px; color: {MUTED}">0{i + 1} / 05</span>
@@ -139,7 +139,7 @@ def steps():
             <p style="font-size: 17px; line-height: 1.6; color: {MUTED}">{d}</p>
           </div>
         </div>
-        <img src="{src(im)}" alt="" style="width: 100%; height: clamp(220px, 17vw, 300px); object-fit: cover; border-radius: 24px">
+        <img class="st-img" src="{src(im)}" alt="" style="width: 100%; height: clamp(220px, 17vw, 300px); object-fit: cover; border-radius: 24px">
       </article>'''
     return f'''<section id="steps" aria-labelledby="steps-title" style="background: {FOREST}; color: {IVORY}; {SEC}">
   <div style="{WRAP}; display: flex; flex-wrap: wrap; gap: 48px 80px">
@@ -152,7 +152,7 @@ def steps():
         {phone_link(True, 20)}
       </div>
     </div>
-    <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 28px">{cards}</div>
+    <div class="st-list" style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 28px">{cards}</div>
   </div>
 </section>'''
 
@@ -213,8 +213,8 @@ def stationary():
   </div>
   <div class="hpin" data-pin="gal"><div class="hpin-in">
   <div style="{WRAP}">
-    <div style="margin-top: clamp(48px, 5vw, 80px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
-      <a href="#" class="lnk" style="display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; color: {INK}">⟪Уся фотогалерея‖Вся фотогалерея⟫<span class="ar" style="color: {GREEN}">{icon("arrowR", 20)}</span></a>
+    <div class="gal-ctrl" style="margin-top: clamp(48px, 5vw, 80px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
+      <div class="more-top"><a href="#" class="lnk lnk-all" style="display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; color: {INK}">⟪Уся фотогалерея‖Вся фотогалерея⟫<span class="ar" style="color: {GREEN}">{icon("arrowR", 20)}</span></a></div>
       <div style="display: flex; gap: 10px">
         <button type="button" onClick="{{{{galPrev}}}}" aria-label="⟪Попереднє фото‖Предыдущее фото⟫" class="btn" style="width: 60px; height: 60px; border-radius: 50%; border: 1px solid rgba(19,24,15,.2); background: transparent; color: {INK}; display: grid; place-items: center">{icon("arrowL", 22)}</button>
         <button type="button" onClick="{{{{galNext}}}}" aria-label="⟪Наступне фото‖Следующее фото⟫" class="btn" style="width: 60px; height: 60px; border-radius: 50%; border: 0; background: {INK}; color: {IVORY}; display: grid; place-items: center">{icon("arrowR", 22)}</button>
@@ -243,7 +243,7 @@ def team():
     cards = ''
     for i, (k, name, patr, role, exp, bio) in enumerate(TEAM):
         cards += f'''<article class="hv sr" style="display: flex; flex-direction: column; gap: 22px">
-        <div class="zm" style="position: relative; aspect-ratio: 4 / 5; border-radius: 30px; background: {SAGE}">
+        <div class="zm tm-ph" style="position: relative; aspect-ratio: 4 / 5; border-radius: 30px; background: {SAGE}">
           {img(k, f"{name} {patr}", "width: 100%; height: 100%; object-fit: cover; object-position: top")}
           <span style="position: absolute; left: 16px; top: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: rgba(251,249,244,.9); backdrop-filter: blur(8px); font-size: 13.5px; font-weight: 600; color: {INK}"><span style="width: 7px; height: 7px; border-radius: 50%; background: {GREEN}"></span>{exp}</span>
         </div>
@@ -264,7 +264,7 @@ def team():
         {eyebrow("⟪Спеціалісти‖Специалисты⟫")}
         <h2 id="team-title" class="sr" style="{FD}; font-weight: 500; font-size: clamp(40px, 4.6vw, 88px); line-height: 1; letter-spacing: -.035em; color: {INK}; text-wrap: balance">⟪Лікарі та психологи‖Врачи и психологи⟫ {em("⟪центру‖центра⟫")}</h2>
       </div>
-      <div class="more-top" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px"><a href="#" class="lnk" style="display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; color: {INK}">⟪Усі спеціалісти‖Все специалисты⟫<span class="ar" style="color: {GREEN}">{icon("arrowR", 20)}</span></a>{btn("⟪Записатися до лікаря‖Записаться к врачу⟫", "#consult", "g")}</div>
+      <div class="more-top" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px"><a href="#" class="lnk lnk-all" style="display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; color: {INK}">⟪Усі спеціалісти‖Все специалисты⟫<span class="ar" style="color: {GREEN}">{icon("arrowR", 20)}</span></a>{btn("⟪Записатися до лікаря‖Записаться к врачу⟫", "#consult", "g")}</div>
     </div>
     <div style="margin-top: clamp(48px, 5vw, 80px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 40px 20px">{cards}</div>
     <div class="dips sr" style="margin-top: clamp(48px, 4vw, 72px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 48px; padding: clamp(22px, 2.4vw, 32px) clamp(20px, 2.6vw, 40px); border-radius: 30px; background: {IVORY}">

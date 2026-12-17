@@ -101,7 +101,7 @@ def reviews():
   <div ref="{{{{revRef}}}}" class="hs sr" style="margin-top: clamp(48px, 5vw, 72px); display: flex; align-items: stretch; gap: 16px; overflow-x: auto; padding-left: max(clamp(20px, 4vw, 64px), calc((100% - 1800px) / 2 + 64px)); padding-right: clamp(20px, 4vw, 64px); scroll-padding-left: max(clamp(20px, 4vw, 64px), calc((100% - 1800px) / 2 + 64px))">{cards}</div>
   <div style="{WRAP}">
     <div style="margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
-      <a href="#" class="lnk" style="display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: {LIME}">⟪Усі відгуки на Google Картах‖Все отзывы на Google Картах⟫<span class="ar">{icon("arrowR", 18)}</span></a>
+      <a href="#" class="lnk lnk-all on-dark" style="display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: {LIME}">⟪Усі відгуки на Google Картах‖Все отзывы на Google Картах⟫<span class="ar">{icon("arrowR", 18)}</span></a>
       <p style="font-size: 14px; color: rgba(243,239,230,.62)">⟪Тексти в макеті — приклади. На сайті — віджет зі справжніми відгуками з Google.‖Тексты в макете — примеры. На сайте — виджет с настоящими отзывами из Google.⟫</p>
     </div>
     {cta_strip("⟪Ваша історія теж може змінитися‖Ваша история тоже может измениться⟫", "⟪Почніть із безкоштовної анонімної консультації — нарколог на зв’язку цілодобово.‖Начните с бесплатной анонимной консультации — нарколог на связи круглосуточно.⟫", True, ic="heart")}
@@ -127,9 +127,9 @@ def leadform():
     pill = (f'display: inline-flex; align-items: center; height: 48px; padding: 0 20px; border-radius: 999px; '
             f'border: 1px solid rgba(19,24,15,.2); background: #FFFFFF; color: {INK}; font-size: 15.5px; font-weight: 600; cursor: pointer; position: relative')
     return f'''<section id="consult" aria-labelledby="consult-title" style="{SEC}">
-  <div style="{WRAP}">
-    <div class="sr" style="position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); border-radius: clamp(28px, 3vw, 44px); overflow: hidden; box-shadow: 0 60px 120px -60px rgba(16,34,24,.45)">
-      <div style="display: flex; flex-direction: column; gap: 32px; padding: clamp(32px, 4vw, 72px); background: {FOREST}; color: {IVORY}">
+  <div class="lf-wrap" style="{WRAP}">
+    <div class="sr lf-box" style="position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); border-radius: clamp(28px, 3vw, 44px); overflow: hidden; box-shadow: 0 60px 120px -60px rgba(16,34,24,.45)">
+      <div class="lf-pane" style="display: flex; flex-direction: column; gap: 32px; padding: clamp(32px, 4vw, 72px); background: {FOREST}; color: {IVORY}">
         {eyebrow("⟪Безкоштовна консультація‖Бесплатная консультация⟫", True)}
         <h2 id="consult-title" style="{FD}; font-weight: 500; font-size: clamp(36px, 3.6vw, 68px); line-height: 1.02; letter-spacing: -.035em; text-wrap: balance">⟪Порадьтеся з наркологом —‖Посоветуйтесь с наркологом —⟫ {em("⟪це безкоштовно‖это бесплатно⟫", True)}</h2>
         <p style="font-size: clamp(17px, 1.2vw, 20px); line-height: 1.6; color: rgba(243,239,230,.76); max-width: 560px">⟪Залиште номер — лікар передзвонить, вислухає без осуду, оцінить ситуацію і підкаже безпечний наступний крок.‖Оставьте номер — врач перезвонит, выслушает без осуждения, оценит ситуацию и подскажет безопасный следующий шаг.⟫</p>
@@ -139,7 +139,7 @@ def leadform():
           <p style="font-size: 15px; line-height: 1.45; color: rgba(243,239,230,.8)">⟪Відповідає черговий лікар-нарколог або психолог центру‖Отвечает дежурный врач-нарколог или психолог центра⟫</p>
         </div>
       </div>
-      <form aria-labelledby="consult-form-title" style="display: flex; flex-direction: column; gap: 22px; padding: clamp(32px, 4vw, 72px); background: {PAPER}; color: {INK}">
+      <form class="lf-pane" aria-labelledby="consult-form-title" style="display: flex; flex-direction: column; gap: 22px; padding: clamp(32px, 4vw, 72px); background: {PAPER}; color: {INK}">
         <h3 id="consult-form-title" style="{FD}; font-size: clamp(28px, 2.2vw, 40px); font-weight: 500; letter-spacing: -.03em; line-height: 1.05">⟪Залиште заявку‖Оставьте заявку⟫</h3>
         <fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px">
           <legend style="{lab}; padding: 0; margin-bottom: 10px">⟪Кому потрібна допомога?‖Кому нужна помощь?⟫</legend>

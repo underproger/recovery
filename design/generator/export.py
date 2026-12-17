@@ -87,6 +87,34 @@ def esc(s):
     return s.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
 
 
+def compact(html):
+    def clamp_min(val, big, small, small_min):
+        def f(m):
+            n = int(m.group(1))
+            if n >= 40 and big:
+                return f'clamp(calc({n}px * var({big}, 1)),'
+            if n >= small_min and small:
+                return f'clamp(calc({n}px * var({small}, 1)),'
+            return m.group(0)
+        return re.sub(r'clamp\((\d+)px,', f, val)
+
+    def plain(val, var, nmin):
+        # px tokens that are not inside parentheses
+        return re.sub(r'(?<![\w.(-])(\d+)px(?![^()]*\))',
+                      lambda m: f'calc({m.group(1)}px * var({var}, 1))' if int(m.group(1)) >= nmin else m.group(0), val)
+
+    def decl(m):
+        prop, val = m.group(1), m.group(2)
+        if prop in ('padding', 'padding-top', 'padding-bottom'):
+            return f'{prop}: {plain(clamp_min(val, "--sk", "--ck", 20), "--ck", 24)}'
+        if prop in ('gap', 'row-gap', 'column-gap'):
+            return f'{prop}: {plain(clamp_min(val, "--gk", "--gk", 20), "--gk", 20)}'
+        if prop == 'margin-top':
+            return f'{prop}: {clamp_min(val, "--sk", None, 999)}'
+        return m.group(0)
+    return re.sub(r'(?<![\w-])(padding|padding-top|padding-bottom|gap|row-gap|column-gap|margin-top): ([^;"]+)', decl, html)
+
+
 def wire(html, prefix, lang):
     # images
     html = re.sub(r'/_blob/([a-f0-9]{32})', lambda m: f'{prefix}assets/img/{NAMES[ID2KEY[m.group(1)]]}' + ('.png' if 'LOGO' in ID2KEY[m.group(1)] else '.jpg'), html)
@@ -106,8 +134,8 @@ def wire(html, prefix, lang):
                 f'style="{size}; border-radius: {rad}" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>')
     html, nmap = re.subn(r'<div data-picture-slot style="(width: 100%; [^"]*)">Карта Google Maps[^<]*</div>', mapf, html)
     html = html.replace('class="txt-fill"', 'class="fill-text"')
-    # section paddings scale down on phones (--sk in style.css)
-    html = re.sub(r'(padding(?:-top|-bottom)?): clamp\((\d+)px,', lambda m: f'{m.group(1)}: clamp(calc({m.group(2)}px * var(--sk, 1)),' if int(m.group(2)) >= 40 else m.group(0), html)
+    # phones: section spacing (--sk), card paddings (--ck) and gaps (--gk) scale down — values in style.css
+    html = compact(html)
     # language switch + logo
     html = html.replace('href="V6ru.dc.html"', f'href="{prefix}ru/index.html"').replace('href="V6.dc.html"', f'href="{prefix}index.html"')
     html = html.replace('href="#top" aria-label="RECOVERY', f'href="{prefix}{"ru/" if lang == "ru" else ""}index.html" aria-label="RECOVERY')

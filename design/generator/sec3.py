@@ -203,9 +203,9 @@ def blog():
         {eyebrow("⟪Блог‖Блог⟫")}
         <h2 id="blog-title" class="sr" style="{FD}; font-weight: 500; font-size: clamp(40px, 4.6vw, 88px); line-height: 1; letter-spacing: -.035em; color: {INK}; text-wrap: balance">⟪Корисне для пацієнтів‖Полезное для пациентов⟫ {em("⟪і рідних‖и родных⟫")}</h2>
       </div>
-      <div class="more-top"><a href="#" class="lnk" style="display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; color: {INK}">⟪Усі статті‖Все статьи⟫<span class="ar" style="color: {GREEN}">{icon("arrowR", 20)}</span></a></div>
+      <div class="more-top"><a href="#" class="lnk lnk-all" style="display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; color: {INK}">⟪Усі статті‖Все статьи⟫<span class="ar" style="color: {GREEN}">{icon("arrowR", 20)}</span></a></div>
     </div>
-    <div style="margin-top: clamp(48px, 5vw, 80px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px 20px">{cards}</div>
+    <div class="bslide" style="margin-top: clamp(48px, 5vw, 80px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px 20px">{cards}</div>
   </div>
 </section>'''
 
