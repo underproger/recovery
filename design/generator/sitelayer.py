@@ -131,6 +131,18 @@ html.lb-open{overflow:hidden}
 @media (max-width:1280px){.hg-8,.hg-4{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media (max-width:900px){.hg-3{grid-template-columns:minmax(0,1fr)!important}}
 
+/* картки лікарів: фото ліворуч (2/5), текст праворуч; на сторінці лікарів — по 2 в ряд */
+.doc-h{grid-template-columns:minmax(0,2fr) minmax(0,3fr)!important}
+.doc-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media (max-width:1099px){.doc-grid{grid-template-columns:minmax(0,1fr)!important}}
+@media (max-width:560px){.doc-h{grid-template-columns:minmax(0,1fr)!important}.doc-ph{min-height:0!important;aspect-ratio:1 / 1}}
+
+/* картки контактів: 4 в ряд на широких екранах, 2×2 нижче, 1 колонка на телефоні */
+.g4c{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.g4c a,.g4c span{overflow-wrap:anywhere}
+@media (max-width:1599px){.g4c{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:760px){.g4c{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}}
+
 /* фотогалерея з 6 фото: на десктопі рівно 2 рядки (велике фото 2×2 + 5 менших, одне з них широке) */
 .bento6{grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:repeat(2,clamp(260px,18vw,360px))!important;grid-auto-rows:auto!important}
 .bento6>*{min-height:0!important}

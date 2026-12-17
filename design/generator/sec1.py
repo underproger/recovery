@@ -310,21 +310,25 @@ FORMATS = [
 def formats():
     cols = ''
     for n, title, tag, im, alt, desc, links in FORMATS:
+        href = {'01': '#p-service', '03': '#p-hub'}.get(n, '#')
+        cover = (f'<a href="{href}" aria-hidden="true" tabindex="-1" style="position: absolute; inset: 0"></a>' if href != '#' else '')
+        ttl = (f'<a href="{href}" class="ul" style="color: inherit">{title}</a>' if href != '#' else title)
         ls = ''.join(
             f'<li><a href="#" class="fl" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 0; border-top: 1px solid rgba(243,239,230,.2); color: {IVORY}; font-size: 16px; font-weight: 500">{t}{icon("arrow", 18)}</a></li>'
             for t in links)
         cols += f'''<article class="fmt sr" style="position: relative; flex: 1 1 0; min-width: min(100%, 340px); min-height: 780px; border-radius: 32px; overflow: hidden; color: {IVORY}; display: flex; flex-direction: column; justify-content: space-between; padding: 30px">
       <img class="fmt-bg" src="{src(im)}" alt="{alt}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
       <span style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,24,16,.35) 0%, rgba(11,24,16,.15) 30%, rgba(11,24,16,.9) 66%)"></span>
-      <div style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      {cover}
+      <div style="position: relative; pointer-events: none; display: flex; align-items: center; justify-content: space-between; gap: 12px">
         <span style="{FD}; font-size: 18px; font-weight: 500; letter-spacing: .02em">{n}</span>
         <span style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: rgba(243,239,230,.16); backdrop-filter: blur(10px); font-size: 13.5px; font-weight: 600"><span style="width: 7px; height: 7px; border-radius: 50%; background: {LIME}"></span>{tag}</span>
       </div>
       <div style="position: relative; display: flex; flex-direction: column; gap: 18px">
-        <h3 style="{FD}; font-size: clamp(40px, 3.4vw, 60px); font-weight: 500; letter-spacing: -.04em; line-height: 1">{title}</h3>
+        <h3 style="{FD}; font-size: clamp(40px, 3.4vw, 60px); font-weight: 500; letter-spacing: -.04em; line-height: 1">{ttl}</h3>
         <p style="font-size: 16.5px; line-height: 1.55; color: rgba(243,239,230,.82); max-width: 440px">{desc}</p>
         <ul style="display: flex; flex-direction: column">{ls}</ul>
-        <a href="#" class="btn btn-l" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; height: 52px; padding: 0 8px 0 22px; border-radius: 999px; background: {IVORY}; color: {FOREST}; font-weight: 600; font-size: 15px">⟪Детальніше‖Подробнее⟫<span class="ic" style="width: 38px; height: 38px; border-radius: 50%; background: {GREEN}; color: #fff; display: grid; place-items: center">{icon("arrow", 16, 1.8)}</span></a>
+        <a href="{href}" class="btn btn-l" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; height: 52px; padding: 0 8px 0 22px; border-radius: 999px; background: {IVORY}; color: {FOREST}; font-weight: 600; font-size: 15px">⟪Детальніше‖Подробнее⟫<span class="ic" style="width: 38px; height: 38px; border-radius: 50%; background: {GREEN}; color: #fff; display: grid; place-items: center">{icon("arrow", 16, 1.8)}</span></a>
       </div>
     </article>'''
     return f'''<section id="formats" aria-labelledby="formats-title" style="background: {FOREST}; color: {IVORY}; {SEC}; border-radius: clamp(28px, 3vw, 48px)">

@@ -175,8 +175,8 @@ def service_page():
     <div style="margin-top: clamp(40px, 4vw, 64px)">{service_cards([
         ("drip", "Крапельниця від алкоголю вдома", "Зняття інтоксикації та похмільного синдрому.", "від [___] грн"),
         ("detox", "Детоксикація вдома", "Очищення організму під контролем лікаря.", "від [___] грн"),
-        ("shield", "Кодування від алкоголізму", "Медикаментозні та психотерапевтичні методи.", "від [___] грн"),
-        ("bed", "Наркологічний стаціонар", "Лікування під цілодобовим наглядом.", "від [___] грн / доба")], 340)}</div>
+        ("shield", "Кодування від алкоголізму", "Медикаментозні та психотерапевтичні методи.", "від 8 000 грн"),
+        ("bed", "Наркологічний стаціонар", "Лікування під цілодобовим наглядом.", "від 7 100 грн")], 340)}</div>
   </div>
 </section>'''
 
@@ -188,7 +188,7 @@ def service_page():
 # 2. HUB — Наркологічний стаціонар
 # =====================================================================
 def hub_page():
-    right = f'''<div style="position: relative">{hero_img("ROOM", "Кімната для пацієнтів у стаціонарі", float_card("від [___] грн / доба", "Проживання, нагляд, лікування"))}</div>'''
+    right = f'''<div style="position: relative">{hero_img("ROOM", "Кімната для пацієнтів у стаціонарі", float_card("від 7 100 грн", "Проживання, нагляд, лікування"))}</div>'''
     hero = inner_hero(['Головна', 'Стаціонар'], 'Стаціонар', f'Наркологічний стаціонар {em("у Києві")}',
                       'Лікування під цілодобовим наглядом лікаря в окремому будинку з садом. Детокс, терапія, психолог і відпочинок — в одному спокійному місці.',
                       [('phone24', 'Прийом цілодобово'), ('eye', 'Анонімно'), ('stetho', 'Нагляд лікаря 24/7'), ('tree', 'Будинок із садом')],
@@ -197,12 +197,12 @@ def hub_page():
   <div style="{WRAP}">
     {head("Послуги стаціонару", f"Лікування {em('в стаціонарі')}", right=link_more("Ціни на стаціонар"))}
     <div style="margin-top: clamp(40px, 4vw, 64px)">{service_cards([
-        ("bedclock", "Виведення з запою в стаціонарі", "При тривалому запої та ризику ускладнень.", "від [___] грн"),
-        ("detox", "Детоксикація в стаціонарі", "Алкогольна та наркотична — під наглядом 24/7.", "від [___] грн"),
-        ("glass", "Лікування алкоголізму", "Детокс, терапія, психолог і план профілактики зриву.", "від [___] грн"),
-        ("capsule", "Лікування наркоманії", "Безпечне зняття абстиненції та робота з тягою.", "від [___] грн"),
-        ("shield", "Кодування від алкоголізму", "Після детоксу та огляду, за відсутності протипоказань.", "від [___] грн"),
-        ("sprout", "Реабілітаційна програма", "Групова та індивідуальна терапія після детоксу.", "від [___] грн")])}</div>
+        ("bedclock", "Виведення з запою в стаціонарі", "При тривалому запої та ризику ускладнень.", "від 7 100 грн"),
+        ("detox", "Детоксикація в стаціонарі", "Алкогольна та наркотична — під наглядом 24/7.", "від 7 100 грн"),
+        ("glass", "Лікування алкоголізму", "Детокс, терапія, психолог і план профілактики зриву.", "від 7 100 грн"),
+        ("capsule", "Лікування наркоманії", "Безпечне зняття абстиненції та робота з тягою.", "від 7 100 грн"),
+        ("shield", "Кодування від алкоголізму", "Після детоксу та огляду, за відсутності протипоказань.", "від 8 000 грн"),
+        ("sprout", "Комплексне лікування, місяць", "Повний пансіон: лікування, терапія, догляд і харчування.", "від 60 000 грн")])}</div>
   </div>
 </section>'''
     feats = ['Цілодобовий медичний нагляд', 'Затишні кімнати для пацієнтів', 'Збалансоване харчування', 'Сад і тераса для прогулянок', 'Групові та індивідуальні заняття', 'Тиша, приватність і безпека']
@@ -251,7 +251,7 @@ def hub_page():
   </div>
 </section>'''
     faq = faq_block([
-        ('Скільки коштує доба в стаціонарі?', 'від [___] грн за добу. Вартість залежить від програми лікування та стану пацієнта — точну суму назве лікар.'),
+        ('Скільки коштує лікування в стаціонарі?', 'Перебування з лікуванням: загальна палата — від 7 100 грн, двомісна — від 9 000 грн, одномісна VIP — від 15 000 грн. У вартість включено палату, медикаменти, лікування, цілодобовий догляд і харчування. Комплексне лікування на місяць (повний пансіон) — від 60 000 грн. Точну вартість лікар розраховує індивідуально.'),
         ('Скільки триває лікування в стаціонарі?', 'Детокс — від кількох днів, реабілітаційна програма — від кількох тижнів. Термін визначає лікар після огляду.'),
         ('Чи можна відвідувати пацієнта?', 'Так, за погодженням з лікарем — щоб візити не заважали лікуванню. [Уточнити правила центру].'),
         ('Чи анонімне лікування в стаціонарі?', 'Так. Інформація про лікування — лікарська таємниця, а поселення можливе без зайвих документів.'),
@@ -277,7 +277,7 @@ def hub_page():
 # 3. PRICES
 # =====================================================================
 def prices_page():
-    cats = [('home', 'Вдома'), ('amb', 'Амбулаторно'), ('stat', 'Стаціонар'), ('cod', 'Кодування'), ('reh', 'Реабілітація'), ('psy', 'Психолог')]
+    cats = [('alc', 'Алкоголізм'), ('cod', 'Кодування'), ('drug', 'Наркоманія'), ('stat', 'Стаціонар'), ('psy', 'Психіатрія'), ('home', 'Вдома')]
     chips = ''.join(chip(t, '#p-' + k) for k, t in cats)
     hero = f'''<section aria-labelledby="page-title" style="padding-top: clamp(28px, 3vw, 48px); padding-bottom: clamp(48px, 4vw, 72px)">
   <div style="{WRAP}">
@@ -294,16 +294,10 @@ def prices_page():
     </div>
   </div>
 </section>'''
-    P = 'від [___] грн'
-    tables = [
-        ('home', 'Вдома', 'homevisit', [('Виклик нарколога додому', 'Огляд і консультація', P), ('Виведення з запою вдома', 'Огляд, крапельниця, рекомендації', P), ('Крапельниця від алкоголю', 'Зняття інтоксикації', P), ('Детоксикація вдома', 'Під контролем лікаря', P), ('Кодування вдома', 'Після огляду, без протипоказань', P)], False),
-        ('amb', 'Амбулаторно', 'stetho', [('Консультація нарколога', 'Огляд і план лікування', P), ('Крапельниця в центрі', 'Детокс у кабінеті', P), ('Лікування ігроманії', 'Сесія психотерапевта', P)], False),
-        ('stat', 'Стаціонар', 'bed', [('Стаціонар, доба', 'Проживання, нагляд 24/7, харчування', P), ('Виведення з запою в стаціонарі', 'Курс детоксу', P), ('Детоксикація в стаціонарі', 'Алкогольна і наркотична', P), ('Лікування наркоманії', 'Зняття абстиненції, терапія', P)], True),
-        ('cod', 'Кодування', 'shield', [('Кодування від алкоголізму', 'Медикаментозні методи', P), ('Кодування від наркоманії', 'Після детоксу та огляду', P), ('Психотерапевтичне кодування', 'Сесія з лікарем', P)], False),
-        ('reh', 'Реабілітація', 'sprout', [('Реабілітаційна програма, місяць', 'Групова та індивідуальна терапія', P), ('Постреабілітаційна підтримка', 'Контрольні консультації', P), ('Реабілітація при ігроманії', 'Програма психотерапії', P)], False),
-        ('psy', 'Психолог', 'chat', [('Консультація психолога', 'Індивідуальна сесія', P), ('Консультація для родини', 'Співзалежність, мотивація', P), ('Групи підтримки', 'Для пацієнтів і рідних', P)], False),
-    ]
+    tables = [('alc', 'Лікування алкоголізму', 'glass', [('Консультація нарколога', 'У медичному центрі', 'від 2\xa0500 грн'), ('Виведення із запою амбулаторно', 'Лікування синдрому відміни алкоголю', 'від 5\xa0500 грн'), ('Загальна палата з лікуванням*', 'Перебування, медикаменти, догляд, харчування', 'від 7\xa0100 грн'), ('Двомісна палата з лікуванням*', 'Перебування, медикаменти, догляд, харчування', 'від 9\xa0000 грн'), ('Одномісна VIP-палата з лікуванням*', 'Перебування, медикаменти, догляд, харчування', 'від 15\xa0000 грн')], False), ('cod', 'Кодування від алкоголю', 'shield', [('Кодування за методом «Довженко»', 'Психотерапевтичний метод', '8\xa0000 грн'), ('Кодування «Масло»', 'Депо масляного розчину дисульфіраму', '11\xa0300 грн'), ('Імплант хірургічний «Еспераль»', 'Підшивка', '17\xa0300 грн')], False), ('drug', 'Лікування наркоманії', 'capsule', [('Консультація нарколога', 'У медичному центрі', 'від 2\xa0500 грн'), ('Тест на наркотики в організмі', 'Експрес-діагностика', 'від 1\xa0700 грн'), ('Загальна палата з лікуванням*', 'Перебування, медикаменти, догляд, харчування', 'від 7\xa0100 грн'), ('Двомісна палата з лікуванням*', 'Перебування, медикаменти, догляд, харчування', 'від 9\xa0000 грн'), ('Одномісна VIP-палата з лікуванням*', 'Перебування, медикаменти, догляд, харчування', 'від 15\xa0000 грн')], False), ('stat', 'Стаціонар: комплексно', 'bed', [('Комплексне лікування в стаціонарі, 1 місяць', 'Повний пансіон — системне лікування', 'від 60\xa0000 грн'), ('Індивідуальний пост', 'Персональний догляд біля пацієнта', 'від 2\xa0000 грн'), ('Кодування від наркотиків', 'Імплантація блокатора «Налтрексон»', 'від 22\xa0300 грн')], True), ('psy', 'Психіатрія та психотерапія', 'head', [('Консультація лікаря-психіатра', 'У медичному центрі', '2\xa0100 грн'), ('Консультація психіатра, к.м.н.', 'Веньвцева Н. Ю.', '2\xa0500 грн'), ('Консультація лікаря-невролога', 'У медичному центрі', 'від 2\xa0500 грн'), ('Сеанс психотерапії', 'Індивідуальна сесія', 'від 2\xa0500 грн'), ('Амбулаторне лікування психічних розладів', 'Без госпіталізації', '4\xa0600 грн'), ('Загальна палата з лікуванням*', 'Перебування, медикаменти, догляд, харчування', 'від 7\xa0100 грн'), ('Двомісна палата з лікуванням*', 'Перебування, медикаменти, догляд, харчування', 'від 9\xa0000 грн'), ('Одномісна VIP-палата з лікуванням*', 'Перебування, медикаменти, догляд, харчування', 'від 15\xa0000 грн')], False), ('home', 'Вдома', 'homevisit', [('Виклик нарколога додому', 'Огляд і консультація', 'від [___] грн'), ('Виведення з запою вдома', 'Огляд, крапельниця, рекомендації', 'від [___] грн'), ('Крапельниця від алкоголю', 'Зняття інтоксикації', 'від [___] грн'), ('Кодування вдома', 'Після огляду, без протипоказань', 'від [___] грн')], False)]
     tb = ''.join(price_table(t, ic, rows, dark, 'p-' + k) for k, t, ic, rows, dark in tables)
+    tb += ('<p class="sr" style="grid-column: 1 / -1; font-size: 15px; line-height: 1.6; color: ' + MUTED + '">* У вартість включено: перебування у палаті, медикаменти, лікування, цілодобовий догляд, харчування. '
+           'Точна вартість лікування розраховується індивідуально — лікар називає її після огляду, до початку лікування.</p>')
     body = f'''<section style="padding-bottom: clamp(72px, 6vw, 112px)">
   <div style="{WRAP}; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 620px), 1fr)); gap: 16px; align-items: start">{tb}</div>
   <div style="{WRAP}">
@@ -338,7 +332,7 @@ def doctors_page():
   </div>
 </section>'''
     cards = f'''<section style="padding-bottom: clamp(72px, 6vw, 112px)">
-  <div style="{WRAP}; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 760px), 1fr)); gap: 16px">{''.join(doc_card_h(k) for k in ("DOC1", "DOC2", "DOC3", "DOC4"))}</div>
+  <div class="doc-grid" style="{WRAP}; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 760px), 1fr)); gap: 16px">{''.join(doc_card_h(k) for k in ("DOC1", "DOC2", "DOC3", "DOC4"))}</div>
 </section>'''
     team = [('group', 'Командний підхід', 'Нарколог, невролог і психолог обговорюють кожного пацієнта і коригують план разом.'),
             ('target', 'Індивідуальний план', 'Лікування підбираємо під стан, стаж вживання і супутні хвороби.'),
@@ -524,9 +518,9 @@ def article_page():
         <a href="tel:103" class="btn" style="display: inline-flex; align-items: center; gap: 12px; height: 58px; padding: 0 26px; border-radius: 999px; background: #A3261A; color: #FFFFFF; font-weight: 700">{icon("phone", 18)}Подзвонити 103</a>
       </div>
       <div style="margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding: 28px; border-radius: 28px; background: {PAPER}">
-        <img src="{src("DOC2")}" alt="" style="width: 88px; height: 88px; border-radius: 50%; object-fit: cover; object-position: top">
-        <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13.5px; color: {MUTED}">Автор статті</span><span style="{FD}; font-size: 24px; font-weight: 500; letter-spacing: -.02em">Магеря Богдан Олегович</span><span style="font-size: 15.5px; color: {MUTED}">Завідувач відділення, педагог-психолог. 15 років працює із залежними та їхніми родинами.</span></div>
-        <a href="#" class="lnk" style="display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: {INK}">Профіль<span class="ar" style="color: {GREEN}">{icon("arrowR", 16)}</span></a>
+        <a href="#p-doctor" style="flex: none"><img src="{src("DOC2")}" alt="" style="display: block; width: 88px; height: 88px; border-radius: 50%; object-fit: cover; object-position: top"></a>
+        <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13.5px; color: {MUTED}">Автор статті</span><a href="#p-doctor" class="ul" style="align-self: flex-start; {FD}; font-size: 24px; font-weight: 500; letter-spacing: -.02em; color: {INK}">Магеря Богдан Олегович</a><span style="font-size: 15.5px; color: {MUTED}">Завідувач відділення, педагог-психолог. 15 років працює із залежними та їхніми родинами.</span></div>
+        <a href="#p-doctor" class="lnk" style="display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: {INK}">Профіль<span class="ar" style="color: {GREEN}">{icon("arrowR", 16)}</span></a>
       </div>
     </article>
   </div>
@@ -570,7 +564,7 @@ def contacts_page():
       <div style="display: flex; flex-direction: column; gap: 26px">{eyebrow("Контакти")}<h1 id="page-title" style="{FD}; font-weight: 500; font-size: clamp(44px, 5vw, 96px); line-height: .98; letter-spacing: -.045em">Контакти центру {em("RECOVERY")}</h1></div>
       <div style="display: flex; flex-direction: column; gap: 22px"><p style="font-size: 19px; line-height: 1.6; color: {MUTED}">Телефонуйте або пишіть у месенджери в будь-який час. Розмова анонімна і ні до чого не зобов’язує.</p><div style="display: flex; align-items: center; gap: 16px"><span style="font-size: 15px; color: {MUTED}">Месенджери:</span>{messengers(False, 46)}</div></div>
     </div>
-    <div style="margin-top: clamp(40px, 4vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px">{cards}</div>
+    <div class="g4c" style="margin-top: clamp(40px, 4vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px">{cards}</div>
   </div>
 </section>'''
     route = [('pin', 'Як доїхати', '[Опис маршруту: найближче метро, зупинки транспорту, орієнтири]'),
@@ -588,7 +582,7 @@ def contacts_page():
     req = f'''<section style="background: {PAPER}; {SEC_I}">
   <div style="{WRAP}; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 32px 96px">
     <div style="display: flex; flex-direction: column; gap: 22px">{eyebrow("Реквізити")}<h2 class="sr" style="{FD}; font-weight: 500; font-size: clamp(32px, 3vw, 56px); line-height: 1.05; letter-spacing: -.035em">Юридична інформація</h2></div>
-    <dl style="display: flex; flex-direction: column">{''.join(f'<div class="dl-row" style="display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 6px 16px; padding: 18px 0; border-top: 1px solid {LINE}"><dt style="font-size: 15px; color: {MUTED}">{k}</dt><dd style="font-size: 17px; font-weight: 500">{v}</dd></div>' for k, v in [("Юридична особа", "ТОВ «[назва]»"), ("Код ЄДРПОУ", "[________]"), ("Ліцензія", "МОЗ України № [______] від [дата]"), ("Адреса провадження", "м. Київ, вул. Григорія Гуляницького, 29б")])}</dl>
+    <dl style="display: flex; flex-direction: column">{''.join(f'<div class="dl-row" style="display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 6px 16px; padding: 18px 0; border-top: 1px solid {LINE}"><dt style="font-size: 15px; color: {MUTED}">{k}</dt><dd style="font-size: 17px; font-weight: 500">{v}</dd></div>' for k, v in [("Юридична особа", "ТОВ «Рікавері»"), ("Код ЄДРПОУ", "40202709"), ("Ліцензія", "МОЗ України № 1285 від 17.07.2023"), ("Юридична адреса", "03118, м. Київ, вул. Козацька, 88"), ("Адреса провадження", "м. Київ, вул. Григорія Гуляницького, 29б")])}</dl>
   </div>
 </section>'''
     return ['\n'.join([H(), hero, mapsec, leadform(), req, footer()])]
@@ -640,7 +634,7 @@ def about_page():
 </section>'''
     lic = f'''<section style="{SEC_I}">
   <div style="{WRAP}; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 40px 96px; align-items: center">
-    <div style="display: flex; flex-direction: column; gap: 22px">{eyebrow("Документи")}<h2 class="sr" style="{FD}; font-weight: 500; font-size: clamp(32px, 3vw, 56px); line-height: 1.05; letter-spacing: -.035em">Ліцензія МОЗ та {em("сертифікати")}</h2><p style="font-size: 18px; line-height: 1.6; color: {MUTED}">Медична діяльність за ліцензією МОЗ України № [______]. Дипломи і сертифікати кожного спеціаліста — на сторінках лікарів.</p></div>
+    <div style="display: flex; flex-direction: column; gap: 22px">{eyebrow("Документи")}<h2 class="sr" style="{FD}; font-weight: 500; font-size: clamp(32px, 3vw, 56px); line-height: 1.05; letter-spacing: -.035em">Ліцензія МОЗ та {em("сертифікати")}</h2><p style="font-size: 18px; line-height: 1.6; color: {MUTED}">Медична діяльність за ліцензією МОЗ України № 1285 від 17.07.2023. Дипломи і сертифікати кожного спеціаліста — на сторінках лікарів.</p></div>
     <div class="bslide bs-cert" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px">
       <div data-picture-slot="contain" style="aspect-ratio: 3 / 4; border-radius: 18px; background: {PAPER}; box-shadow: inset 0 0 0 1px {LINE}; display: grid; place-items: center; color: {GREEN_D}; font-weight: 600">Скан ліцензії</div>
       {''.join(f'<div class="hv zm" style="aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 20px 40px -24px rgba(16,34,24,.4)">{img(k, "Сертифікат спеціаліста", "width: 100%; height: 100%; object-fit: cover", attrs='data-zoom="lic"')}</div>' for k in ("DIP1", "DIP2"))}

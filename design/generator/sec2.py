@@ -59,7 +59,7 @@ def why_a():
         </div>
         {img("SEED", "⟪Паросток у долонях‖Росток в ладонях⟫", "width: 100%; height: 100%; min-height: 260px; max-height: 340px; object-fit: cover")}
       </article>
-      {small("doc", "⟪Ліцензія МОЗ України‖Лицензия МОЗ Украины⟫", "⟪Медична діяльність за ліцензією № [______]. Сертифіковані лікарі та психологи.‖Медицинская деятельность по лицензии № [______]. Сертифицированные врачи и психологи.⟫")}
+      {small("doc", "⟪Ліцензія МОЗ України‖Лицензия МОЗ Украины⟫", "⟪Медична діяльність за ліцензією № 1285 від 17.07.2023. Сертифіковані лікарі та психологи.‖Медицинская деятельность по лицензии № 1285 от 17.07.2023. Сертифицированные врачи и психологи.⟫")}
       <article class="card-up hv sr" style="display: flex; flex-direction: column; border-radius: 30px; overflow: hidden; background: {PAPER}; color: {INK}">
         <span class="zm" style="display: block; height: 170px">{img("DINING", "⟪Їдальня центру‖Столовая центра⟫", "width: 100%; height: 100%; object-fit: cover")}</span>
         <div style="display: flex; flex-direction: column; gap: 12px; padding: 26px 32px 32px">
@@ -80,7 +80,7 @@ WHY_B = [
     ('group', '⟪Одна команда‖Одна команда⟫', '⟪Нарколог, невролог і психологи ведуть пацієнта разом — від детоксу до реабілітації.‖Нарколог, невролог и психологи ведут пациента вместе — от детокса до реабилитации.⟫'),
     ('target', '⟪Індивідуальна програма‖Индивидуальная программа⟫', '⟪План складаємо після огляду і коригуємо за динамікою стану.‖План составляем после осмотра и корректируем по динамике состояния.⟫'),
     ('path', '⟪Підтримка після курсу‖Поддержка после курса⟫', '⟪Контрольні консультації та профілактика зриву — ви не залишаєтеся сам на сам.‖Контрольные консультации и профилактика срыва — вы не остаётесь один на один.⟫'),
-    ('license', '⟪Ліцензія МОЗ‖Лицензия МОЗ⟫', '⟪Медична діяльність за ліцензією № [______], сертифіковані фахівці.‖Медицинская деятельность по лицензии № [______], сертифицированные специалисты.⟫'),
+    ('license', '⟪Ліцензія МОЗ‖Лицензия МОЗ⟫', '⟪Медична діяльність за ліцензією № 1285 від 17.07.2023, сертифіковані фахівці.‖Медицинская деятельность по лицензии № 1285 от 17.07.2023, сертифицированные специалисты.⟫'),
     ('plate', '⟪Комфорт і харчування‖Комфорт и питание⟫', '⟪Затишні кімнати та збалансоване харчування, щоб відновити сили.‖Уютные комнаты и сбалансированное питание, чтобы восстановить силы.⟫'),
 ]
 
@@ -243,15 +243,15 @@ def team():
     cards = ''
     for i, (k, name, patr, role, exp, bio) in enumerate(TEAM):
         cards += f'''<article class="hv sr" style="display: flex; flex-direction: column; gap: 22px">
-        <div class="zm tm-ph" style="position: relative; aspect-ratio: 4 / 5; border-radius: 30px; background: {SAGE}">
+        <a href="#p-doctor" class="zm tm-ph" style="display: block; position: relative; aspect-ratio: 4 / 5; border-radius: 30px; background: {SAGE}">
           {img(k, f"{name} {patr}", "width: 100%; height: 100%; object-fit: cover; object-position: top")}
           <span style="position: absolute; left: 16px; top: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: rgba(251,249,244,.9); backdrop-filter: blur(8px); font-size: 13.5px; font-weight: 600; color: {INK}"><span style="width: 7px; height: 7px; border-radius: 50%; background: {GREEN}"></span>{exp}</span>
-        </div>
+        </a>
         <div style="display: flex; flex-direction: column; gap: 10px">
-          <h3 style="{FD}; font-size: 28px; font-weight: 500; letter-spacing: -.03em; line-height: 1.1; color: {INK}">{name}<br><span style="color: {MUTED}">{patr}</span></h3>
+          <h3 style="{FD}; font-size: 28px; font-weight: 500; letter-spacing: -.03em; line-height: 1.1; color: {INK}"><a href="#p-doctor" style="color: inherit">{name}<br><span style="color: {MUTED}">{patr}</span></a></h3>
           <p style="font-size: 15.5px; font-weight: 600; color: {GREEN_D}">{role}</p>
           <p style="font-size: 15.5px; line-height: 1.55; color: {MUTED}">{bio}</p>
-          <a href="#" class="lnk" style="margin-top: 4px; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: {INK}">⟪Детальніше про спеціаліста‖Подробнее о специалисте⟫<span class="ar" style="color: {GREEN}">{icon("arrowR", 16)}</span></a>
+          <a href="#p-doctor" class="lnk" style="margin-top: 4px; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: {INK}">⟪Детальніше про спеціаліста‖Подробнее о специалисте⟫<span class="ar" style="color: {GREEN}">{icon("arrowR", 16)}</span></a>
         </div>
       </article>'''
     dips = ''.join(
@@ -282,14 +282,14 @@ def team():
 # ---------------- PRICES ----------------
 PRICES = [
     ('home', '⟪Вдома‖На дому⟫', '⟪Виїзд нарколога по Києву‖Выезд нарколога по Киеву⟫',
-     ['⟪Виклик нарколога додому‖Вызов нарколога на дом⟫', '⟪Виведення з запою вдома‖Вывод из запоя на дому⟫',
-      '⟪Крапельниця від алкоголю‖Капельница от алкоголя⟫', '⟪Кодування вдома‖Кодирование на дому⟫'], False),
+     [('⟪Виклик нарколога додому‖Вызов нарколога на дом⟫', '⟪від [___] грн‖от [___] грн⟫'), ('⟪Виведення з запою вдома‖Вывод из запоя на дому⟫', '⟪від [___] грн‖от [___] грн⟫'),
+      ('⟪Крапельниця від алкоголю‖Капельница от алкоголя⟫', '⟪від [___] грн‖от [___] грн⟫'), ('⟪Кодування вдома‖Кодирование на дому⟫', '⟪від [___] грн‖от [___] грн⟫')], False),
     ('clinic', '⟪Амбулаторно‖Амбулаторно⟫', '⟪Процедури в центрі за записом‖Процедуры в центре по записи⟫',
-     ['⟪Консультація нарколога‖Консультация нарколога⟫', '⟪Консультація психолога‖Консультация психолога⟫',
-      '⟪Крапельниця в центрі‖Капельница в центре⟫', '⟪Кодування від алкоголізму‖Кодирование от алкоголизма⟫'], False),
-    ('bed', '⟪Стаціонар‖Стационар⟫', '⟪Проживання і нагляд 24/7‖Проживание и наблюдение 24/7⟫',
-     ['⟪Стаціонар, доба‖Стационар, сутки⟫', '⟪Виведення з запою в стаціонарі‖Вывод из запоя в стационаре⟫',
-      '⟪Детоксикація в стаціонарі‖Детоксикация в стационаре⟫', '⟪Реабілітація, місяць‖Реабилитация, месяц⟫'], True),
+     [('⟪Консультація нарколога‖Консультация нарколога⟫', '⟪від 2 500 грн‖от 2 500 грн⟫'), ('⟪Виведення з запою амбулаторно‖Вывод из запоя амбулаторно⟫', '⟪від 5 500 грн‖от 5 500 грн⟫'),
+      ('⟪Консультація психіатра‖Консультация психиатра⟫', '2 100 грн'), ('⟪Кодування від алкоголізму‖Кодирование от алкоголизма⟫', '⟪від 8 000 грн‖от 8 000 грн⟫')], False),
+    ('bed', '⟪Стаціонар‖Стационар⟫', '⟪Проживання, лікування і нагляд 24/7‖Проживание, лечение и наблюдение 24/7⟫',
+     [('⟪Загальна палата з лікуванням*‖Общая палата с лечением*⟫', '⟪від 7 100 грн‖от 7 100 грн⟫'), ('⟪Двомісна палата з лікуванням*‖Двухместная палата с лечением*⟫', '⟪від 9 000 грн‖от 9 000 грн⟫'),
+      ('⟪Одномісна VIP-палата*‖Одноместная VIP-палата*⟫', '⟪від 15 000 грн‖от 15 000 грн⟫'), ('⟪Комплексне лікування, місяць‖Комплексное лечение, месяц⟫', '⟪від 60 000 грн‖от 60 000 грн⟫')], True),
 ]
 
 
@@ -303,9 +303,9 @@ def prices():
         tag = (f'<span style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 999px; background: {LIME}; color: {FOREST}; font-size: 13px; font-weight: 700">⟪Повний цикл‖Полный цикл⟫</span>' if dark else '')
         rs = ''.join(
             f'<li style="display: flex; align-items: baseline; gap: 12px; padding: 18px 0; border-top: 1px solid {ln}">'
-            f'<span style="font-size: 16.5px; font-weight: 500">{r}</span>'
+            f'<span style="font-size: 16.5px; font-weight: 500">{r[0]}</span>'
             f'<span aria-hidden="true" style="flex: 1; min-width: 20px; border-bottom: 1px dotted {ln}"></span>'
-            f'<span style="font-size: 16.5px; font-weight: 700; white-space: nowrap">⟪від [___] грн‖от [___] грн⟫</span></li>' for r in rows)
+            f'<span style="font-size: 16.5px; font-weight: 700; white-space: nowrap">{r[1]}</span></li>' for r in rows)
         cols += f'''<article class="card-up sr" style="display: flex; flex-direction: column; gap: 28px; padding: clamp(28px, 2.6vw, 44px); border-radius: 34px; background: {bg}; color: {fg}">
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
           <span style="width: 58px; height: 58px; border-radius: 18px; background: {"rgba(243,239,230,.1)" if dark else SAGE}; color: {LIME if dark else GREEN_D}; display: grid; place-items: center">{icon(ic, 26)}</span>{tag}
@@ -327,6 +327,6 @@ def prices():
       <p class="sr" style="font-size: clamp(17px, 1.2vw, 20px); line-height: 1.6; color: {MUTED}; max-width: 600px">⟪Точну вартість лікар назве після огляду — вона залежить від стану та обраного формату. Консультація по телефону — анонімна.‖Точную стоимость врач назовёт после осмотра — она зависит от состояния и выбранного формата. Консультация по телефону — анонимная.⟫</p>
     </div>
     <div style="margin-top: clamp(48px, 5vw, 80px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 16px">{cols}</div>
-    <p style="margin-top: 24px; font-size: 14px; color: {MUTED}">⟪Ціни в макеті — заповнювачі. Повний прайс — на сторінці «Ціни».‖Цены в макете — заполнители. Полный прайс — на странице «Цены».⟫</p>
+    <p style="margin-top: 24px; font-size: 14px; color: {MUTED}">⟪* У вартість стаціонару включено: перебування у палаті, медикаменти, лікування, цілодобовий догляд і харчування. Точну вартість лікар розраховує індивідуально. Повний прайс — на сторінці «Ціни».‖* В стоимость стационара включено: пребывание в палате, медикаменты, лечение, круглосуточный уход и питание. Точную стоимость врач рассчитывает индивидуально. Полный прайс — на странице «Цены».⟫</p>
   </div>
 </section>'''

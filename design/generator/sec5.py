@@ -222,16 +222,16 @@ DOCS = {
 
 def doc_card_h(k):
     n, r, e, t = DOCS[k]
-    return f'''<article class="hv card-up sr" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0; border-radius: 30px; overflow: hidden; background: {PAPER}">
-      <div class="zm" style="min-height: 300px; background: {SAGE}">{img(k, n, "width: 100%; height: 100%; object-fit: cover; object-position: top")}</div>
+    return f'''<article class="hv card-up sr doc-h" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0; border-radius: 30px; overflow: hidden; background: {PAPER}">
+      <a href="#p-doctor" class="zm doc-ph" style="position: relative; display: block; min-height: 300px; background: {SAGE}">{img(k, n, "position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top")}</a>
       <div style="display: flex; flex-direction: column; gap: 12px; padding: 30px">
         <span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: {SAGE}; font-size: 13.5px; font-weight: 600; color: {GREEN_D}">{e}</span>
-        <h3 style="{FD}; font-size: 26px; font-weight: 500; letter-spacing: -.025em; line-height: 1.12; color: {INK}">{n}</h3>
+        <h3 style="{FD}; font-size: 26px; font-weight: 500; letter-spacing: -.025em; line-height: 1.12; color: {INK}"><a href="#p-doctor" class="ul" style="color: inherit">{n}</a></h3>
         <p style="font-size: 15.5px; font-weight: 600; color: {GREEN_D}">{r}</p>
         <p style="font-size: 15.5px; line-height: 1.55; color: {MUTED}">{t}</p>
         <div style="margin-top: auto; padding-top: 10px; display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center">
           {btn("Записатися", "#consult", "g", "s")}
-          <a href="#" class="lnk" style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: {INK}">Профіль лікаря<span class="ar" style="color: {GREEN}">{icon("arrowR", 16)}</span></a>
+          <a href="#p-doctor" class="lnk" style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: {INK}">Профіль лікаря<span class="ar" style="color: {GREEN}">{icon("arrowR", 16)}</span></a>
         </div>
       </div>
     </article>'''

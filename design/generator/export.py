@@ -142,6 +142,8 @@ def wire(html, prefix, lang):
     # language switch + logo
     html = html.replace('href="V6ru.dc.html"', f'href="{prefix}ru/index.html"').replace('href="V6.dc.html"', f'href="{prefix}index.html"')
     html = html.replace('href="#top" aria-label="RECOVERY', f'href="{prefix}{"ru/" if lang == "ru" else ""}index.html" aria-label="RECOVERY')
+    # explicit links to inner pages set in the generator: href="#p-<page key>"
+    html = re.sub(r'href="#p-(\w+)"', lambda m: f'href="{prefix}{PAGES_UA[m.group(1)]}"' if lang == 'uk' and m.group(1) in PAGES_UA else 'href="#"', html)
     if lang == 'uk':
         art, home = f'{prefix}{PAGES_UA["article"]}', f'{prefix}index.html'
         html = re.sub(r'(<h[23][^>]*>\s*<a href=")#(")', lambda m: m.group(1) + art + m.group(2), html)   # article titles
