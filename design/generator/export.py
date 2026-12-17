@@ -54,6 +54,7 @@ PAGES_UA = {
     'service': 'pages/vyvedennia-z-zapoiu-vdoma.html', 'hub': 'pages/statsionar.html', 'prices': 'pages/tsiny.html',
     'doctors': 'pages/likari.html', 'doctor': 'pages/likar-ihnatchenko.html', 'blog': 'pages/blog.html',
     'article': 'pages/blog-stattia.html', 'contacts': 'pages/kontakty.html', 'about': 'pages/pro-tsentr.html',
+    'reviews': 'index.html#reviews',
 }
 # anchor text (start of the link's visible text) -> page key
 LINKS_UA = [
@@ -62,6 +63,8 @@ LINKS_UA = [
     ('Блог', 'blog'), ('Усі статті', 'blog'), ('Контакти', 'contacts'), ('Про центр', 'about'), ('Про RECOVERY', 'about'),
     ('Лікарі', 'doctors'), ('Усі спеціалісти', 'doctors'), ('Усі лікарі', 'doctors'),
     ('Профіль лікаря', 'doctor'), ('Детальніше про спеціаліста', 'doctor'), ('Профіль', 'doctor'),
+    ('Ігнатченко Антон', 'doctor'), ('Канюка Ольга, ', 'doctors'), ('Магеря Богдан', 'doctors'), ('Мазниченко Тетяна', 'doctors'),
+    ('Відгуки', 'reviews'), ('Читати статтю', 'article'),
     ('Як зрозуміти, що близькій людині потрібен нарколог', 'article'),
     ('Умови проживання', 'about'), ('Уся фотогалерея', 'about'), ('Фотогалерея', 'about'),
 ]
@@ -140,6 +143,17 @@ def wire(html, prefix, lang):
     html = html.replace('href="V6ru.dc.html"', f'href="{prefix}ru/index.html"').replace('href="V6.dc.html"', f'href="{prefix}index.html"')
     html = html.replace('href="#top" aria-label="RECOVERY', f'href="{prefix}{"ru/" if lang == "ru" else ""}index.html" aria-label="RECOVERY')
     if lang == 'uk':
+        art, home = f'{prefix}{PAGES_UA["article"]}', f'{prefix}index.html'
+        html = re.sub(r'(<h[23][^>]*>\s*<a href=")#(")', lambda m: m.group(1) + art + m.group(2), html)   # article titles
+        html = html.replace('<a href="#" class="zm"', f'<a href="{art}" class="zm"')                      # article images
+        html = html.replace('href="#blog-cat"', f'href="{prefix}{PAGES_UA["blog"]}"')
+        html = html.replace('<a href="#blog" aria-haspopup', f'<a href="{prefix}{PAGES_UA["blog"]}" aria-haspopup')
+        for cls in ('nl', 'mn-link'):
+            html = html.replace(f'<a href="#contacts" class="{cls}"', f'<a href="{prefix}{PAGES_UA["contacts"]}" class="{cls}"')
+            html = html.replace(f'<a href="#prices" class="{cls}"', f'<a href="{prefix}{PAGES_UA["prices"]}" class="{cls}"')
+    else:
+        html = html.replace('href="#blog-cat"', 'href="#blog"')
+    if lang == 'uk':
         def rep(m):
             attrs, inner = m.group(1), m.group(2)
             text = re.sub(r'<[^>]+>', '', inner).strip()
@@ -149,6 +163,16 @@ def wire(html, prefix, lang):
             return m.group(0)
         html = re.sub(r'<a href="#"([^>]*)>(.*?)</a>', rep, html, flags=re.S)
         html = re.sub(r'<a href="#prices"([^>]*)>Ціни</a>', lambda m: f'<a href="{prefix}{PAGES_UA["prices"]}"{m.group(1)}>Ціни</a>', html)
+        # anchors to sections that this page does not have: form → contacts page, the rest → homepage section
+        ids = set(re.findall(r'\sid="([^"]+)"', html))
+        def anchor(m):
+            a = m.group(1)
+            if a in ids:
+                return m.group(0)
+            if a in ('contacts', 'consult'):
+                return f'href="{prefix}{PAGES_UA["contacts"]}"'
+            return f'href="{prefix}index.html#{a}"'
+        html = re.sub(r'href="#([A-Za-z][\w-]*)"', anchor, html)
     return html
 
 

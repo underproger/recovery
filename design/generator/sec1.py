@@ -171,7 +171,7 @@ def header(lang, open_key=None):
     for k in ('home', 'stat', 'amb', 'rehab', 'about'):
         navs += nav_item(k, static_open=(k == open_key))
     blog_drop = ''.join(
-        f'<a href="#" class="ml" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 14px; color: {INK}; font-size: 15.5px; font-weight: 500">{t}<span class="ar" style="color: {GREEN}">{icon("arrowR", 16)}</span></a>'
+        f'<a href="#blog-cat" class="ml" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 14px; color: {INK}; font-size: 15.5px; font-weight: 500">{t}<span class="ar" style="color: {GREEN}">{icon("arrowR", 16)}</span></a>'
         for t in BLOG_LINKS)
     navs += (f'<a href="#prices" class="nl" style="display: inline-flex; align-items: center; padding: 0 12px; font-size: 15.5px; font-weight: 500; color: {INK}">⟪Ціни‖Цены⟫</a>'
              f'<div class="ni ni-r" style="display: flex; align-items: stretch">'
@@ -427,7 +427,7 @@ def mobile_nav():
         groups += (f'<details class="mn-g" style="border-top: 1px solid {LINE}"><summary style="display: flex; align-items: center; justify-content: space-between; padding: 18px 0; {FD}; font-size: 24px; font-weight: 500; letter-spacing: -.02em; color: {INK}">{m["nav"]}'
                    f'<span class="pl" aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 50%; background: {PAPER}; display: grid; place-items: center">{icon("plus", 18, 1.8)}</span></summary>'
                    f'<div style="display: flex; flex-direction: column; padding-bottom: 14px">{links}</div></details>')
-    blog = ''.join(f'<a href="#" class="mn-link" style="padding: 9px 4px; color: {INK}; font-size: 16px; font-weight: 500">{t}</a>' for t in BLOG_LINKS)
+    blog = ''.join(f'<a href="#blog-cat" class="mn-link" style="padding: 9px 4px; color: {INK}; font-size: 16px; font-weight: 500">{t}</a>' for t in BLOG_LINKS)
     groups += (f'<details class="mn-g" style="border-top: 1px solid {LINE}"><summary style="display: flex; align-items: center; justify-content: space-between; padding: 18px 0; {FD}; font-size: 24px; font-weight: 500; letter-spacing: -.02em; color: {INK}">⟪Блог‖Блог⟫'
                f'<span class="pl" aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 50%; background: {PAPER}; display: grid; place-items: center">{icon("plus", 18, 1.8)}</span></summary>'
                f'<div style="display: flex; flex-direction: column; padding-bottom: 14px">{blog}</div></details>')
