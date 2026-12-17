@@ -428,7 +428,7 @@ def doctor_page():
 def blog_page():
     rub = ['Усі', 'Алкогольна залежність', 'Наркотична залежність', 'Ігроманія', 'Близьким', 'Реабілітація', 'Наркологія']
     rubs = ''.join((f'<span style="display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 999px; background: {FOREST}; color: {IVORY}; font-size: 15px; font-weight: 600">{t}</span>' if i == 0 else chip(t, '#')) for i, t in enumerate(rub))
-    hero = f'''<section aria-labelledby="page-title" style="padding-top: clamp(28px, 3vw, 48px); padding-bottom: clamp(40px, 4vw, 64px)">
+    hero = f'''<section aria-labelledby="page-title" style="padding-top: clamp(28px, 3vw, 48px); padding-bottom: clamp(28px, 2.6vw, 44px)">
   <div style="{WRAP}">
     {crumbs(['Головна', 'Блог'])}
     <div style="margin-top: clamp(32px, 3vw, 56px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); gap: 32px 80px; align-items: end">
@@ -442,7 +442,7 @@ def blog_page():
   </div>
 </section>'''
     k, cat, t, ex, rt = ARTICLES[0]
-    featured = f'''<section style="padding-bottom: clamp(48px, 4vw, 72px)">
+    featured = f'''<section style="padding-bottom: clamp(28px, 2.6vw, 44px)">
   <div style="{WRAP}">
     <article class="hv sr" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); border-radius: 36px; overflow: hidden; background: {FOREST}; color: {IVORY}">
       <a href="#" class="zm" style="display: block; min-height: 460px">{img(k, "", "width: 100%; height: 100%; object-fit: cover")}</a>

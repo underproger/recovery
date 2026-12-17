@@ -419,7 +419,12 @@
       var prev = s.previousElementSibling;
       if (!prev || prev.tagName !== 'SECTION' || s.parentNode !== prev.parentNode) return;
       if (s.id === 'consult' || prev.id === 'consult') return; // consult — повноширинна картка зі своїм фоном
-      if (bg(prev) === bg(s) && !s.style.borderRadius && !prev.style.borderRadius) s.classList.add('tight');
+      if (bg(prev) === bg(s) && !s.style.borderRadius && !prev.style.borderRadius) {
+        var before = parseFloat(getComputedStyle(s).paddingTop);
+        s.classList.add('tight');
+        // клас лише зменшує відступ: якщо в секції він і так менший — прибираємо
+        if (parseFloat(getComputedStyle(s).paddingTop) >= before) s.classList.remove('tight');
+      }
     });
   })();
 
