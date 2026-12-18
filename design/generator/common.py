@@ -3,6 +3,35 @@
 # Bilingual copy is written as ⟪укр‖рус⟫ and resolved per language in build.py.
 
 IMG = {
+    'DOC5': 'aea93a8d880317426a1e44c4905a6649',
+    'DOC6': 'a752bfbf42a626c13c054a7af2e7926f',
+    'ROOM2': '3617561ea8dda28c19cd7a68f9af075d',
+    'ROOM3': '656d04825f767f15977968385b9b5c75',
+    'HALL': 'edfb4f33e65ac55732142da5d6fd64e3',
+    'BATH': '3770ed0373956cb80ffa51694362ae75',
+    'PROC2': '792100cf261fd061db70d77b9ddefeff',
+    'DINING2': 'd0c436b503b0ec855a8fadc658d57946',
+    'LIC1': '1c1e318d646ed3acc78cafc8a49e5798',
+    'LIC2': '65e7b1bf900eb159badaba6bf81d5f1e',
+    'DIPM1': 'b7d13cd2e823d0a6b93e6fd2d8a0f929',
+    'DIPP1': '771efd3f0f1b45c72c68aa86acfac79e',
+    'DIPP2': 'b278c3bccd6a228fe26aa2e9836a23b8',
+    'DIPP3': '528d75b070fe63924219ee1f609ae598',
+    'DIPP4': 'a993ae6796cd29ec1cb3ba7e357497a8',
+    'DIPP5': '88cd90b9a93e1976131e65043c8b5cd4',
+    'DIPP6': '83e4a12ec52245cd29fd69a83fba4b75',
+    'DIPV1': 'ccd7f3e564bbc4a13ae9cbe0ac7a6a51',
+    'DIPV2': '6641ecda989960158183f09a33626532',
+    'DIPV3': '4d9d199d74ce67a8d39e600ced88fc97',
+    'DIPV4': '3859d0385d565dc4bd7b95ce2360af97',
+    'DIPV5': 'edb187cffcc8a26d27f99d13e22a290f',
+    'DIPV6': 'd764c74354633359ae11d47bf5f99c4d',
+    'DIPV7': 'e6101a9fe76272c1cd0ee38e1bc0083c',
+    'DIPV8': 'a7acd1c4802ec51a1f9b40d5e515f68c',
+    'DIPV9': 'bf1fddde000d488dcf1ab06cc8b7ee28',
+    'DIPV10': 'ca7970580616d9ab05842d4ca4309962',
+    'DIPV11': '868f4aad2c8540deb78b9bdaaa494d97',
+    'DIPV12': '8ef630489e7a70ae0b9a6bdcb0c3063b',
     'HOUSE_DAY': '3ce68c1362d256b9e7ac4ad4171124ce',
     'HOUSE_EVE': '0f3d546a18d1fcd29ed4321a98ef31e7',
     'WALK': 'b2b4ff91d2ac96072bc6351a02ce57a8',
@@ -60,11 +89,17 @@ FS = "font-family: 'Cormorant', Georgia, 'Times New Roman', serif; font-style: i
 WRAP = 'width: 100%; max-width: 1800px; margin: 0 auto; padding-left: clamp(20px, 4vw, 64px); padding-right: clamp(20px, 4vw, 64px)'
 SEC = 'padding-top: clamp(80px, 7vw, 136px); padding-bottom: clamp(80px, 7vw, 136px)'
 
-PHONE1 = '093 170 79 89'
-PHONE1_TEL = 'tel:+380931707989'
+PHONE1 = '093 170 53 02'
+PHONE1_TEL = 'tel:+380931705302'
 PHONE2 = '+38 (093) 170 53 02'
 PHONE2_TEL = 'tel:+380931705302'
 EMAIL = 'info@recovery.clinic'
+# messengers (Viber / WhatsApp / Telegram) on +380 67 191 53 73
+MSG_LINKS = {'tg': 'https://t.me/+380671915373', 'viber': 'viber://chat?number=%2B380671915373', 'wa': 'https://wa.me/380671915373'}
+# the centre's house on the map (Google Maps pin moved onto the building)
+GEO = '50.388678,30.459161'
+ROUTE_URL = 'https://www.google.com/maps/dir/?api=1&amp;destination=' + GEO
+MAP_EMBED = 'https://maps.google.com/maps?q=' + GEO + '&amp;hl=uk&amp;z=17&amp;output=embed'
 ADDR = '⟪м. Київ, вул. Григорія Гуляницького, 29б‖г. Киев, ул. Григория Гуляницкого, 29б⟫'
 
 # ---------- icons (24px grid, stroke) ----------
@@ -335,3 +370,35 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@1,500;1,600'
          '&amp;family=Geologica:wght@300;400;500;600&amp;family=Onest:wght@400;500;600;700&amp;display=swap">')
+
+
+# ---------------- documents of each specialist (shown under the specialist, opened in the lightbox) ----------------
+DOC_DIPS = {
+    'DOC1': ['DIP1'],
+    'DOC2': ['DIP2', 'DIP3', 'DIPM1'],
+    'DOC3': [],
+    'DOC4': ['DIP4'],
+    'DOC5': [f'DIPP{i}' for i in range(1, 7)],
+    'DOC6': [f'DIPV{i}' for i in range(1, 13)],
+}
+
+
+def docs_strip(k, name, label='Дипломи та сертифікати', bg=None, show=3):
+    """Thumbnails + button for one specialist's diplomas; the rest of the set is in hidden imgs of the same lightbox group."""
+    ds = DOC_DIPS.get(k) or []
+    if not ds:
+        return ''
+    g = 'dip-' + k.lower()
+    th = ''
+    for j, d in enumerate(ds):
+        alt = f'{label} — {name}'
+        if j < show:
+            rot = (-5, 3, -2)[j % 3]
+            th += (f'<img src="{src(d)}" alt="{alt}" data-zoom="{g}" loading="lazy" class="dd-th" style="width: 44px; height: 58px; object-fit: cover; border-radius: 8px; '
+                   f'background: #FFFFFF; box-shadow: 0 12px 22px -12px rgba(16,34,24,.55); transform: rotate({rot}deg); margin-left: {"0" if j == 0 else "-14px"}">')
+        else:
+            th += f'<img src="{src(d)}" alt="{alt}" data-zoom="{g}" loading="lazy" hidden style="display: none">'
+    return (f'<div class="dd" style="display: flex; align-items: center; gap: 16px; padding: 12px 18px 12px 20px; border-radius: 20px; background: {bg or SAGE}">'
+            f'<span style="display: flex; align-items: center; flex: none">{th}</span>'
+            f'<button type="button" data-zoom-open="{g}" class="dd-btn" style="flex: 1; display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0; border: 0; background: none; font: inherit; font-size: 15px; font-weight: 600; color: {INK}; text-align: left; cursor: zoom-in">'
+            f'<span>{label} <span style="color: {MUTED}; font-weight: 500; white-space: nowrap">· {len(ds)}</span></span><span class="ar" style="color: {GREEN}">{icon("arrowR", 16)}</span></button></div>')

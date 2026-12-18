@@ -55,7 +55,7 @@ MEGA = {
             ('⟪Лікування ігроманії‖Лечение игромании⟫', '⟪Психотерапія і контроль‖Психотерапия и контроль⟫'),
             ('⟪Консультація психолога‖Консультация психолога⟫', '⟪Індивідуально та для родини‖Индивидуально и для семьи⟫'),
         ],
-        'img': 'OFFICE', 'img_alt': '⟪Кабінет психолога‖Кабинет психолога⟫',
+        'img': 'OFFICE', 'img_alt': '⟪Кабінет лікаря‖Кабинет врача⟫',
         'promo': '⟪Кабінет психолога‖Кабинет психолога⟫', 'promo_sub': '⟪Сесії за записом‖Сессии по записи⟫',
         'icon': 'stetho', 'icons': ['stetho', 'shield', 'capsule', 'drip', 'dice', 'chat'],
     },
@@ -73,7 +73,7 @@ MEGA = {
             ('⟪Допомога родині‖Помощь семье⟫', '⟪Співзалежність і мотивація‖Созависимость и мотивация⟫'),
             ('⟪Групи підтримки‖Группы поддержки⟫', '⟪Для пацієнтів і рідних‖Для пациентов и родных⟫'),
         ],
-        'img': 'GROUP', 'img_alt': '⟪Групова терапія в центрі‖Групповая терапия в центре⟫',
+        'img': 'GROUP', 'img_alt': '⟪Зал для групових занять‖Зал для групповых занятий⟫',
         'promo': '⟪Групова терапія‖Групповая терапия⟫', 'promo_sub': '⟪Як проходить програма‖Как проходит программа⟫',
         'icon': 'sprout', 'icons': ['sprout', 'head', 'dice', 'path', 'family', 'group'],
     },
@@ -159,8 +159,9 @@ def messengers(dark=True, size=34):
     col = IVORY if dark else INK
     ring = 'rgba(243,239,230,.24)' if dark else 'rgba(19,24,15,.18)'
     out = ''
-    for ic, lab in (('tg', 'Telegram'), ('viber', 'Viber'), ('wa', 'WhatsApp')):
-        out += (f'<a href="#" aria-label="{lab}" class="btn msg {"msg-d" if dark else "msg-l"}" style="width: {size}px; height: {size}px; border-radius: 50%; '
+    for ic, lab in (('viber', 'Viber'), ('wa', 'WhatsApp'), ('tg', 'Telegram')):
+        tgt = '' if ic == 'viber' else ' target="_blank" rel="noopener"'
+        out += (f'<a href="{MSG_LINKS[ic]}"{tgt} aria-label="{lab}" class="btn msg {"msg-d" if dark else "msg-l"}" style="width: {size}px; height: {size}px; border-radius: 50%; '
                 f'display: grid; place-items: center; color: {col}; box-shadow: inset 0 0 0 1px {ring}">{icon(ic, int(size*0.5))}</a>')
     return f'<div style="display: flex; gap: 8px">{out}</div>'
 
@@ -194,6 +195,7 @@ def header(lang, open_key=None):
 <header style="position: sticky; top: 0; z-index: 50; background: rgba(243,239,230,.88); backdrop-filter: saturate(1.4) blur(18px); -webkit-backdrop-filter: saturate(1.4) blur(18px); border-bottom: 1px solid rgba(19,24,15,.08)">
   <div class="hdr-in" style="{WRAP}; display: flex; align-items: stretch; gap: 18px; min-height: 92px">
     <a href="#top" aria-label="⟪RECOVERY — на головну‖RECOVERY — на главную⟫" style="display: flex; align-items: center; flex: none">{img("LOGO", "RECOVERY", "height: 46px; width: auto", "hdr-logo")}</a>
+    <div class="hdr-msg hide-m" style="display: flex; align-items: center; margin-left: 28px">{messengers(False, 38)}</div>
     <nav class="nav" aria-label="⟪Основне меню‖Основное меню⟫" style="display: flex; align-items: stretch; margin-left: auto">{navs}</nav>
     <div style="display: flex; align-items: center; gap: 18px; margin-left: auto">
       <a href="{PHONE1_TEL}" class="hide-s hd" style="display: flex; flex-direction: column; line-height: 1.15; color: {INK}">
@@ -230,9 +232,11 @@ def hero():
     return f'''<section id="top" aria-labelledby="hero-title" style="position: relative; padding-top: clamp(40px, 4vw, 72px); padding-bottom: clamp(72px, 7vw, 120px)">
   <div style="{WRAP}">
     <div class="fd" style="--d: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
-      <p class="hero-pill" style="display: inline-flex; align-items: center; gap: 12px; padding: 10px 18px 10px 12px; border-radius: 999px; background: {PAPER}; box-shadow: inset 0 0 0 1px {LINE}; font-size: 14.5px; font-weight: 500; color: {INK}">
-        <span style="display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: {FOREST}"><span class="pulse" style="width: 8px; height: 8px; border-radius: 50%; background: {LIME}"></span></span><span>⟪Наркологічний‖Наркологический⟫ <span class="hide-s">⟪реабілітаційний‖реабилитационный⟫ </span>⟪центр‖центр⟫ RECOVERY</span></p>
-      <p class="hide-s" style="font-size: 14.5px; color: {MUTED}">⟪Ліцензія МОЗ України · Київ‖Лицензия МОЗ Украины · Киев⟫</p>
+      <a href="{ROUTE_URL}" target="_blank" rel="noopener" class="hero-pill route-pill" aria-label="⟪Прокласти маршрут до центру RECOVERY‖Проложить маршрут к центру RECOVERY⟫" style="display: inline-flex; align-items: center; gap: 12px; padding: 8px 8px 8px 12px; border-radius: 999px; background: {PAPER}; box-shadow: inset 0 0 0 1px {LINE}; font-size: 14.5px; font-weight: 500; color: {INK}">
+        <span style="display: grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 50%; background: {FOREST}"><span class="pulse" style="width: 8px; height: 8px; border-radius: 50%; background: {LIME}"></span></span><span>⟪Наркологічний <span class="hide-s">реабілітаційний </span>центр RECOVERY‖Наркологический <span class="hide-s">реабилитационный </span>центр RECOVERY⟫</span>
+        <span class="rp-cta" style="display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 6px 0 14px; border-radius: 999px; background: {GREEN}; color: #FFFFFF; font-size: 13.5px; font-weight: 600; white-space: nowrap"><span class="hide-s">⟪Прокласти маршрут‖Проложить маршрут⟫</span><span class="show-s-i">⟪Маршрут‖Маршрут⟫</span><span class="ar" style="width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,.18)">{icon("arrow", 14)}</span></span>
+      </a>
+      <button type="button" data-zoom-open="license" class="hide-s lic-link" style="display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; font: inherit; font-size: 14.5px; color: {MUTED}; cursor: zoom-in">{icon("doc", 16)}⟪Ліцензія МОЗ України № 1285 · переглянути‖Лицензия МОЗ Украины № 1285 · посмотреть⟫</button>
     </div>
     <div style="position: relative; margin-top: clamp(28px, 3vw, 48px)">
       <h1 id="hero-title" style="{FD}; font-weight: 500; font-size: clamp(44px, 6.6vw, 128px); line-height: .94; letter-spacing: -.048em; color: {INK}">
@@ -296,7 +300,7 @@ FORMATS = [
      '⟪Коли людина не може або не хоче їхати. Нарколог приїде, огляне й допоможе на місці.‖Когда человек не может или не хочет ехать. Нарколог приедет, осмотрит и поможет на месте.⟫',
      ['⟪Виклик нарколога додому‖Вызов нарколога на дом⟫', '⟪Виведення з запою вдома‖Вывод из запоя на дому⟫',
       '⟪Крапельниця від алкоголю вдома‖Капельница от алкоголя на дому⟫', '⟪Кодування вдома‖Кодирование на дому⟫']),
-    ('02', '⟪Амбулаторно‖Амбулаторно⟫', '⟪За записом‖По записи⟫', 'OFFICE', '⟪Кабінет психолога в центрі‖Кабинет психолога в центре⟫',
+    ('02', '⟪Амбулаторно‖Амбулаторно⟫', '⟪За записом‖По записи⟫', 'OFFICE', '⟪Кабінет лікаря в центрі‖Кабинет врача в центре⟫',
      '⟪Процедури та сесії в центрі — без відриву від роботи і родини. Для легкого і середнього стану.‖Процедуры и сессии в центре — без отрыва от работы и семьи. Для лёгкого и среднего состояния.⟫',
      ['⟪Консультація нарколога‖Консультация нарколога⟫', '⟪Кодування від алкоголізму‖Кодирование от алкоголизма⟫',
       '⟪Крапельниця в центрі‖Капельница в центре⟫', '⟪Лікування ігроманії‖Лечение игромании⟫']),

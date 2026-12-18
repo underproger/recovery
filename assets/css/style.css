@@ -206,6 +206,34 @@ h1 span[style*="1.14em"] .wm,h2 span[style*="1.14em"] .wm{padding-bottom:.34em;m
 
 /* мобільне меню */
 .show-s{display:none!important}
+.show-s-i{display:none}
+/* ТЗ_1: маршрут, месенджери, ліцензія, документи спеціалістів */
+.route-pill{transition:box-shadow .3s}
+.route-pill .rp-cta{transition:background .3s}
+.route-pill:hover .rp-cta{background:#3C611B!important}
+.route-pill .ar,.map-route .ic{display:inline-grid;place-items:center;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.route-pill:hover .ar,.map-route:hover .ic{transform:translate(2px,-2px)}
+.lic-link:hover,.lic-foot:hover{color:#3C611B}
+.lic-foot:hover{color:#E6EBDA}
+.dd-th{transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.dd:hover .dd-th{transform:rotate(0deg) translateY(-2px)!important}
+.dd-btn .ar{display:inline-grid;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.dd-btn:hover .ar{transform:translateX(4px)}
+.doc-h .dd{margin-top:4px}
+@media (max-width:1240px){.hdr-msg{display:none!important}}
+@media (max-width:760px){
+  .show-s-i{display:inline}
+  .route-pill{gap:8px!important;padding:6px 6px 6px 8px!important}
+  .route-pill .rp-cta{height:32px!important;padding:0 4px 0 12px!important;font-size:12.5px!important}
+  .map-route{left:12px!important;bottom:12px!important;height:48px!important;padding-left:18px!important}
+  .map-route .ic{width:34px!important;height:34px!important}
+  .team6{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px 12px!important}
+  .team6 .zm{border-radius:20px!important}
+  .team6 span[style*="font-size: 22px"]{font-size:18px!important}
+  .dd{padding:10px 14px 10px 14px!important;gap:12px!important}
+  .dd-th{width:38px!important;height:50px!important}
+  .dd-btn{font-size:14px!important}
+}
 .mnav{visibility:hidden;opacity:0;transform:translateY(-14px);transition:opacity .35s,transform .55s cubic-bezier(.16,1,.3,1),visibility .35s}
 .mnav.open{visibility:visible;opacity:1;transform:none}
 .mnav details[open] .pl{transform:rotate(45deg);background:#4E7A25!important;color:#fff!important}
@@ -363,6 +391,7 @@ html.lb-open{overflow:hidden}
   .bslide::-webkit-scrollbar{display:none}
   .bslide>*{flex:0 0 84%;min-width:0;scroll-snap-align:start}
   .bs-cert>*{flex-basis:64%!important}
+  .tm-slide>*{flex-basis:82%!important}
   .bs-dots{display:flex!important}
   .show-s{display:flex!important}
   .ubar{flex-wrap:nowrap!important;gap:12px!important;min-height:42px!important}

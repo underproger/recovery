@@ -47,12 +47,17 @@ NAMES = {
     'DOC1': 'doctor-ihnatchenko', 'DOC2': 'doctor-maheria', 'DOC3': 'doctor-kaniuka', 'DOC4': 'doctor-maznychenko',
     'DIP1': 'cert-ihnatchenko', 'DIP2': 'diploma-maheria-1', 'DIP3': 'diploma-maheria-2', 'DIP4': 'diploma-maznychenko',
 }
+# real photos (Додатки.zip, old site, house without window bars) replace the design pictures
+FILES.update({'HOUSE_DAY': '/home/claude/rc/real/house-day.jpg', 'HOUSE_EVE': '/home/claude/rc/real/house-evening.jpg', 'ROOM': '/home/claude/rc/real/room.jpg', 'DETOX': '/home/claude/rc/real/procedure-room.jpg', 'DINING': '/home/claude/rc/real/dining-room.jpg', 'GROUP': '/home/claude/rc/real/group-room.jpg', 'OFFICE': '/home/claude/rc/real/doctor-office.jpg', 'TERRACE': '/home/claude/rc/real/lounge.jpg', 'DOC2': '/home/claude/rc/real/doctor-maheria-real.jpg', 'DOC5': '/home/claude/rc/real/doctor-prysiazhniuk.jpg', 'DOC6': '/home/claude/rc/real/doctor-venovtseva.jpg', 'ROOM2': '/home/claude/rc/real/room-2.jpg', 'ROOM3': '/home/claude/rc/real/room-3.jpg', 'HALL': '/home/claude/rc/real/hall.jpg', 'BATH': '/home/claude/rc/real/bathroom.jpg', 'PROC2': '/home/claude/rc/real/procedure-room-2.jpg', 'DINING2': '/home/claude/rc/real/dining-room-2.jpg', 'LIC1': '/home/claude/rc/real/licence-1.jpg', 'LIC2': '/home/claude/rc/real/licence-2.jpg', 'DIPM1': '/home/claude/rc/real/dip-maheria-1.jpg', 'DIPP1': '/home/claude/rc/real/dip-prysiazhniuk-1.jpg', 'DIPP2': '/home/claude/rc/real/dip-prysiazhniuk-2.jpg', 'DIPP3': '/home/claude/rc/real/dip-prysiazhniuk-3.jpg', 'DIPP4': '/home/claude/rc/real/dip-prysiazhniuk-4.jpg', 'DIPP5': '/home/claude/rc/real/dip-prysiazhniuk-5.jpg', 'DIPP6': '/home/claude/rc/real/dip-prysiazhniuk-6.jpg', 'DIPV1': '/home/claude/rc/real/dip-venovtseva-1.jpg', 'DIPV2': '/home/claude/rc/real/dip-venovtseva-2.jpg', 'DIPV3': '/home/claude/rc/real/dip-venovtseva-3.jpg', 'DIPV4': '/home/claude/rc/real/dip-venovtseva-4.jpg', 'DIPV5': '/home/claude/rc/real/dip-venovtseva-5.jpg', 'DIPV6': '/home/claude/rc/real/dip-venovtseva-6.jpg', 'DIPV7': '/home/claude/rc/real/dip-venovtseva-7.jpg', 'DIPV8': '/home/claude/rc/real/dip-venovtseva-8.jpg', 'DIPV9': '/home/claude/rc/real/dip-venovtseva-9.jpg', 'DIPV10': '/home/claude/rc/real/dip-venovtseva-10.jpg', 'DIPV11': '/home/claude/rc/real/dip-venovtseva-11.jpg', 'DIPV12': '/home/claude/rc/real/dip-venovtseva-12.jpg'})
+NAMES.update({'DETOX': 'procedure-room', 'GROUP': 'group-room', 'OFFICE': 'doctor-office', 'TERRACE': 'lounge', 'DOC5': 'doctor-prysiazhniuk', 'DOC6': 'doctor-venovtseva', 'ROOM2': 'room-2', 'ROOM3': 'room-3', 'HALL': 'hall', 'BATH': 'bathroom', 'PROC2': 'procedure-room-2', 'DINING2': 'dining-room-2', 'LIC1': 'license-moz-1285-p1', 'LIC2': 'license-moz-1285-p2', 'DIPM1': 'diploma-maheria-3', 'DIPP1': 'cert-prysiazhniuk-1', 'DIPP2': 'cert-prysiazhniuk-2', 'DIPP3': 'cert-prysiazhniuk-3', 'DIPP4': 'cert-prysiazhniuk-4', 'DIPP5': 'cert-prysiazhniuk-5', 'DIPP6': 'cert-prysiazhniuk-6', 'DIPV1': 'diploma-venovtseva-1', 'DIPV2': 'diploma-venovtseva-2', 'DIPV3': 'diploma-venovtseva-3', 'DIPV4': 'diploma-venovtseva-4', 'DIPV5': 'diploma-venovtseva-5', 'DIPV6': 'diploma-venovtseva-6', 'DIPV7': 'diploma-venovtseva-7', 'DIPV8': 'diploma-venovtseva-8', 'DIPV9': 'diploma-venovtseva-9', 'DIPV10': 'diploma-venovtseva-10', 'DIPV11': 'diploma-venovtseva-11', 'DIPV12': 'diploma-venovtseva-12'})
 ID2KEY = {v: k for k, v in IMG.items()}
-MAP_SRC = ('https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3017.428195280674!2d30.457477!3d50.389273499999994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40d4c91edcd0fa0d%3A0x2a2d1afa3161ae44!2z0LLRg9C7LiDQk9GA0LjQs9C-0YDRltGPINCT0YPQu9GP0L3QuNGG0YzQutC-0LPQviwgMjksINCa0LjRl9CyLCAwMjAwMA!5e1!3m2!1sru!2sua!4v1797498013918!5m2!1sru!2sua')
+MAP_SRC = MAP_EMBED
 
 PAGES_UA = {
     'service': 'pages/vyvedennia-z-zapoiu-vdoma.html', 'hub': 'pages/statsionar.html', 'prices': 'pages/tsiny.html',
     'doctors': 'pages/likari.html', 'doctor': 'pages/likar-ihnatchenko.html', 'blog': 'pages/blog.html',
+    'doc1': 'pages/likar-ihnatchenko.html', 'doc2': 'pages/likar-maheria.html', 'doc3': 'pages/likar-kaniuka.html',
+    'doc4': 'pages/likar-maznychenko.html', 'doc5': 'pages/likar-prysiazhniuk.html', 'doc6': 'pages/likar-venovtseva.html',
     'article': 'pages/blog-stattia.html', 'contacts': 'pages/kontakty.html', 'about': 'pages/pro-tsentr.html',
     'reviews': 'index.html#reviews',
 }
@@ -63,7 +68,8 @@ LINKS_UA = [
     ('Блог', 'blog'), ('Усі статті', 'blog'), ('Контакти', 'contacts'), ('Про центр', 'about'), ('Про RECOVERY', 'about'),
     ('Лікарі', 'doctors'), ('Усі спеціалісти', 'doctors'), ('Усі лікарі', 'doctors'),
     ('Профіль лікаря', 'doctor'), ('Детальніше про спеціаліста', 'doctor'), ('Профіль', 'doctor'),
-    ('Ігнатченко Антон', 'doctor'), ('Канюка Ольга, ', 'doctors'), ('Магеря Богдан', 'doctors'), ('Мазниченко Тетяна', 'doctors'),
+    ('Ігнатченко Антон', 'doc1'), ('Канюка Ольга', 'doc3'), ('Магеря Богдан', 'doc2'), ('Мазниченко Тетяна', 'doc4'),
+    ('Присяжнюк Юлія', 'doc5'), ('Веньовцева Наталія', 'doc6'),
     ('Відгуки', 'reviews'), ('Читати статтю', 'article'),
     ('Як зрозуміти, що близькій людині потрібен нарколог', 'article'),
     ('Умови проживання', 'about'), ('Уся фотогалерея', 'about'), ('Фотогалерея', 'about'),
@@ -71,13 +77,18 @@ LINKS_UA = [
 
 META = {
     'home_uk': ('Наркологічна клініка у Києві — лікування алкоголізму та наркоманії вдома і в стаціонарі | RECOVERY',
-                'Наркологічна клініка RECOVERY у Києві: виклик нарколога додому 24/7, виведення з запою, детокс, кодування, стаціонар і реабілітація. Анонімно. ☎ 093 170 79 89'),
+                'Наркологічна клініка RECOVERY у Києві: виклик нарколога додому 24/7, виведення з запою, детокс, кодування, стаціонар і реабілітація. Анонімно. ☎ 093 170 53 02'),
     'home_ru': ('Наркологическая клиника в Киеве — лечение алкоголизма и наркомании на дому и в стационаре | RECOVERY',
-                'Наркологическая клиника RECOVERY в Киеве: вызов нарколога на дом 24/7, вывод из запоя, детокс, кодирование, стационар и реабилитация. Анонимно. ☎ 093 170 79 89'),
-    'service': ('Виведення з запою вдома в Києві — виклик нарколога 24/7 | RECOVERY', 'Виведення з запою вдома в Києві: нарколог приїде цілодобово, огляне і поставить крапельницю. Анонімно. Ціни, етапи, лікарі. ☎ 093 170 79 89'),
+                'Наркологическая клиника RECOVERY в Киеве: вызов нарколога на дом 24/7, вывод из запоя, детокс, кодирование, стационар и реабилитация. Анонимно. ☎ 093 170 53 02'),
+    'service': ('Виведення з запою вдома в Києві — виклик нарколога 24/7 | RECOVERY', 'Виведення з запою вдома в Києві: нарколог приїде цілодобово, огляне і поставить крапельницю. Анонімно. Ціни, етапи, лікарі. ☎ 093 170 53 02'),
     'hub': ('Наркологічний стаціонар у Києві — лікування під наглядом 24/7 | RECOVERY', 'Наркологічний стаціонар RECOVERY у Києві: окремий будинок із садом, нагляд лікаря 24/7, детокс, лікування алкоголізму та наркоманії. Анонімно.'),
     'prices': ('Ціни на лікування алкоголізму та наркоманії в Києві | RECOVERY', 'Ціни на виклик нарколога, виведення з запою, стаціонар, кодування та реабілітацію в центрі RECOVERY у Києві.'),
     'doctors': ('Лікарі та психологи наркологічного центру | RECOVERY', 'Нарколог, невролог і психологи центру RECOVERY у Києві: досвід, спеціалізація, запис на консультацію.'),
+    'doc2': ('Магеря Богдан Олегович — завідувач відділення, педагог-психолог | RECOVERY', 'Магеря Б. О., завідувач відділення і провідний педагог-психолог центру RECOVERY: досвід, освіта, дипломи, запис на консультацію.'),
+    'doc3': ('Канюка Ольга Павлівна — лікар-невролог, рефлексотерапевт | RECOVERY', 'Лікар-невролог першої категорії Канюка О. П.: відновлення нервової системи, рефлексо- та фізіотерапія в центрі RECOVERY.'),
+    'doc4': ('Мазниченко Тетяна Віталіївна — практичний психолог | RECOVERY', 'Практичний психолог Мазниченко Т. В.: гештальт- та емоційно-фокусована терапія в центрі RECOVERY.'),
+    'doc5': ('Присяжнюк Юлія Михайлівна — психолог, сімейний терапевт | RECOVERY', 'Психолог, гештальт- і арт-терапевт Присяжнюк Ю. М.: сімейна терапія, робота з наркотичною та ігровою залежністю, супровід родин. Дипломи і сертифікати.'),
+    'doc6': ('Веньовцева Наталія Юріївна — лікар-психіатр, к. мед. н. | RECOVERY', 'Лікар-психіатр першої категорії, психотерапевт, кандидат медичних наук Веньовцева Н. Ю.: досвід, освіта, дипломи і сертифікати.'),
     'doctor': ('Ігнатченко Антон Володимирович — лікар-нарколог | RECOVERY', 'Лікар-нарколог Ігнатченко А. В.: досвід, освіта, сертифікати, запис на консультацію в центрі RECOVERY.'),
     'blog': ('Блог про лікування залежностей | RECOVERY', 'Статті лікарів і психологів RECOVERY про алкогольну, наркотичну та ігрову залежність і допомогу рідним.'),
     'article': ('Як зрозуміти, що близькій людині потрібен нарколог | RECOVERY', 'Ознаки залежності, як почати розмову без скандалу і що робити, якщо людина відмовляється від допомоги.'),
@@ -222,7 +233,7 @@ def main():
     # images
     for k, f in FILES.items():
         ext = '.png' if 'LOGO' in k else '.jpg'
-        shutil.copy(D + f, os.path.join(OUT, 'assets/img', NAMES[k] + ext))
+        shutil.copy(f if f.startswith('/') else D + f, os.path.join(OUT, 'assets/img', NAMES[k] + ext))
     # css / js
     css = CSS.replace('body{margin:0;background:#0B1810}', 'body{margin:0;background:#F3EFE6}') + sitelayer.SITE_CSS
     open(os.path.join(OUT, 'assets/css/style.css'), 'w').write('/* RECOVERY — стилі макета. Основні стилі блоків — інлайн у розмітці. */\n' + css.strip() + '\n')
@@ -240,6 +251,11 @@ def main():
     for stem, title, fn in pages.TEMPLATES:
         key = keys[stem]
         body = build.wrap_part('uk', '\n'.join(fn()), True)
+        slug = PAGES_UA[key].split('/')[-1].replace('.html', '')
+        open(os.path.join(OUT, PAGES_UA[key]), 'w').write(page_doc('uk', key, wire(body, '../', 'uk'), '../', f'https://recovery.clinic/{slug}/'))
+    for k in ('DOC2', 'DOC3', 'DOC4', 'DOC5', 'DOC6'):
+        key = k.lower()
+        body = build.wrap_part('uk', '\n'.join(pages.doctor_page(k)), True)
         slug = PAGES_UA[key].split('/')[-1].replace('.html', '')
         open(os.path.join(OUT, PAGES_UA[key]), 'w').write(page_doc('uk', key, wire(body, '../', 'uk'), '../', f'https://recovery.clinic/{slug}/'))
     # design sources

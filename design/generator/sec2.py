@@ -177,12 +177,14 @@ def test_band():
 # ---------------- STATIONARY + GALLERY ----------------
 GALLERY = [
     ('HOUSE_EVE', '⟪Будинок центру ввечері‖Дом центра вечером⟫', 860),
-    ('ROOM', '⟪Кімната для пацієнтів‖Комната для пациентов⟫', 640),
-    ('DETOX', '⟪Кімната для детоксу‖Комната для детокса⟫', 640),
-    ('GROUP', '⟪Групова терапія‖Групповая терапия⟫', 640),
+    ('ROOM', '⟪Двомісна палата‖Двухместная палата⟫', 640),
+    ('ROOM2', '⟪Палата‖Палата⟫', 640),
+    ('DETOX', '⟪Процедурний кабінет‖Процедурный кабинет⟫', 640),
+    ('OFFICE', '⟪Кабінет лікаря‖Кабинет врача⟫', 640),
+    ('GROUP', '⟪Зал для групових занять‖Зал для групповых занятий⟫', 640),
     ('DINING', '⟪Їдальня‖Столовая⟫', 640),
-    ('TERRACE', '⟪Тераса в саду‖Терраса в саду⟫', 640),
-    ('OFFICE', '⟪Кабінет психолога‖Кабинет психолога⟫', 640),
+    ('TERRACE', '⟪Зона відпочинку‖Зона отдыха⟫', 640),
+    ('HALL', '⟪Хол‖Холл⟫', 640),
 ]
 
 
@@ -236,27 +238,33 @@ TEAM = [
      '⟪Відновлення нервової системи після токсичного впливу, лікування болю, рефлексо- та фізіотерапія.‖Восстановление нервной системы после токсического воздействия, лечение боли, рефлексо- и физиотерапия.⟫'),
     ('DOC4', '⟪Мазниченко Тетяна‖Мазниченко Татьяна⟫', '⟪Віталіївна‖Витальевна⟫', '⟪Практичний психолог‖Практический психолог⟫', '⟪Стаж 13+ років‖Стаж 13+ лет⟫',
      '⟪Гештальт- та емоційно-фокусована терапія: емоції, стосунки, робота з емоційним болем.‖Гештальт- и эмоционально-фокусированная терапия: эмоции, отношения, работа с эмоциональной болью.⟫'),
+    ('DOC5', '⟪Присяжнюк Юлія‖Присяжнюк Юлия⟫', '⟪Михайлівна‖Михайловна⟫', '⟪Психолог, гештальт- та арт-терапевт, сімейний системний терапевт‖Психолог, гештальт- и арт-терапевт, семейный системный терапевт⟫', '⟪Досвід з 2008 року‖Опыт с 2008 года⟫',
+     '⟪Сімейна та індивідуальна терапія, наркотична й ігрова залежність, супровід родин під час і після реабілітації.‖Семейная и индивидуальная терапия, наркотическая и игровая зависимость, сопровождение семей во время и после реабилитации.⟫'),
+    ('DOC6', '⟪Веньовцева Наталія‖Веньовцева Наталья⟫', '⟪Юріївна‖Юрьевна⟫', '⟪Лікар-психіатр першої категорії, психотерапевт, к. мед. н.‖Врач-психиатр первой категории, психотерапевт, к. мед. н.⟫', '⟪Досвід 13+ років‖Опыт 13+ лет⟫',
+     '⟪Діагностика та лікування психічних розладів, зокрема пов’язаних із вживанням психоактивних речовин.‖Диагностика и лечение психических расстройств, в том числе связанных с употреблением психоактивных веществ.⟫'),
 ]
+
+
+TEAM_ORDER = ('DOC1', 'DOC6', 'DOC3', 'DOC2', 'DOC4', 'DOC5')
 
 
 def team():
     cards = ''
-    for i, (k, name, patr, role, exp, bio) in enumerate(TEAM):
+    byk = {t[0]: t for t in TEAM}
+    for i, (k, name, patr, role, exp, bio) in enumerate(byk[x] for x in TEAM_ORDER):
         cards += f'''<article class="hv sr" style="display: flex; flex-direction: column; gap: 22px">
-        <a href="#p-doctor" class="zm tm-ph" style="display: block; position: relative; aspect-ratio: 4 / 5; border-radius: 30px; background: {SAGE}">
+        <a href="#p-{k.lower()}" class="zm tm-ph" style="display: block; position: relative; aspect-ratio: 4 / 5; border-radius: 30px; background: {SAGE}">
           {img(k, f"{name} {patr}", "width: 100%; height: 100%; object-fit: cover; object-position: top")}
           <span style="position: absolute; left: 16px; top: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: rgba(251,249,244,.9); backdrop-filter: blur(8px); font-size: 13.5px; font-weight: 600; color: {INK}"><span style="width: 7px; height: 7px; border-radius: 50%; background: {GREEN}"></span>{exp}</span>
         </a>
-        <div style="display: flex; flex-direction: column; gap: 10px">
-          <h3 style="{FD}; font-size: 28px; font-weight: 500; letter-spacing: -.03em; line-height: 1.1; color: {INK}"><a href="#p-doctor" style="color: inherit">{name}<br><span style="color: {MUTED}">{patr}</span></a></h3>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 10px">
+          <h3 style="{FD}; font-size: 28px; font-weight: 500; letter-spacing: -.03em; line-height: 1.1; color: {INK}"><a href="#p-{k.lower()}" style="color: inherit">{name}<br><span style="color: {MUTED}">{patr}</span></a></h3>
           <p style="font-size: 15.5px; font-weight: 600; color: {GREEN_D}">{role}</p>
           <p style="font-size: 15.5px; line-height: 1.55; color: {MUTED}">{bio}</p>
-          <a href="#p-doctor" class="lnk" style="margin-top: 4px; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: {INK}">⟪Детальніше про спеціаліста‖Подробнее о специалисте⟫<span class="ar" style="color: {GREEN}">{icon("arrowR", 16)}</span></a>
+          <div class="tm-docs" style="margin-top: auto; padding-top: 6px">{docs_strip(k, f"{name} {patr}", "⟪Дипломи та сертифікати‖Дипломы и сертификаты⟫", IVORY)}</div>
+          <a href="#p-{k.lower()}" class="lnk" style="margin-top: 4px; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: {INK}">⟪Детальніше про спеціаліста‖Подробнее о специалисте⟫<span class="ar" style="color: {GREEN}">{icon("arrowR", 16)}</span></a>
         </div>
       </article>'''
-    dips = ''.join(
-        f'<img class="dip" data-zoom="dip" src="{src(k)}" alt="⟪Диплом спеціаліста‖Диплом специалиста⟫" style="width: 76px; height: 102px; object-fit: cover; border-radius: 10px; box-shadow: 0 16px 30px -16px rgba(16,34,24,.5); transform: rotate({r}deg); margin-left: {"0" if j == 0 else "-14px"}; background: #fff">'
-        for j, (k, r) in enumerate((('DIP1', -6), ('DIP2', 3), ('DIP3', -2), ('DIP4', 5))))
     return f'''<section id="team" aria-labelledby="team-title" style="background: {PAPER}; {SEC}">
   <div style="{WRAP}">
     <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 60px">
@@ -266,24 +274,16 @@ def team():
       </div>
       <div class="more-top" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px"><a href="#" class="lnk lnk-all" style="display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; color: {INK}">⟪Усі спеціалісти‖Все специалисты⟫<span class="ar" style="color: {GREEN}">{icon("arrowR", 20)}</span></a>{btn("⟪Записатися до лікаря‖Записаться к врачу⟫", "#consult", "g")}</div>
     </div>
-    <div style="margin-top: clamp(48px, 5vw, 80px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 40px 20px">{cards}</div>
-    <div class="dips sr" style="margin-top: clamp(48px, 4vw, 72px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 48px; padding: clamp(22px, 2.4vw, 32px) clamp(20px, 2.6vw, 40px); border-radius: 30px; background: {IVORY}">
-      <div style="display: flex; align-items: center; padding-left: 8px">{dips}</div>
-      <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 6px">
-        <p style="{FD}; font-size: 24px; font-weight: 500; letter-spacing: -.02em; color: {INK}">⟪Дипломи та сертифікати‖Дипломы и сертификаты⟫</p>
-        <p style="font-size: 16px; color: {MUTED}">⟪Документи кожного спеціаліста — на сторінці лікаря.‖Документы каждого специалиста — на странице врача.⟫</p>
-      </div>
-      {btn("⟪Переглянути документи‖Посмотреть документы⟫", "#", "o", "s").replace('<a ', '<a data-zoom-open="dip" ', 1)}
-    </div>
+    <div class="bslide tm-slide" style="margin-top: clamp(48px, 5vw, 80px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 40px 20px">{cards}</div>
   </div>
 </section>'''
 
 
 # ---------------- PRICES ----------------
 PRICES = [
-    ('home', '⟪Вдома‖На дому⟫', '⟪Виїзд нарколога по Києву‖Выезд нарколога по Киеву⟫',
-     [('⟪Виклик нарколога додому‖Вызов нарколога на дом⟫', '⟪від [___] грн‖от [___] грн⟫'), ('⟪Виведення з запою вдома‖Вывод из запоя на дому⟫', '⟪від [___] грн‖от [___] грн⟫'),
-      ('⟪Крапельниця від алкоголю‖Капельница от алкоголя⟫', '⟪від [___] грн‖от [___] грн⟫'), ('⟪Кодування вдома‖Кодирование на дому⟫', '⟪від [___] грн‖от [___] грн⟫')], False),
+    ('home', '⟪Вдома‖На дому⟫', '⟪Виїзд нарколога по Києву за годину‖Выезд нарколога по Киеву за час⟫',
+     [('⟪Виїзд нарколога: огляд і крапельниця‖Выезд нарколога: осмотр и капельница⟫', '7 000 грн'),
+      ('⟪Кодування вдома‖Кодирование на дому⟫', '12 500 грн')], False),
     ('clinic', '⟪Амбулаторно‖Амбулаторно⟫', '⟪Процедури в центрі за записом‖Процедуры в центре по записи⟫',
      [('⟪Консультація нарколога‖Консультация нарколога⟫', '⟪від 2 500 грн‖от 2 500 грн⟫'), ('⟪Виведення з запою амбулаторно‖Вывод из запоя амбулаторно⟫', '⟪від 5 500 грн‖от 5 500 грн⟫'),
       ('⟪Консультація психіатра‖Консультация психиатра⟫', '2 100 грн'), ('⟪Кодування від алкоголізму‖Кодирование от алкоголизма⟫', '⟪від 8 000 грн‖от 8 000 грн⟫')], False),

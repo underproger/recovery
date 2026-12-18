@@ -226,8 +226,7 @@ def contacts():
                 f'<span style="width: 48px; height: 48px; flex: none; border-radius: 50%; background: {SAGE}; color: {GREEN_D}; display: grid; place-items: center">{icon(ic, 20)}</span>'
                 f'<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: {MUTED}">{label}</span>{val}</div></div>')
 
-    phones = (f'<a href="{PHONE1_TEL}" class="hd" style="{FD}; font-size: 26px; font-weight: 500; letter-spacing: -.02em; color: {INK}">{PHONE1}</a>'
-              f'<a href="{PHONE2_TEL}" class="hd" style="font-size: 18px; font-weight: 500; color: {INK}">{PHONE2}</a>')
+    phones = f'<a href="{PHONE1_TEL}" class="hd" style="{FD}; font-size: 26px; font-weight: 500; letter-spacing: -.02em; color: {INK}">{PHONE1}</a>'
     return f'''<section id="contacts" aria-labelledby="contacts-title" style="{SEC}">
   <div style="{WRAP}; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); gap: 56px 80px; align-items: start">
     <div style="display: flex; flex-direction: column; gap: 28px">
@@ -236,7 +235,7 @@ def contacts():
       <p style="font-size: clamp(17px, 1.2vw, 20px); line-height: 1.6; color: {MUTED}; max-width: 600px">⟪Залиште номер — нарколог передзвонить, анонімно відповість на запитання й підкаже, з чого почати.‖Оставьте номер — нарколог перезвонит, анонимно ответит на вопросы и подскажет, с чего начать.⟫</p>
       <div style="display: flex; flex-direction: column; border-bottom: 1px solid {LINE}">
         {row("phone", "⟪Телефон, цілодобово‖Телефон, круглосуточно⟫", phones)}
-        {row("pin", "⟪Адреса‖Адрес⟫", f'<span style="font-size: 18px; font-weight: 500; color: {INK}">{ADDR}</span>')}
+        {row("pin", "⟪Адреса‖Адрес⟫", f'<span style="font-size: 18px; font-weight: 500; color: {INK}">{ADDR}</span>{route_link()}')}
         {row("mail", "Email", f'<a href="mailto:{EMAIL}" class="hd" style="font-size: 18px; font-weight: 500; color: {INK}">{EMAIL}</a>')}
         {row("clock", "⟪Графік‖График⟫", f'<span style="font-size: 18px; font-weight: 500; color: {INK}">⟪Цілодобово, без вихідних‖Круглосуточно, без выходных⟫</span>')}
       </div>
@@ -305,14 +304,13 @@ def footer():
         {img("LOGO_DARK", "RECOVERY", "height: 48px; width: auto; align-self: flex-start")}
         <p style="font-size: 16px; line-height: 1.6; color: rgba(243,239,230,.72)">⟪Приватний наркологічний і реабілітаційний центр у Києві. Лікування алкоголізму, наркоманії та ігроманії — вдома, амбулаторно і в стаціонарі.‖Частный наркологический и реабилитационный центр в Киеве. Лечение алкоголизма, наркомании и игромании — на дому, амбулаторно и в стационаре.⟫</p>
         <a href="{PHONE1_TEL}" class="hl" style="{FD}; font-size: 30px; font-weight: 500; letter-spacing: -.02em; color: {IVORY}">{PHONE1}</a>
-        <a href="{PHONE2_TEL}" class="hl" style="font-size: 17px; color: rgba(243,239,230,.82)">{PHONE2}</a>
         <p style="font-size: 15px; color: rgba(243,239,230,.72)">{ADDR}</p>
         {messengers(True, 42)}
       </div>
       {cols}
     </div>
     <div style="margin-top: clamp(56px, 5vw, 88px); padding-top: 28px; border-top: 1px solid {LINE_D}; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 32px; font-size: 14px; color: rgba(243,239,230,.62)">
-      <p>© 2026 RECOVERY. ⟪ТОВ «Рікавері». Ліцензія МОЗ України № 1285 від 17.07.2023‖ООО «Рикавери». Лицензия МОЗ Украины № 1285 от 17.07.2023⟫</p>
+      <p>© 2026 RECOVERY. ⟪ТОВ «Рікавері».‖ООО «Рикавери».⟫ <button type="button" data-zoom-open="license" class="lic-foot" style="padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(243,239,230,.35); cursor: zoom-in">⟪Ліцензія МОЗ України № 1285 від 17.07.2023‖Лицензия МОЗ Украины № 1285 от 17.07.2023⟫</button>{img('LIC1', '⟪Ліцензія МОЗ України № 1285 від 17.07.2023 — с. 1‖Лицензия МОЗ Украины № 1285 от 17.07.2023 — с. 1⟫', 'display: none', attrs='data-zoom="license" loading="lazy" hidden')}{img('LIC2', '⟪Ліцензія МОЗ України № 1285 від 17.07.2023 — с. 2‖Лицензия МОЗ Украины № 1285 от 17.07.2023 — с. 2⟫', 'display: none', attrs='data-zoom="license" loading="lazy" hidden')}</p>
       <p>⟪Інформація на сайті не замінює консультацію лікаря. У разі загрози життю телефонуйте 103.‖Информация на сайте не заменяет консультацию врача. При угрозе жизни звоните 103.⟫</p>
       <a href="#" class="ul" style="color: rgba(243,239,230,.62)">⟪Політика конфіденційності‖Политика конфиденциальности⟫</a>
     </div>
@@ -323,6 +321,11 @@ def footer():
 def mobile_bar():
     return f'''<div class="mbar" style="position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 70; gap: 8px; padding: 8px; border-radius: 999px; background: {FOREST}; box-shadow: 0 20px 40px -20px rgba(0,0,0,.6)">
   <a href="{PHONE1_TEL}" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; border-radius: 999px; background: {LIME}; color: {FOREST}; font-weight: 700">{icon("phone", 18)}⟪Подзвонити‖Позвонить⟫</a>
-  <a href="#" aria-label="Telegram" style="width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: {IVORY}; box-shadow: inset 0 0 0 1px rgba(243,239,230,.24)">{icon("tg", 20)}</a>
-  <a href="#" aria-label="Viber" style="width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: {IVORY}; box-shadow: inset 0 0 0 1px rgba(243,239,230,.24)">{icon("viber", 20)}</a>
+  {''.join(f'<a href="{MSG_LINKS[k]}"{"" if k == "viber" else " target=\"_blank\" rel=\"noopener\""} aria-label="{lab}" style="width: 52px; height: 52px; flex: none; border-radius: 50%; display: grid; place-items: center; color: {IVORY}; box-shadow: inset 0 0 0 1px rgba(243,239,230,.24)">{icon(k, 20)}</a>' for k, lab in (("viber", "Viber"), ("wa", "WhatsApp"), ("tg", "Telegram")))}
 </div>'''
+
+
+def route_link(dark=False):
+    col = LIME if dark else GREEN_D
+    return (f'<a href="{ROUTE_URL}" target="_blank" rel="noopener" class="lnk route-lnk" style="margin-top: 6px; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: {col}">'
+            f'{icon("pin", 16)}⟪Прокласти маршрут‖Проложить маршрут⟫<span class="ar">{icon("arrow", 16)}</span></a>')

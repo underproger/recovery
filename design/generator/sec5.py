@@ -77,7 +77,7 @@ def byline(author=('DOC1', 'Ігнатченко Антон', 'лікар-нар
         return (f'<div style="display: flex; align-items: center; gap: 12px">'
                 f'<img src="{src(k)}" alt="" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: top">'
                 f'<div style="display: flex; flex-direction: column; line-height: 1.3"><span style="font-size: 13px; color: {MUTED}">{lab}</span>'
-                f'<a href="#" class="ul" style="font-size: 15px; font-weight: 600; color: {INK}">{n}, {r}</a></div></div>')
+                f'<a href="#p-{k.lower()}" class="ul" style="font-size: 15px; font-weight: 600; color: {INK}">{n}, {r}</a></div></div>')
     return (f'<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 36px; padding-top: 24px; border-top: 1px solid {LINE}">'
             f'{person(*author, "Автор")}{person(*reviewer, "Медично перевірено")}'
             f'<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: {MUTED}">{icon("clock", 16)}Оновлено: {date}</span></div>')
@@ -212,26 +212,30 @@ def reviews_sec(title='Відгуки пацієнтів і родин', n=3):
 </section>'''
 
 
+DOC_ORDER = ('DOC1', 'DOC6', 'DOC3', 'DOC2', 'DOC4', 'DOC5')
 DOCS = {
     'DOC1': ('Ігнатченко Антон Володимирович', 'Лікар-нарколог', 'Стаж 8+ років', 'Алкогольна та наркотична залежність, наркологічна і психіатрична допомога, психосоматика.'),
     'DOC2': ('Магеря Богдан Олегович', 'Завідувач відділення, провідний педагог-психолог', '15 років із залежними', 'Мотивація на відмову від вживання, співзалежність, групова та індивідуальна робота.'),
     'DOC3': ('Канюка Ольга Павлівна', 'Лікар-невролог першої категорії, рефлексотерапевт', 'Стаж 25 років', 'Відновлення нервової системи після токсичного впливу, лікування болю, рефлексо- та фізіотерапія.'),
     'DOC4': ('Мазниченко Тетяна Віталіївна', 'Практичний психолог', 'Стаж 13+ років', 'Гештальт- та емоційно-фокусована терапія: емоції, стосунки, робота з емоційним болем.'),
+    'DOC5': ('Присяжнюк Юлія Михайлівна', 'Психолог, гештальт- та арт-терапевт, сімейний системний терапевт', 'Досвід з 2008 року', 'Сімейна та індивідуальна терапія, наркотична й ігрова залежність, супровід родин під час і після реабілітації.'),
+    'DOC6': ('Веньовцева Наталія Юріївна', 'Лікар-психіатр першої категорії, психотерапевт, кандидат медичних наук', 'Досвід 13+ років', 'Діагностика та лікування психічних розладів, зокрема пов’язаних із вживанням психоактивних речовин.'),
 }
 
 
 def doc_card_h(k):
     n, r, e, t = DOCS[k]
     return f'''<article class="hv card-up sr doc-h" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0; border-radius: 30px; overflow: hidden; background: {PAPER}">
-      <a href="#p-doctor" class="zm doc-ph" style="position: relative; display: block; min-height: 300px; background: {SAGE}">{img(k, n, "position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top")}</a>
+      <a href="#p-{k.lower()}" class="zm doc-ph" style="position: relative; display: block; min-height: 300px; background: {SAGE}">{img(k, n, "position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top")}</a>
       <div style="display: flex; flex-direction: column; gap: 12px; padding: 30px">
         <span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: {SAGE}; font-size: 13.5px; font-weight: 600; color: {GREEN_D}">{e}</span>
-        <h3 style="{FD}; font-size: 26px; font-weight: 500; letter-spacing: -.025em; line-height: 1.12; color: {INK}"><a href="#p-doctor" class="ul" style="color: inherit">{n}</a></h3>
+        <h3 style="{FD}; font-size: 26px; font-weight: 500; letter-spacing: -.025em; line-height: 1.12; color: {INK}"><a href="#p-{k.lower()}" class="ul" style="color: inherit">{n}</a></h3>
         <p style="font-size: 15.5px; font-weight: 600; color: {GREEN_D}">{r}</p>
         <p style="font-size: 15.5px; line-height: 1.55; color: {MUTED}">{t}</p>
+        {docs_strip(k, n)}
         <div style="margin-top: auto; padding-top: 10px; display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center">
           {btn("Записатися", "#consult", "g", "s")}
-          <a href="#p-doctor" class="lnk" style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: {INK}">Профіль лікаря<span class="ar" style="color: {GREEN}">{icon("arrowR", 16)}</span></a>
+          <a href="#p-{k.lower()}" class="lnk" style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: {INK}">Профіль лікаря<span class="ar" style="color: {GREEN}">{icon("arrowR", 16)}</span></a>
         </div>
       </div>
     </article>'''
@@ -266,8 +270,11 @@ def article_cards(items, cols_min=400, reviewed=True, slider=True):
 
 
 def map_block(h='clamp(360px, 30vw, 520px)'):
-    return (f'<div data-picture-slot style="width: 100%; height: {h}; border-radius: 32px; background: {SAGE}; display: grid; place-items: center; color: {GREEN_D}; font-size: 16px; font-weight: 600">'
-            f'Карта Google Maps — вул. Григорія Гуляницького, 29б</div>')
+    return (f'<div style="position: relative">'
+            f'<div data-picture-slot style="width: 100%; height: {h}; border-radius: 32px; background: {SAGE}; display: grid; place-items: center; color: {GREEN_D}; font-size: 16px; font-weight: 600">'
+            f'Карта Google Maps — вул. Григорія Гуляницького, 29б</div>'
+            f'<a href="{ROUTE_URL}" target="_blank" rel="noopener" class="btn btn-g map-route" style="position: absolute; left: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 12px; height: 54px; padding: 0 8px 0 22px; border-radius: 999px; background: {GREEN}; color: #FFFFFF; font-weight: 600; box-shadow: 0 16px 32px -16px rgba(16,34,24,.6)">'
+            f'Прокласти маршрут<span class="ic" style="width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; color: {GREEN}; display: grid; place-items: center">{icon("arrow", 16)}</span></a></div>')
 
 
 def gallery_bento(items):
